@@ -1,0 +1,64 @@
+<div class="main-container">
+    <div class="row g-0 h-100">
+
+        <div class="col-lg-6 left-panel d-none d-lg-flex">
+            <div class="circle circle-top"></div>
+            <div class="circle circle-bottom"></div>
+
+            <div class="logo-container">
+                <img src="assets/images/brand/QEFAA-Logo.svg" alt="Amanah Logo" height="90" />
+            </div>
+
+            <div class="left-content">
+                <span class="heading">Start Your Learning</span>
+                <span class="heading">Journey Today</span>
+                <p class="sub-heading mt-3">Create your account and unlock access to personalized education content
+                    tailored to your learning goals.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-6 right-panel">
+            <div class="login-card shadow">
+                <div class="text-center mb-4">
+                    <h2 class="card-heading">Choose Your Role</h2>
+                    <p class="text-muted">Select how you want to join Q.E.F.A.A</p>
+                </div>
+
+                <mat-card appearance="outlined" class="my-3 pointer" (click)="registerStudent()">
+                    <div class="d-flex align-items-center p-3 gap-4">
+                        <div class="icon-cover">
+                            <img src="assets/images/brand/student.svg" alt="Amanah Logo" />
+                        </div>
+                        <div>
+                            <h2 class="small-card-heading">Sign up as Student</h2>
+                            <p class="small-card-sub-heading">Access personalized learning content, track your progress, and achieve your educational goals.</p>
+                        </div>
+                    </div>
+                </mat-card>
+
+                <mat-card appearance="outlined" class="my-3 pointer" (click)="registerTeacher()">
+                    <div class="d-flex align-items-center p-3 gap-4">
+                        <div class="icon-cover">
+                            <img src="assets/images/brand/teacher.svg" alt="Amanah Logo" />
+                        </div>
+                        <div>
+                            <h2 class="small-card-heading">Sign up as Teacher</h2>
+                            <p class="small-card-sub-heading">Share your expertise, create engaging courses, and inspire the next generation of learners.</p>
+                        </div>
+                    </div>
+                </mat-card>
+
+
+                <form>
+                    <p class="text-center mt-4">Already have an account? 
+                        <a (click)="navigateToLogin()" class="create-link pointer">Sign In</a>
+                    </p>
+                </form>
+            </div>
+            <div class="legal-text">
+                By creating an account, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u
+                    class="text-decoration-none">Privacy Policy</u>
+            </div>
+        </div>
+    </div>
+</div>

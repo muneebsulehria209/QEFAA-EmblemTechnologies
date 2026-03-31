@@ -1,0 +1,55 @@
+<div class="filterContainer">
+    <div class="filterHeader">
+        <button type="button" class="btn" (click)="close.emit()">
+            <i class="bi bi-arrow-left"></i>
+        </button>
+        <h2 class="title m-0">Add New</h2>
+    </div>
+
+    <div class="filterBody">
+        <form [formGroup]="addForm" (ngSubmit)="onSubmit()" class="filterContainer">
+            <div class="row">
+                <div class="col-12 col-md-12 col-lg-12 mb-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Device Name</mat-label>
+                        <input matInput formControlName="device_name" placeholder="Enter device name" />
+                        <mat-error *ngIf="addForm.controls['device_name'].hasError('required')">
+                            Device name is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-12 col-md-12 col-lg-12 mb-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Type</mat-label>
+                        <mat-select formControlName="component_type" placeholder="Select device">
+                            @for (item of componentTypes; track item) {
+                            <mat-option [value]="item.component_type">{{item.component_type}}</mat-option>
+                            }
+                        </mat-select>
+                        <mat-error *ngIf="addForm.controls['component_type'].hasError('required')">
+                            Type is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="col-12 col-md-12 col-lg-12 mb-2">
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-label>Threshold</mat-label>
+                        <input matInput formControlName="threshold_value" placeholder="Enter threshold" />
+                        <mat-error *ngIf="addForm.controls['threshold_value'].hasError('required')">
+                            Threshold is required
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="filterFooter">
+        <button class="btn btn-primary w-100" (click)="onSubmit()" [disabled]="addForm.invalid">
+            {{ deviceObj?.id ? 'Update' : 'Add' }}
+        </button>
+        <button class="btn btn-light w-100" (click)="close.emit()">Cancel</button>
+    </div>
+</div>

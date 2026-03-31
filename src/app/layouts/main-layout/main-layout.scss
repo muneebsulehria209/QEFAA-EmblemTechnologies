@@ -1,0 +1,32 @@
+.layout {
+  display: flex;
+  min-height: 100vh;  // full viewport height
+}
+
+.sidebar {
+  width: 240px;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 100px;
+}
+
+.content-area {
+  flex: 1;  // takes remaining horizontal space
+  display: flex;
+  flex-direction: column;
+  height: 100vh; // full viewport height to enable flex children layout
+}
+
+.page-content {
+  flex: 1;  // take all available vertical space between header and footer
+  padding: 1.5rem;
+  overflow-y: auto;  // enable scrolling if content overflows
+  background-color: #F9FAFB;
+}
+
+/* Optional: style header and footer if needed */
+app-header, app-footer {
+  flex-shrink: 0; // prevent shrinking
+}

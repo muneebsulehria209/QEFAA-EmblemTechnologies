@@ -1,0 +1,139 @@
+.sidebar {
+  background-color: #090F2B;
+  color: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+  z-index: 1050;
+  width: 260px;
+}
+
+.text {
+  color: #fff;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.sidebar.collapsed {
+  width: 110px;
+}
+
+/* Desktop / Tablet */
+@media (min-width: 768px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile slide-in */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translateX(-100%);
+    height: 100%;
+    background-color: #090F2B;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  // justify-content: space-between;
+  padding: 16px;
+}
+
+.logo img {
+  height: 60px;
+}
+
+.portal {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  text-align: center;
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background-color: #FFFFFF1A;
+  margin: 0px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px 24px;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  border-radius: 5px;
+  color: #d0e2df;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  justify-content: center;
+}
+
+.sidebar:not(.collapsed) .menu a {
+  justify-content: flex-start;
+}
+
+.menu a img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.menu a:hover {
+  background: #1D60E5;
+}
+
+.menu a.active {
+  background: #1D60E5;
+}
+
+.logout {
+  margin-top: auto;
+  margin-bottom: 32px;
+  align-items: center;
+  padding: 10px 24px;
+  cursor: pointer;
+}
+
+.sidebar:not(.collapsed) .logout-btn {
+  justify-content: flex-start;
+}
+
+.logout-btn:hover {
+  background: #1D60E5;
+  border-radius: 8px;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: #d0e2df;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  justify-content: center;
+}

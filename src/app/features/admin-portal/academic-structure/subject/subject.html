@@ -1,0 +1,71 @@
+<div class="d-flex justify-content-between align-items-center dialog-header">
+  <div>
+    <h2 class="dialog-title mb-0">{{ isEditMode ? 'Edit' : 'Add' }} Subject</h2>
+    <p class="dialog-subtitle">Fill in the details below to add a new item.</p>
+  </div>
+  <img src="assets/images/brand/close.svg" alt="add button" class="pointer" (click)="onCancel()" />
+
+</div>
+
+<mat-dialog-content class="pt-0">
+  <form [formGroup]="form" class="d-flex flex-column gap-2">
+    <div class="row">
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subject Name</mat-label>
+          <input matInput formControlName="subject_name" placeholder="e.g. Cambridge">
+          <mat-error *ngIf="form.controls['subject_name'].hasError('required')">
+            Subject Name is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subject Code</mat-label>
+          <input matInput formControlName="subject_code" placeholder="e.g. CAMB-01">
+          <mat-error *ngIf="form.controls['subject_code'].hasError('required')">
+            Subject code is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Category</mat-label>
+          <input matInput formControlName="category" placeholder="e.g. CAMB-01">
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Level</mat-label>
+          <mat-select formControlName="level_id" placeholder="Select level">
+            @for (level of levels; track level) {
+            <mat-option [value]="level.id">{{level.level_name}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['level_id'].hasError('required')">
+            Level is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status" required>
+            <mat-option value="Active">Active</mat-option>
+            <mat-option value="Inactive">Inactive</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.controls['status'].hasError('required')">
+            Status is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-3 pb-3 px-3">
+  <button (click)="onCancel()" class="btn btn-outline-dark py-1 px-3">Cancel</button>
+  <button (click)="onSubmit()" [disabled]="!form.valid || isLoading" class="btn btn-primary py-1 px-3">
+    {{ isEditMode ? 'Update' : 'Save' }}
+  </button>
+</mat-dialog-actions>

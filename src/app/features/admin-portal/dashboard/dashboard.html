@@ -1,0 +1,205 @@
+<div class="d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="page-header">Dashboard Overview</h2>
+        <h2 class="page-subheader">Welcome back! Here's what's happening with Q.E.F.A.A today.</h2>
+    </div>
+    <mat-form-field>
+        <mat-label>Select a date range</mat-label>
+        <mat-date-range-input [rangePicker]="picker" [max]="maxDate">
+            <input matStartDate [(ngModel)]="startDate" (keypress)="onlyNumbers($event)" (input)="validatePaste($event)"
+                placeholder="Start date" readonly>
+            <input matEndDate [(ngModel)]="endDate" (dateChange)="onDateChange()" (keypress)="onlyNumbers($event)"
+                (input)="validatePaste($event)" placeholder="End date" readonly></mat-date-range-input>
+        <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+    </mat-form-field>
+    <mat-icon (click)="onReset()" *ngIf="startDate && endDate">restart_alt</mat-icon>
+    <!-- <span>Welcome to Dashboard</span> -->
+</div>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0">
+            <div class="card-header">
+                <h5 class="card-title">Total Students</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="count">{{ stats?.total_students }}</span>
+                        <p>
+                            <img src="assets/images/dashboard/arrow-up.svg" alt="arrow up" />
+                            <span class="text-success"> +5.66% <u class="text-decoration-none last-month">vs last
+                                    month</u></span>
+                        </p>
+                    </div>
+                    <div class="icon-cover">
+                        <img src="assets/images/dashboard/students-blue.svg" alt="students" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0">
+            <div class="card-header">
+                <h5 class="card-title">Total Teachers</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="count">{{ stats?.total_teachers }}</span>
+                        <p>
+                            <img src="assets/images/dashboard/arrow-up.svg" alt="arrow up" />
+                            <span class="text-success"> +8.21% <u class="text-decoration-none last-month">vs last
+                                    month</u></span>
+                        </p>
+                    </div>
+                    <div class="icon-cover">
+                        <img src="assets/images/dashboard/teachers-blue.svg" alt="teachers" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0">
+            <div class="card-header">
+                <h5 class="card-title">Total Resources</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="count">3,847</span>
+                        <p>
+                            <img src="assets/images/dashboard/arrow-up.svg" alt="arrow-up" />
+                            <span class="text-success"> +15.3% <u class="text-decoration-none last-month">vs last
+                                    month</u></span>
+                        </p>
+                    </div>
+                    <div class="icon-cover">
+                        <img src="assets/images/dashboard/resources-blue.svg" alt="resources" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0">
+            <div class="card-header">
+                <h5 class="card-title">AI Processed Docs</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="count">1,294</span>
+                        <p>
+                            <img src="assets/images/dashboard/arrow-up.svg" alt="arrow-up" />
+                            <span class="text-success"> +22.7% <u class="text-decoration-none last-month">vs last
+                                    month</u></span>
+                        </p>
+                    </div>
+                    <div class="icon-cover">
+                        <img src="assets/images/dashboard/ai-blue.svg" alt="AI Processed Docs" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-6 col-lg-6">
+        <div class="card border-0">
+            <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                <div>
+                    <h5 class="graph-title">Resource Views</h5>
+                    <h5 class="graph-subtitle">Monthly resource view statistics</h5>
+                </div>
+                <img src="assets/images/dashboard/progress.svg" alt="progress" />
+            </div>
+            <div class="card-body">
+                @if (!isLoading) {
+                <canvas #resourcesChart></canvas>
+                } @else {
+                <div class="d-flex justify-content-center align-items-center">
+                    <mat-spinner diameter="40"></mat-spinner>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-6">
+        <div class="card border-0">
+            <div class="d-flex justify-content-between align-items-center px-3 py-2">
+                <div>
+                    <h5 class="graph-title">Downloads</h5>
+                    <h5 class="graph-subtitle">Monthly download statistics</h5>
+                </div>
+                <img src="assets/images/dashboard/download-blue.svg" alt="downloads" />
+            </div>
+            <div class="card-body">
+                @if (!isLoading) {
+                <canvas #downloadsChart></canvas>
+                } @else {
+                <div class="d-flex justify-content-center align-items-center">
+                    <mat-spinner diameter="40"></mat-spinner>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-6 col-lg-8">
+        <div class="card border-0">
+            <div class="card-header">
+                <div>
+                    <h5 class="graph-title">Recent Activity</h5>
+                    <h5 class="graph-subtitle">Latest actions and updates</h5>
+                </div>
+            </div>
+            <div class="card-body">
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card border-0">
+            <div class="card-header">
+                <div>
+                    <h5 class="graph-title">Quick Actions</h5>
+                    <h5 class="graph-subtitle">Common administrative tasks</h5>
+                </div>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-primary border-0 w-100 my-2">
+                    <div class="d-flex align-items-center gap-4 justify-content-start px-3">
+                        <img src="assets/images/dashboard/upload.svg" alt="upload" />
+                        <span>Upload Resource</span>
+                    </div>
+                </button>
+                <button class="btn btn-outline-dark border-2 w-100 my-2">
+                    <div class="d-flex align-items-center gap-4 justify-content-start px-3">
+                        <img src="assets/images/dashboard/add.svg" alt="add" />
+                        <span>Add Academic Board</span>
+                    </div>
+                </button>
+                <button class="btn btn-outline-dark border-2 w-100 my-2">
+                    <div class="d-flex align-items-center gap-4 justify-content-start px-3">
+                        <img src="assets/images/dashboard/users.svg" alt="add" />
+                        <span>Manage Users</span>
+                    </div>
+                </button>
+                <button class="btn btn-outline-dark border-2 w-100 my-2">
+                    <div class="d-flex align-items-center gap-4 justify-content-start px-3">
+                        <img src="assets/images/dashboard/reports.svg" alt="add" />
+                        <span>View Reports</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

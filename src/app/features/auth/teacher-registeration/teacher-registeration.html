@@ -1,0 +1,147 @@
+<div class="main-container">
+    <div class="row g-0 h-100">
+
+        <div class="col-lg-6 left-panel d-none d-lg-flex">
+            <div class="circle circle-top"></div>
+            <div class="circle circle-bottom"></div>
+
+            <div class="logo-container">
+                <img src="assets/images/brand/QEFAA-Logo.svg" alt="Amanah Logo" height="90" />
+            </div>
+
+            <div class="left-content">
+                <span class="heading">Start Your Learning</span>
+                <span class="heading">Journey Today</span>
+                <p class="sub-heading mt-3">Join our community of expert educators and make a difference in students'
+                    lives.</p>
+
+                <!-- <div class="stats-grid">
+                    <div class="stat-item"><strong class="count">10K+</strong><br>Active Students</div>
+                    <div class="stat-item"><strong class="count">500+</strong><br>Expert Teachers</div>
+                    <div class="stat-item"><strong class="count">50+</strong><br>Courses</div>
+                </div> -->
+            </div>
+        </div>
+
+        <div class="col-lg-6 right-panel">
+            <div class="login-card shadow">
+                <div class="text-center mb-4">
+                    <h2 class="card-heading">Create Account</h2>
+                    <p class="text-muted">Register as a Teacher</p>
+                </div>
+
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Full Name</mat-label>
+                                <input matInput type="text" required>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Email Address</mat-label>
+                                <input matInput type="email" required>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Phone Number (Optional)</mat-label>
+                                <input matInput type="text">
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Password</mat-label>
+                                <input matInput type="password" required>
+                                <mat-hint>
+                                    Minimum 6 characters
+                                </mat-hint>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Password</mat-label>
+                                <input matInput type="password" required>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-select placeholder="Highest Qualification*" required>
+                                    @for (qualification of qualifications; track qualification) {
+                                    <mat-option [value]="qualification.id">{{qualification.board_name}}</mat-option>
+                                    }
+                                </mat-select>
+                                <mat-error>
+                                    Qualification is required
+                                </mat-error>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Years of Teaching Experience</mat-label>
+                                <input matInput type="text" required>
+                            </mat-form-field>
+                        </div>
+                    </div>
+
+                    <mat-label>Subjects You Teach *</mat-label>
+                    <div class="row subjects-grid mb-3 p-0">
+                        <div class="col-6 py-3">
+                            <mat-checkbox color="primary">Mathematics</mat-checkbox><br>
+                            <mat-checkbox color="primary">English</mat-checkbox><br>
+                            <mat-checkbox color="primary">Physics</mat-checkbox><br>
+                            <mat-checkbox color="primary">Biology</mat-checkbox><br>
+                            <mat-checkbox color="primary">History</mat-checkbox><br>
+                            <mat-checkbox color="primary">Languages</mat-checkbox><br>
+                        </div>
+                        <div class="col-6 py-3">
+                            <mat-checkbox color="primary">Science</mat-checkbox><br>
+                            <mat-checkbox color="primary">Social Studies</mat-checkbox><br>
+                            <mat-checkbox color="primary">Chemistry</mat-checkbox><br>
+                            <mat-checkbox color="primary">Computer Science</mat-checkbox><br>
+                            <mat-checkbox color="primary">Geography</mat-checkbox><br>
+                            <mat-checkbox color="primary">Arts</mat-checkbox><br>
+                        </div>
+                    </div>
+
+                    <mat-label>Academic Boards You Teach *</mat-label>
+                    <div class="row subjects-grid mb-3 p-0">
+                        <div class="col-12 py-3">
+                            <mat-checkbox color="primary">CBSE - Central Board of Secondary Education</mat-checkbox><br>
+                            <mat-checkbox color="primary">ICSE - Indian Certificate of Secondary
+                                Education</mat-checkbox><br>
+                            <mat-checkbox color="primary">State Board</mat-checkbox><br>
+                            <mat-checkbox color="primary">IB - International Baccalaureate</mat-checkbox><br>
+                            <mat-checkbox color="primary">Cambridge International</mat-checkbox><br>
+                            <mat-checkbox color="primary">Other</mat-checkbox><br>
+                        </div>
+                    </div>
+
+                    <mat-form-field appearance="outline" class="w-100 mb-2">
+                        <mat-label>Bio / Teaching Philosophy (Optional)</mat-label>
+                        <textarea matInput rows="4" placeholder="Tell us about your teaching experience..."
+                            cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="3"
+                            cdkAutosizeMaxRows="8"></textarea>
+                        <mat-hint>
+                            Tell us about your teaching experience and approach
+                        </mat-hint>
+                    </mat-form-field>
+
+                    <!-- <div class="d-flex justify-content-between align-items-center mb-2">
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div> -->
+                    <button class="btn btn-outline-dark w-100 my-2" (click)="backToRoleSelection()">
+                        Back to Role Selection
+                    </button>
+
+                    <button class="btn btn-primary w-100 my-2" (click)="studentSubmit()">
+                        Create Account
+                    </button>
+
+                    <p class="text-center mt-4">
+                        Already have an account? <a href="#" class="create-link">Sign In</a>
+                    </p>
+                </form>
+            </div>
+            <div class="legal-text">
+                By creating an account, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u
+                    class="text-decoration-none">Privacy Policy</u>
+            </div>
+        </div>
+    </div>
+</div>

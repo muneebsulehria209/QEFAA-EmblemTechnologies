@@ -1,0 +1,58 @@
+<div class="filterContainer">
+    <div class="filterHeader">
+        <button type="button" class="btn" (click)="close.emit()">
+            <i class="bi bi-arrow-left"></i>
+        </button>
+        <h2 class="title m-0">Filters</h2>
+    </div>
+
+    <div class="filterBody">
+        <form [formGroup]="filterForm" class="filterContainer">
+            <div class="mb-2">
+                <label>Date</label>
+                <input type="date" class="form-control border-0" placeholder="Recent" />
+            </div>
+            <div class="mb-2">
+                <label>Time</label>
+                <input type="time" class="form-control border-0" placeholder="Recent" />
+            </div>
+            <div class="mb-2">
+                <label>ID</label>
+                <input type="text" class="form-control border-0" placeholder="Enter Id" />
+            </div>
+            <div class="mb-2">
+                <label>Slaughterer</label>
+                <input type="text" class="form-control border-0" placeholder="Enter Slaughterer" />
+            </div>
+            <div class="mb-2">
+                <label>Email</label>
+                <input type="email" class="form-control border-0" placeholder="Enter Email" />
+            </div>
+            <div class="mb-2">
+                <label>Phone</label>
+                <input type="text" class="form-control border-0" placeholder="Enter Phone" />
+            </div>
+            <div class="mb-2">
+                <label>Date of birth</label>
+                <input type="date" class="form-control border-0" placeholder="Enter Date of birth" />
+            </div>
+            <div class="mb-2">
+                <label>Count</label>
+                <div class="toggle-group">
+                    <button type="button" [class.active]="filterForm.value.screen_status === 'Online'"
+                        (click)="setToggle('screen_status', 'Online')">
+                        Online
+                    </button>
+                    <button type="button" [class.active]="filterForm.value.screen_status === 'Offline'"
+                        (click)="setToggle('screen_status', 'Offline')">
+                        Offline
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="filterFooter">
+        <button class="btn btn-primary w-100" (click)="applyFilters()">Apply Filters</button>
+        <button class="btn btn-light w-100" (click)="resetFilters()">Reset Filters</button>
+    </div>
+</div>

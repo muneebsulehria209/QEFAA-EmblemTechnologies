@@ -1,0 +1,195 @@
+::ng-deep .mat-mdc-form-field {
+  margin-bottom: 0.75rem;
+}
+
+::ng-deep .mat-mdc-form-field-error-wrapper {
+  padding: 0 !important;
+}
+
+::ng-deep .mat-mdc-form-field-hint-wrapper {
+  padding: 0 !important;
+}
+
+::ng-deep .mdc-checkbox__background {
+  border-color: #1D60E5 !important;
+}
+::ng-deep .mdc-checkbox__native-control:enabled:checked~.mdc-checkbox__background, .mdc-checkbox__native-control:enabled:indeterminate~.mdc-checkbox__background {
+  background-color: #1D60E5 !important;
+}
+
+.main-container {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.left-panel {
+  background: linear-gradient(135deg, #1D60E5 0%, #1B5EE1 11.11%, #1A5BDE 22.22%, #1859DA 33.33%, #1657D6 44.44%, #1454D3 55.56%, #1352CF 66.67%, #1150CB 77.78%, #0F4DC8 88.89%, #0D4BC4 100%);
+  position: relative;
+  color: white;
+  padding: 60px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.circle-top {
+  width: 256px;
+  height: 256px;
+  top: -128px;
+  left: -128px;
+}
+
+.circle-bottom {
+  width: 384px;
+  height: 384px;
+  bottom: -128px;
+  right: -128px;
+}
+
+.logo-container {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.heading {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 36px;
+  line-height: 45px;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+}
+
+.sub-heading {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+}
+
+.count {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+}
+
+.stat-item {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+}
+
+.left-content {
+  max-width: 500px;
+  z-index: 2;
+}
+
+.left-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.stats-grid {
+  display: flex;
+  gap: 40px;
+  margin-top: 50px;
+}
+
+.login-card {
+background: white;
+  width: 100%;
+  max-width: 100%;
+  padding: 40px;
+  border-radius: 16px;
+  /* This is the magic: it stays centered if there is room, 
+     but pushes to the top if the content grows */
+  margin-bottom: 24px; 
+  flex-shrink: 0; /* Prevents the card itself from squishing */
+}
+
+.card-heading {
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #0A0A0A;
+}
+
+.card-sub-heading {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #717182;
+}
+
+.forgot-link {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  color: #1D60E5;
+  text-decoration: none;
+}
+
+.create-link {
+  font-family: 'Figtree', sans-serif;
+  font-weight: 600;
+  font-style: SemiBold;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #1D60E5;
+  text-decoration: none;
+}
+
+.right-panel {
+background-color: #F9FAFB;
+  height: 100vh;
+  overflow-y: auto; /* This enables scrolling */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Remove justify-content: center; */
+  padding: 60px 20px; /* Gives consistent breathing room at top and bottom */
+}
+
+.legal-text {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  text-align: center;
+  color: #6A7282;
+  margin-top: 32px;
+}
+
+.subjects-grid{
+  border-radius: 4px;
+  background-color: #F3F4F6;
+}

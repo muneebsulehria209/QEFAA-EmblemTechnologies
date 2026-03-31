@@ -1,0 +1,182 @@
+<div class="d-flex justify-content-between align-items-center dialog-header">
+  <div>
+    <h2 class="dialog-title mb-0">{{ isEditMode ? 'Edit' : 'Upload New' }} Resource</h2>
+    <p class="dialog-subtitle">Add a new educational resource to the platform</p>
+  </div>
+  <img src="assets/images/brand/close.svg" alt="add button" class="pointer" (click)="onCancel()" />
+</div>
+
+<mat-dialog-content class="pt-0">
+  <form [formGroup]="form" class="d-flex flex-column gap-2">
+    <div class="row">
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Title</mat-label>
+          <input matInput formControlName="title" placeholder="e.g. Cambridge">
+          <mat-error *ngIf="form.controls['title'].hasError('required')">
+            Title is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="2"
+            placeholder="Brief description of the resource..."></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Board</mat-label>
+          <mat-select formControlName="board_id" placeholder="Select board">
+            @for (board of boards; track board) {
+            <mat-option [value]="board.id">{{board.name}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['board_id'].hasError('required')">
+            Board is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Level</mat-label>
+          <mat-select formControlName="level_id" placeholder="Select level">
+            @for (level of levels; track level) {
+            <mat-option [value]="level.id">{{level.level_name}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['level_id'].hasError('required')">
+            Level is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subject</mat-label>
+          <mat-select formControlName="subject_id" placeholder="Select subject">
+            @for (subject of subjects; track subject) {
+            <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['subject_id'].hasError('required')">
+            Subject is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Year</mat-label>
+          <mat-select formControlName="year" placeholder="Select year">
+            @for (year of years; track year) {
+            <mat-option [value]="year.value">{{year.text}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['year'].hasError('required')">
+            Year is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Resource Type</mat-label>
+          <mat-select formControlName="resource_type" placeholder="Select resource type">
+            @for (type of resourceTypes; track type) {
+            <mat-option [value]="type.value">{{type.text}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['resource_type'].hasError('required')">
+            Resource Type is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Difficulty Level</mat-label>
+          <mat-select formControlName="difficulty_level" placeholder="Select difficulty level">
+            @for (level of difficultyLevels; track level) {
+            <mat-option [value]="level.value">{{level.text}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['difficulty_level'].hasError('required')">
+            Difficulty Level is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Session</mat-label>
+          <mat-select formControlName="session" placeholder="Select session">
+            @for (session of sessions; track session) {
+            <mat-option [value]="session.value">{{session.text}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['session'].hasError('required')">
+            Session is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-6 col-lg-6 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Region</mat-label>
+          <mat-select formControlName="region" placeholder="Select region">
+            @for (region of regions; track region) {
+            <mat-option [value]="region.value">{{region.text}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['region'].hasError('required')">
+            Region is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-label>Upload PDF</mat-label>
+        <div class="upload-container" (click)="fileInput.click()" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class.drag-over]="isDragging"
+          *ngIf="!selectedFile || !existingFileName">
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept="application/pdf" hidden>
+          <div class="upload-content text-center">
+            <img src="assets/images/brand/upload.svg" alt="add button" class="pointer mb-2" (click)="onCancel()" />
+            <p class="main-text mb-0">Click to upload or drag and drop</p>
+            <p class="sub-text">PDF files only (max 10MB)</p>
+          </div>
+        </div>
+
+        <div *ngIf="selectedFile?.name || existingFileName" class="selected-file-info mt-2">
+          <span>{{ selectedFile?.name || existingFileName }}</span>
+          <button mat-icon-button color="warn" (click)="removeFile(); $event.stopPropagation()">
+            <img src="assets/images/brand/delete.svg" alt="add button" class="pointer" (click)="onCancel()" />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Tags (comma-separated)</mat-label>
+          <input matInput formControlName="tags" placeholder="e.g. Cambridge, Physics, Tutorial">
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+  <div *ngIf="!selectedFile && !existingFileName" class="text-danger mt-1 small">
+    * Please upload a PDF resource to continue.
+</div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-3 pb-3 px-3">
+  <button (click)="onCancel()" class="btn btn-outline-dark py-1 px-3">Cancel</button>
+  <button (click)="onSubmit()" [disabled]="!form.valid || isLoading || (!selectedFile && !existingFileName)" class="btn btn-primary py-1 px-3">
+    {{ isEditMode ? 'Update' : 'Save' }}
+  </button>
+</mat-dialog-actions>

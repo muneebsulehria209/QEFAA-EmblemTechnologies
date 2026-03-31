@@ -1,0 +1,133 @@
+<div class="main-container">
+    <div class="row g-0 h-100">
+
+        <div class="col-lg-6 left-panel d-none d-lg-flex">
+            <div class="circle circle-top"></div>
+            <div class="circle circle-bottom"></div>
+
+            <div class="logo-container">
+                <img src="assets/images/brand/QEFAA-Logo.svg" alt="Amanah Logo" height="90" />
+            </div>
+
+            <div class="left-content">
+                <span class="heading">Start Your Learning</span>
+                <span class="heading">Journey Today</span>
+                <p class="sub-heading mt-3">Create your account and unlock access to personalized education content
+                    tailored to your learning goals.</p>
+
+                <!-- <div class="stats-grid">
+                    <div class="stat-item"><strong class="count">10K+</strong><br>Active Students</div>
+                    <div class="stat-item"><strong class="count">500+</strong><br>Expert Teachers</div>
+                    <div class="stat-item"><strong class="count">50+</strong><br>Courses</div>
+                </div> -->
+            </div>
+        </div>
+
+        <div class="col-lg-6 right-panel">
+            <div class="login-card shadow">
+                <div class="text-center mb-4">
+                    <h2 class="card-heading">Create Account</h2>
+                    <p class="text-muted">Register as a Student</p>
+                </div>
+
+                <form>
+                    <div class="row">
+                        <div class="col-12">
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Full Name</mat-label>
+                                <input matInput type="text" required>
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Email Address</mat-label>
+                                <input matInput type="email" required>
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Phone Number (Optional)</mat-label>
+                                <input matInput type="text">
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Password</mat-label>
+                                <input matInput type="password" required>
+                                <mat-hint>
+                                    Minimum 6 characters
+                                </mat-hint>
+        
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-label>Password</mat-label>
+                                <input matInput type="password" required>
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-select placeholder="Academic Board*" required>
+                                    @for (board of boards; track board) {
+                                    <mat-option [value]="board.id">{{board.board_name}}</mat-option>
+                                    }
+                                </mat-select>
+                                <mat-error>
+                                    Board is required
+                                </mat-error>
+                            </mat-form-field>
+        
+                            <mat-form-field appearance="outline" class="w-100 mb-2">
+                                <mat-select placeholder="Grade Level*" required>
+                                    @for (grade of grades; track grade) {
+                                    <mat-option [value]="grade.id">{{grade.grade_name}}</mat-option>
+                                    }
+                                </mat-select>
+                                <mat-error>
+                                    Grade Level is required
+                                </mat-error>
+                            </mat-form-field>
+
+                        </div>
+                    </div>
+
+                    <mat-label>Subjects of Interest *</mat-label>
+                    <div class="row subjects-grid mb-3 p-0">
+                        <div class="col-6">
+                            <mat-checkbox color="primary">Mathematics</mat-checkbox><br>
+                            <mat-checkbox color="primary">English</mat-checkbox><br>
+                            <mat-checkbox color="primary">Physics</mat-checkbox><br>
+                            <mat-checkbox color="primary">Biology</mat-checkbox><br>
+                            <mat-checkbox color="primary">History</mat-checkbox><br>
+                            <mat-checkbox color="primary">Languages</mat-checkbox><br>
+                        </div>
+                        <div class="col-6">
+                            <mat-checkbox color="primary">Science</mat-checkbox><br>
+                            <mat-checkbox color="primary">Social Studies</mat-checkbox><br>
+                            <mat-checkbox color="primary">Chemistry</mat-checkbox><br>
+                            <mat-checkbox color="primary">Computer Science</mat-checkbox><br>
+                            <mat-checkbox color="primary">Geography</mat-checkbox><br>
+                            <mat-checkbox color="primary">Arts</mat-checkbox><br>
+                        </div>
+                    </div>
+
+                    <!-- <div class="d-flex justify-content-between align-items-center mb-2">
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div> -->
+                    <button class="btn btn-outline-dark w-100 my-2" (click)="backToRoleSelection()">
+                        Back to Role Selection
+                    </button>
+
+                    <button class="btn btn-primary w-100 my-2" (click)="studentSubmit()">
+                        Create Account
+                    </button>
+
+
+                    <p class="text-center mt-4">
+                        Already have an account? <a href="#" class="create-link">Sign In</a>
+                    </p>
+                </form>
+            </div>
+            <div class="legal-text">
+                By creating an account, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u
+                    class="text-decoration-none">Privacy Policy</u>
+            </div>
+        </div>
+    </div>
+</div>

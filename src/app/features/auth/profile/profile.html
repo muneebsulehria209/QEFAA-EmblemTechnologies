@@ -1,0 +1,99 @@
+<h6>Profile Settings</h6>
+<p class="text-muted">Manage your account information and preferences</p>
+
+<div class="container">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="row">
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Full Name</mat-label>
+                    <input matInput type="text" formControlName="name" placeholder="Enter full name" />
+                    <mat-error *ngIf="form.get('name')?.hasError('required')">
+                        Full name is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Date of birth</mat-label>
+                    <input matInput type="date" formControlName="date_of_birth" placeholder="Enter date of birth" />
+                    <mat-error *ngIf="form.get('date_of_birth')?.hasError('required')">
+                        Date of birth is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Zip Code</mat-label>
+                    <input matInput type="text" formControlName="zipcode" placeholder="Enter zip code" />
+                    <mat-error *ngIf="form.get('zipcode')?.hasError('required')">
+                        Zip code is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>City</mat-label>
+                    <input matInput type="text" formControlName="city" placeholder="Enter city" />
+                    <mat-error *ngIf="form.get('city')?.hasError('required')">
+                        City is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Company Name</mat-label>
+                    <input matInput type="text" formControlName="companyName" placeholder="Enter company name" />
+                    <mat-error *ngIf="form.get('companyName')?.hasError('required')">
+                        Company name is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+            <div class="col-3">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Gender</mat-label>
+                    <mat-select formControlName="gender">
+                        @for (item of genders; track item) {
+                        <mat-option [value]="item.value">{{item.viewValue}}</mat-option>
+                        }
+                    </mat-select>
+                    <mat-error *ngIf="form.get('gender')?.hasError('required')">
+                        Gender is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" formControlName="email" placeholder="Enter email"
+                        [readonly]="form.get('email')?.value" />
+                    <mat-error *ngIf="form.get('email')?.hasError('email')">
+                        Enter a valid email
+                    </mat-error>
+                    <mat-error *ngIf="form.get('email')?.hasError('maxlength')">
+                        Email cannot exceed 35 digits
+                    </mat-error>
+                    <mat-error *ngIf="form.get('email')?.hasError('required')">
+                        Email is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 my-3">
+                <a routerLink="/forgot-password" class="text-secondary" style="cursor: pointer;">Reset Password?</a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 my-3">
+                <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+                    Update Profile
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

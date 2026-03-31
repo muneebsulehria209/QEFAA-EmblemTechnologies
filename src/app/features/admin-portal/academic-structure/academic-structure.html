@@ -1,0 +1,263 @@
+<div>
+    <h2 class="page-header">Academic Structure Management</h2>
+    <h2 class="page-subheader">Manage boards, levels, subjects, and topics.</h2>
+</div>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-12 col-lg-12">
+        <mat-tab-group class="custom-tab-group">
+            <mat-tab label="Boards">
+                <div class="tab-content py-3">
+                    <div class="card border-0">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="page-header">Examination Boards</h2>
+                                <h2 class="page-subheader">Manage educational boards and curricula</h2>
+                            </div>
+                            <button class="btn btn-primary px-3" type="button" (click)="openBoardDialog()">
+                                <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
+                                Add Board
+                            </button>
+                        </div>
+                        <div class="card-body py-3">
+                            <div class="table">
+                                <div class="mat-elevation-z8">
+                                    <table mat-table [dataSource]="boardDataSource">
+                                        <ng-container matColumnDef="name">
+                                            <th mat-header-cell *matHeaderCellDef> Board Name </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.name}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="board_code">
+                                            <th mat-header-cell *matHeaderCellDef> Code </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.board_code}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="total_levels">
+                                            <th mat-header-cell *matHeaderCellDef> Levels </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.total_levels}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="total_subjects">
+                                            <th mat-header-cell *matHeaderCellDef> Subjects </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element?.total_subjects}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="status">
+                                            <th mat-header-cell *matHeaderCellDef> Status </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span [ngClass]="element.status === 'Active' ? 'active' : 'inactive'" class="badge m-1">
+                                                    {{ element.status }}
+                                                </span>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="action">
+                                            <th mat-header-cell *matHeaderCellDef> Actions </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img src="assets/images/brand/edit.svg" alt="edit button"
+                                                        class="pointer me-3" (click)="openBoardDialog(element)"/>
+                                                    <img src="assets/images/brand/delete.svg" alt="delete button"
+                                                        class="pointer me-3" (click)="deleteBoard(element)" />
+                                                </div>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="board_columns"></tr>
+                                        <tr mat-row *matRowDef="let row; columns: board_columns;"></tr>
+                                        <tr class="mat-row" *matNoDataRow>
+                                            <td class="text-center" [attr.colspan]="board_columns.length">
+                                                No data available
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
+                                        showFirstLastButtons aria-label="Select items per page">
+                                    </mat-paginator>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Levels">
+                <div class="tab-content py-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="page-header">Academic Levels</h2>
+                                <h2 class="page-subheader">Manage grade levels and educational stages</h2>
+                            </div>
+                            <button class="btn btn-primary px-3" type="button" (click)="openLevelDialog()">
+                                <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
+                                Add Level
+                            </button>
+                        </div>
+                        <div class="card-body py-3">
+                            <div class="table">
+                                <div class="mat-elevation-z8">
+                                    <table mat-table [dataSource]="levelDataSource">
+                                        <ng-container matColumnDef="level_name">
+                                            <th mat-header-cell *matHeaderCellDef> Level Name </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.level_name}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="level_code">
+                                            <th mat-header-cell *matHeaderCellDef> Code </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.level_code}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="description">
+                                            <th mat-header-cell *matHeaderCellDef> Description </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.description}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="board">
+                                            <th mat-header-cell *matHeaderCellDef> Board </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element?.board?.name}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="status">
+                                            <th mat-header-cell *matHeaderCellDef> Status </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span [ngClass]="element.status === 'Active' ? 'active' : 'inactive'" class="badge m-1">
+                                                    {{ element.status }}
+                                                </span>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="action">
+                                            <th mat-header-cell *matHeaderCellDef> Actions </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img src="assets/images/brand/edit.svg" alt="edit button"
+                                                        class="pointer me-3" (click)="openLevelDialog(element)"/>
+                                                    <img src="assets/images/brand/delete.svg" alt="delete button"
+                                                        class="pointer me-3" (click)="deleteLevel(element)" />
+                                                </div>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="level_columns"></tr>
+                                        <tr mat-row *matRowDef="let row; columns: level_columns;"></tr>
+                                        <tr class="mat-row" *matNoDataRow>
+                                            <td class="text-center" [attr.colspan]="level_columns.length">
+                                                No data available
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
+                                        showFirstLastButtons aria-label="Select items per page">
+                                    </mat-paginator>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+
+            <mat-tab label="Subjects">
+                <div class="tab-content py-3">
+                    <div class="card border-0">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="page-header">Subjects</h2>
+                                <h2 class="page-subheader">Manage subject categories and curricula</h2>
+                            </div>
+                            <button class="btn btn-primary px-3" type="button" (click)="openSubjectDialog()">
+                                <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
+                                Add Subject
+                            </button>
+                        </div>
+                        <div class="card-body py-3">
+                            <div class="table">
+                                <div class="mat-elevation-z8">
+                                    <table mat-table [dataSource]="subjectDataSource">
+                                        <ng-container matColumnDef="subject_name">
+                                            <th mat-header-cell *matHeaderCellDef> Subject Name </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.subject_name}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="subject_code">
+                                            <th mat-header-cell *matHeaderCellDef> Code </th>
+                                            <td mat-cell *matCellDef="let element"> {{element.subject_code}} </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="category">
+                                            <th mat-header-cell *matHeaderCellDef> Category </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element.category}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="level">
+                                            <th mat-header-cell *matHeaderCellDef> Level </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                {{element?.level?.level_name
+}}
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="status">
+                                            <th mat-header-cell *matHeaderCellDef> Status </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <span [ngClass]="element.status === 'Active' ? 'active' : 'inactive'" class="badge m-1">
+                                                    {{ element.status }}
+                                                </span>
+                                            </td>
+                                        </ng-container>
+
+                                        <ng-container matColumnDef="action">
+                                            <th mat-header-cell *matHeaderCellDef> Actions </th>
+                                            <td mat-cell *matCellDef="let element">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <img src="assets/images/brand/edit.svg" alt="edit button"
+                                                        class="pointer me-3" (click)="openSubjectDialog(element)"/>
+                                                    <img src="assets/images/brand/delete.svg" alt="delete button"
+                                                        class="pointer me-3" (click)="deleteSubject(element)" />
+                                                </div>
+                                            </td>
+                                        </ng-container>
+
+                                        <tr mat-header-row *matHeaderRowDef="subject_columns"></tr>
+                                        <tr mat-row *matRowDef="let row; columns: subject_columns;"></tr>
+                                        <tr class="mat-row" *matNoDataRow>
+                                            <td class="text-center" [attr.colspan]="subject_columns.length">
+                                                No data available
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
+                                        showFirstLastButtons aria-label="Select items per page">
+                                    </mat-paginator>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+</div>

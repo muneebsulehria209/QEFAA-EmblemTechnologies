@@ -1,0 +1,67 @@
+<div class="main-container">
+    <div class="row g-0 h-100">
+
+        <div class="col-lg-6 left-panel d-none d-lg-flex">
+            <div class="circle circle-top"></div>
+            <div class="circle circle-bottom"></div>
+
+            <div class="logo-container">
+                <img src="assets/images/brand/QEFAA-Logo.svg" alt="Amanah Logo" height="90" />
+            </div>
+
+            <div class="left-content">
+                <span class="heading">Empowering Education For All Ages</span>
+                <p class="sub-heading mt-3">Join thousands of students and teachers in our mission to provide quality
+                    education accessible to
+                    everyone, everywhere.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-item"><strong class="count">10K+</strong><br>Active Students</div>
+                    <div class="stat-item"><strong class="count">500+</strong><br>Expert Teachers</div>
+                    <div class="stat-item"><strong class="count">50+</strong><br>Courses</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 right-panel">
+            <div class="login-card shadow">
+                <div class="text-center mb-4">
+                    <h2 class="card-heading">Welcome Back</h2>
+                    <p class="text-muted">Sign in to continue your learning journey</p>
+                </div>
+
+                <form [formGroup]="form">
+                    <mat-form-field appearance="outline" class="w-100 mb-2">
+                        <mat-label>Email Address</mat-label>
+                        <input matInput type="email" formControlName="email" required>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="w-100 mb-2">
+                        <mat-label>Password</mat-label>
+                        <input matInput type="password" formControlName="password" required>
+                    </mat-form-field>
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <mat-checkbox color="primary">Remember me</mat-checkbox>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-2" (click)="onSubmit()">
+                        Super Admin Sign In
+                    </button>
+
+                    <button class="btn btn-outline-primary w-100" (click)="studentSubmit()">
+                        Student Sign In
+                    </button>
+
+                    <p class="text-center mt-4">
+                        Don't have an account? <a (click)="navigateToRegister()" class="create-link pointer">Create Account</a>
+                    </p>
+                </form>
+            </div>
+            <div class="legal-text">
+                By signing in, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u class="text-decoration-none">Privacy Policy</u>
+            </div>
+        </div>
+    </div>
+</div>

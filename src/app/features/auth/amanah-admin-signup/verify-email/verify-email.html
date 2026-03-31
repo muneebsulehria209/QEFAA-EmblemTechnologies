@@ -1,0 +1,36 @@
+<div class="min-vh-100 bg-light d-flex flex-column position-relative overflow-hidden">
+    <div class="amanah-icon">
+        <img src="assets/images/sidebar/amanah-icon.svg" alt="Amanah Icon" />
+    </div>
+
+    <div class="blur-circle blur-circle-left"></div>
+    <div class="blur-circle blur-circle-right"></div>
+
+    <div class="flex-grow-1 d-flex align-items-center justify-content-center p-5 px-md-5">
+        <div class="bg-white rounded-4 shadow p-4 p-md-5 signup-card">
+            <div class="text-center mb-3">
+                <img src="assets/images/sidebar/amanah-logo.svg" alt="Amanah Logo" height="90" />
+            </div>
+
+            <h4 class="text-center mb-4">Check email</h4>
+            <p class="text-center text-muted">Follow email instructions to verify your email</p>
+
+            <h4 class="text-center mb-4" *ngIf="token">Email Verify</h4>
+            <p class="text-center text-muted" *ngIf="token">Your Email Verified, Now you can login.</p>
+
+            <div class="text-center">
+                <img src="assets/images/sidebar/email.svg" alt="Amanah Logo" height="90" />
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a routerLink="/login" class="text-secondary" style="cursor: pointer;">Back to Login</a>
+    </div>
+
+    <div class="text-center text-muted small py-3">
+        <a href="https://seiyaj.com/wp-content/uploads/2026/01/ST_Privacy-Policy.pdf" target="_blank" class="text-muted text-decoration-none me-2 pointer">Terms of Use</a>
+        <span>·</span>
+        <a href="https://seiyaj.com/wp-content/uploads/2026/01/ST_TermsConditions.pdf" target="_blank" class="pointer">Privacy Policy</a>
+    </div>
+</div>

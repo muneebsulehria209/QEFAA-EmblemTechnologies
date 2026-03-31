@@ -1,0 +1,33 @@
+.footer {
+  position: sticky;
+  height: 23px;
+  bottom: 0px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 20px 10px 30px;
+  font-size: 14px;
+  color: #828282;
+  font-family: 'DM Sans';
+  background-color: #E8E8E8;
+}
+
+.footer-right a {
+  color: #999999;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+.footer-right a:hover {
+  text-decoration: underline;
+}
+
+.footer-left {
+  font-weight: 300;
+  font-size: 10px;
+}
+
+.footer-right {
+  font-weight: 300;
+  font-size: 10px;
+}

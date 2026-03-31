@@ -1,0 +1,16 @@
+<div class="heading">
+    <span>Live Feed</span>
+</div>
+
+<div class="row my-3">
+    <div class="col-4 pb-3" *ngFor="let camera of cameraArray">
+        <div class="card">
+            <div class="card-body">
+                <a [routerLink]="['/slaughterhouse-admin/live-feed/cameraView', camera.id]">
+                    <img class="w-100" [src]="camera.img" />
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
