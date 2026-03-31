@@ -50,8 +50,7 @@ Chart.register(
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule,
     // MatPaginator, 
-    MatTableModule, Filters,
-    CommonModule, Details, MatProgressSpinnerModule, FormsModule
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule
   ],
   providers: [provideNativeDateAdapter()],
 
