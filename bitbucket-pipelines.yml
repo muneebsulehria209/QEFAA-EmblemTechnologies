@@ -20,7 +20,7 @@ pipelines:
                 AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
                 AWS_DEFAULT_REGION: $AWS_REGION
                 S3_BUCKET: $S3_BUCKET
-                LOCAL_PATH: 'dist/amanah/browser/'
+                LOCAL_PATH: 'dist/qefaa/browser/'
                 DELETE_FLAG: 'true'
 
       # ----------------------------
@@ -39,10 +39,10 @@ pipelines:
 
             - aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com
 
-            - docker build -t amanah-frontend:latest .
-            - docker tag amanah-frontend:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/amanah-frontend:latest
+            - docker build -t qefaa-frontend:latest .
+            - docker tag qefaa-frontend:latest $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/qefaa-frontend:latest
 
-            - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/amanah-frontend:latest
+            - docker push $AWS_ACCOUNT_ID.dkr.ecr.$AWS_REGION.amazonaws.com/qefaa-frontend:latest
 
 definitions:
   services:

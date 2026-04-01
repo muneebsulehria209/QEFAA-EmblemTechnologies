@@ -24,7 +24,7 @@ WORKDIR /app
 RUN npm install -g http-server
 
 # Copy built files from build stage
-COPY --from=build /app/dist/amanah/browser ./dist
+COPY --from=build /app/dist/qefaa/browser ./dist
 
 EXPOSE 8080
 

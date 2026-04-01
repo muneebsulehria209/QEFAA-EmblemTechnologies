@@ -203,10 +203,10 @@
                                         <img src="assets/images/brand/download.svg" alt="download button"
                                             class="pointer me-3"
                                             (click)="downloadPdfForce(element.resource_file, element.title)" />
-                                        <img src="assets/images/brand/edit.svg" alt="edit button"
-                                            class="pointer me-3" (click)="openDialog(element)"/>
+                                        <img src="assets/images/brand/edit.svg" alt="edit button" class="pointer me-3"
+                                            (click)="openDialog(element)" />
                                         <img src="assets/images/brand/delete.svg" alt="delete button"
-                                            class="pointer me-3" (click)="deleteRecord(element)"/>
+                                            class="pointer me-3" (click)="deleteRecord(element)" />
                                     </div>
                                 </td>
                             </ng-container>
@@ -214,7 +214,11 @@
                             <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
                             <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
                             <tr class="mat-row" *matNoDataRow>
-                                <td class="text-center" [attr.colspan]="displayedColumns.length">
+                                <td class="text-center" [attr.colspan]="displayedColumns.length" *ngIf="isLoading">
+                                    Loading data, please wait...
+                                </td>
+                                <td class="text-center" [attr.colspan]="displayedColumns.length"
+                                    *ngIf="!isLoading && table_data.length === 0">
                                     No data available
                                 </td>
                             </tr>

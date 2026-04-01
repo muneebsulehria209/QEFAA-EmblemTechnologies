@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "amanah": {
+    "qefaa": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -72,10 +72,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "amanah:build:production"
+              "buildTarget": "qefaa:build:production"
             },
             "development": {
-              "buildTarget": "amanah:build:development"
+              "buildTarget": "qefaa:build:development"
             }
           },
           "options": {

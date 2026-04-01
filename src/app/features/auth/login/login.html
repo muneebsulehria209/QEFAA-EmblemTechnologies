@@ -6,7 +6,7 @@
             <div class="circle circle-bottom"></div>
 
             <div class="logo-container">
-                <img src="assets/images/brand/QEFAA-Logo.svg" alt="Amanah Logo" height="90" />
+                <img src="assets/images/brand/QEFAA-Logo.svg" alt="QEFAA Logo" height="90" />
             </div>
 
             <div class="left-content">
@@ -30,15 +30,38 @@
                     <p class="text-muted">Sign in to continue your learning journey</p>
                 </div>
 
-                <form [formGroup]="form">
+                <form [formGroup]="form" (ngSubmit)="onSubmit()">
                     <mat-form-field appearance="outline" class="w-100 mb-2">
                         <mat-label>Email Address</mat-label>
                         <input matInput type="email" formControlName="email" required>
+                        <mat-error *ngIf="form.get('email')?.hasError('email')">
+                            Enter a valid email
+                        </mat-error>
+                        <mat-error *ngIf="form.get('email')?.hasError('maxlength')">
+                            Email cannot exceed 35 digits
+                        </mat-error>
+                        <mat-error *ngIf="form.get('email')?.hasError('required')">
+                            Email is required
+                        </mat-error>
                     </mat-form-field>
 
                     <mat-form-field appearance="outline" class="w-100 mb-2">
                         <mat-label>Password</mat-label>
                         <input matInput type="password" formControlName="password" required>
+                        <mat-error *ngIf="form.get('password')?.hasError('required')">
+                            Password is required
+                        </mat-error>
+                        <mat-error
+                            *ngIf="form.get('password')?.hasError('minlength') && !form.get('password')?.hasError('required')">
+                            Password must be at least 6 characters
+                        </mat-error>
+                        <mat-error *ngIf="form.get('password')?.hasError('maxlength')">
+                            Password cannot exceed 35 digits
+                        </mat-error>
+                        <mat-error
+                            *ngIf="form.get('password')?.hasError('pattern') && !form.get('password')?.hasError('minlength')">
+                            Must include at least one number
+                        </mat-error>
                     </mat-form-field>
 
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -46,21 +69,18 @@
                         <a href="#" class="forgot-link">Forgot password?</a>
                     </div>
 
-                    <button class="btn btn-primary w-100 mb-2" (click)="onSubmit()">
-                        Super Admin Sign In
+                    <button class="btn btn-primary w-100 mb-2" type="submit" [disabled]="!form.valid">
+                        Sign In
                     </button>
-
-                    <button class="btn btn-outline-primary w-100" (click)="studentSubmit()">
-                        Student Sign In
-                    </button>
-
                     <p class="text-center mt-4">
-                        Don't have an account? <a (click)="navigateToRegister()" class="create-link pointer">Create Account</a>
+                        Don't have an account? <a routerLink="/role" class="create-link pointer">Create
+                            Account</a>
                     </p>
                 </form>
             </div>
             <div class="legal-text">
-                By signing in, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u class="text-decoration-none">Privacy Policy</u>
+                By signing in, you agree to our <u class="text-decoration-none">Terms of Service</u> and <u
+                    class="text-decoration-none">Privacy Policy</u>
             </div>
         </div>
     </div>

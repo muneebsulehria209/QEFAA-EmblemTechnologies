@@ -81,16 +81,4 @@ export class Login implements OnInit {
         }
       });
   }
-
-  superAdminSubmit() {
-    // this._router.navigate(['/role']);
-  }
-
-  studentSubmit() {
-    // this._router.navigate(['/role']);
-  }
-
-  navigateToRegister() {
-    this._router.navigate(['/role']);
-  }
 }

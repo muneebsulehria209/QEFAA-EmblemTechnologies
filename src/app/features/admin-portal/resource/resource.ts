@@ -18,6 +18,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { AddResource } from './add/add-resource';
+import { APP_DATA } from '../../../core/constants/constants';
 
 @Component({
   selector: 'app-resource',
@@ -32,6 +33,7 @@ import { AddResource } from './add/add-resource';
   styleUrl: './resource.scss',
 })
 export class Resource implements AfterViewInit {
+  readonly types = APP_DATA.types;
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
@@ -43,12 +45,6 @@ export class Resource implements AfterViewInit {
   boards: any = [];
   levels: any = [];
   subjects: any = [];
-  types: any = [
-    { value: 'past_paper', text: 'Past Paper' },
-    { value: 'notes', text: 'Notes' },
-    { value: 'worksheet', text: 'Worksheet' },
-    { value: 'marking_scheme', text: 'Marking Scheme' },
-  ];
   board_id: any;
   level_id: any;
   subject_id: any;
@@ -177,7 +173,7 @@ export class Resource implements AfterViewInit {
   }
 
   getResources() {
-    // this.isLoading = true;
+    this.isLoading = true;
     this.table_data = [];
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.resource.getAll;
@@ -213,7 +209,7 @@ export class Resource implements AfterViewInit {
           });
           this.tableDataSource.data = [];
           this.table_data = [];
-          // this.isLoading = false;
+          this.isLoading = false;
           return [];
         })
       )
@@ -227,7 +223,7 @@ export class Resource implements AfterViewInit {
             verticalPosition: 'top'
           });
           this.tableDataSource.data = res.data.resources;
-          // this.isLoading = false;
+          this.isLoading = false;
         }
       );
   }

@@ -90,14 +90,6 @@ export class Role implements OnInit {
       });
   }
 
-  registerStudent() {
-    this._router.navigate(['/student-registeration']);
-  }
-
-  registerTeacher() {
-    this._router.navigate(['/teacher-registeration']);
-  }
-
   navigateToLogin() {
     this._router.navigate(['/login']);
   }

@@ -84,7 +84,7 @@ body {
   z-index: 2;
 }
 
-.amanah-icon {
+.qefaa-icon {
   position: fixed;
   top: 4vw;
   right: 4vw;
@@ -92,7 +92,7 @@ body {
   pointer-events: none;
 }
 
-.amanah-icon img {
+.qefaa-icon img {
   width: clamp(120px, 20vw, 360px);
   height: auto;
   opacity: 0.9;
@@ -122,13 +122,13 @@ body {
 }
 
 @media (max-width: 992px) {
-  .amanah-icon img {
+  .qefaa-icon img {
     width: clamp(100px, 25vw, 260px);
   }
 }
 
 @media (max-width: 768px) {
-  .amanah-icon {
+  .qefaa-icon {
     display: none;
   }
 
@@ -404,6 +404,16 @@ label {
   color: #444444;
   --bs-badge-padding-x: 8.04px;
   --bs-badge-padding-y: 2.68px;
+}
+
+.active {
+    background-color: #DCFCE7;
+    color: #008236;
+}
+
+.inactive {
+    background-color: #FBE7E9;
+    color: #DC2626;
 }
 
 :root {

@@ -12,6 +12,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CustomValidators } from '../../../../core/validators/SpaceValidation';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { APP_DATA } from '../../../../core/constants/constants';
 
 @Component({
     selector: 'app-add-resource',
@@ -28,6 +29,10 @@ import { MatButtonModule } from '@angular/material/button';
     styleUrl: './add-resource.scss',
 })
 export class AddResource {
+    readonly years = APP_DATA.years;
+    readonly regions = APP_DATA.regions;
+    readonly difficultyLevels = APP_DATA.difficultyLevels;
+    readonly sessions = APP_DATA.sessions;
     form!: FormGroup;
     isLoading = false;
     snackBar = inject(MatSnackBar);
@@ -35,31 +40,11 @@ export class AddResource {
     boards: any = [];
     levels: any = [];
     subjects: any = [];
-    years: any = [
-        { value: '2024', text: '2024' },
-        { value: '2023', text: '2023' },
-        { value: '2022', text: '2022' },
-        { value: '2021', text: '2021' },
-        { value: '2020', text: '2020' },
-    ];
     resourceTypes: any = [];
-    difficultyLevels: any = [
-        { value: 'easy', text: 'Easy' },
-        { value: 'medium', text: 'Medium' },
-        { value: 'hard', text: 'Hard' },
-    ];
-    sessions: any = [
-        { value: 'may', text: 'May' },
-        { value: 'june', text: 'June' },
-    ];
-    regions: any = [
-        { value: 'region_1', text: 'Region 1' },
-        { value: 'region_2', text: 'Region 2' },
-        { value: 'region_3', text: 'Region 3' },
-    ];
     selectedFile: File | any = null;
     existingFileName: any = null;
     isDragging = false;
+
     constructor(
         private fb: FormBuilder,
         private apiService: ApiService,
@@ -67,7 +52,6 @@ export class AddResource {
         public dialogRef: MatDialogRef<any>,
         @Inject(MAT_DIALOG_DATA) public data: any
     ) {
-        // this.getLevels();
     }
 
     ngOnInit() {
@@ -90,42 +74,28 @@ export class AddResource {
             this.boards = this.data.boards || [];
             this.levels = this.data.levels || [];
             this.subjects = this.data.subjects || [];
-            // this.years = this.data.years || [];
             this.resourceTypes = this.data.types || [];
-            // this.difficultyLevels = this.data.difficultyLevels || [];
-            // this.sessions = this.data.sessions || [];
-            // this.regions = this.data.regions || [];
         }
         if (this.data?.formData) {
             this.isEditMode = true;
             this.existingFileName = this.getFileName(this.data.formData.resource_file);
-            console.log('Existing File Name:', this.existingFileName);
-            // this.selectedFile.name = this.data.formData.title || '';
             this.form.patchValue(this.data.formData);
         }
     }
 
     getFileName(url: string | null | undefined): string {
         if (!url || typeof url !== 'string') return '';
-
-        // 1. Remove any query parameters (e.g., ?expires=...)
         const urlWithoutParams = url.split('?')[0];
-
-        // 2. Split by forward slash and get the last part
         const parts = urlWithoutParams.split('/');
         const fileName = parts.pop() || '';
-
-        // 3. Clean up (in case of URL encoding like %20 for spaces)
         return decodeURIComponent(fileName);
     }
 
-    // Handle manual file selection
     onFileSelected(event: any) {
         const file = event.target.files[0];
         this.processFile(file);
     }
 
-    // Handle Drag & Drop
     onDragOver(event: DragEvent) {
         event.preventDefault();
         event.stopPropagation();
@@ -142,7 +112,6 @@ export class AddResource {
         event.preventDefault();
         event.stopPropagation();
         this.isDragging = false;
-
         const file = event.dataTransfer?.files[0];
         if (file) {
             this.processFile(file);
@@ -150,19 +119,16 @@ export class AddResource {
     }
 
     processFile(file: File) {
-        // Validate File Type
         if (file.type !== 'application/pdf') {
             alert('Please upload a PDF file.');
             return;
         }
 
-        // Validate File Size (10MB)
         const maxSize = 10 * 1024 * 1024;
         if (file.size > maxSize) {
             alert('File size exceeds 10MB limit.');
             return;
         }
-
         this.selectedFile = file;
         console.log('File Ready for Upload:', this.selectedFile);
     }
@@ -232,16 +198,10 @@ export class AddResource {
             const value = this.form.get(key)?.value;
             if (value !== null && value !== undefined) {
                 if (key !== 'resource_file' && this.selectedFile) {
-                formData.append(key, value);
+                    formData.append(key, value);
                 }
             }
         });
-        // if (this.selectedFile) {
-        //     formData.append('resource_file', this.selectedFile);
-        // }
-        // if (this.selectedFile instanceof File) {
-        //     formData.append('resource_file', this.selectedFile);
-        // }
         this.apiService
             .put(`${API_ENDPOINTS.resource.updateResource}/${this.data.formData.id}`, formData)
             .pipe(

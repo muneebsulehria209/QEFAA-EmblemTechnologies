@@ -5,6 +5,8 @@ import { Login } from './features/auth/login/login';
 import { Role } from './features/auth/role/role';
 import { StudentRegisteration } from './features/auth/student-registeration/student-registeration';
 import { TeacherRegisteration } from './features/auth/teacher-registeration/teacher-registeration';
+import { Verification } from './features/auth/verification/verification';
+import { Verified } from './features/auth/verified/verified';
 
 
 import { Dashboard } from './features/student-portal/dashboard/dashboard';
@@ -17,9 +19,9 @@ import { Zones } from './features/student-portal/zones/zones';
 import { Shift } from './features/student-portal/shift/shift';
 import { Alerts } from './features/student-portal/alerts/alerts';
 
-// Amanah Admin Signup Follow
-import { Register } from './features/auth/amanah-admin-signup/register/register';
-import { VerifyEmail } from './features/auth/amanah-admin-signup/verify-email/verify-email';
+// QEFAA Admin Signup Follow
+// import { Register } from './features/auth/qefaa-admin-signup/register/register';
+// import { VerifyEmail } from './features/auth/qefaa-admin-signup/verify-email/verify-email';
 
 import { Activation } from './features/auth/activation/activation';
 import { authGuard } from './core/guards/auth.guard';
@@ -36,6 +38,7 @@ import { Profile } from './features/auth/profile/profile';
 import { AdminDashboard } from './features/admin-portal/dashboard/dashboard';
 import { AcademicStructure } from './features/admin-portal/academic-structure/academic-structure';
 import { Resource } from './features/admin-portal/resource/resource';
+import { Student } from './features/admin-portal/student/student';
 
 
 export const routes: Routes = [
@@ -44,10 +47,12 @@ export const routes: Routes = [
   { path: 'role', component: Role },
   { path: 'student-registeration', component: StudentRegisteration },
   { path: 'teacher-registeration', component: TeacherRegisteration },
+  { path: 'verification', component: Verification }, // SlaughterHouse & govt admins
+  { path: 'verified', component: Verified }, // SlaughterHouse & govt admins
 
 
-  { path: 'signup', component: Register },  // Amanah Admin
-  { path: 'verify-email', component: VerifyEmail },  // Amanah Admin
+  // { path: 'signup', component: Register },  // QEFAA Admin
+  // { path: 'verify-email', component: VerifyEmail },  // QEFAA Admin
 
   { path: 'activation', component: Activation }, // SlaughterHouse & govt admins
 
@@ -88,13 +93,10 @@ export const routes: Routes = [
       { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
       { path: 'academic-structure', component: AcademicStructure, canActivate: [authGuard] },
       { path: 'resource', component: Resource, canActivate: [authGuard] },
-      // { path: 'slaughterer', component: AmanahSlaughterer, canActivate: [authGuard] },
-      // { path: 'animals', component: AmanahAnimals, canActivate: [authGuard] },
-      // { path: 'live-feed', component: AmanahLiveFeed, canActivate: [authGuard] },
+      { path: 'student', component: Student, canActivate: [authGuard] },
+
       { path: 'live-feed/cameraView/:id', component: CameraView, canActivate: [authGuard] },
       { path: 'video-player/:videoUrl', component: VideoPlayer, canActivate: [authGuard] },
-      // { path: 'devices', component: AmanahDevices, canActivate: [authGuard] },
-      // { path: 'regulatory', component: Regulatory, canActivate: [authGuard] },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

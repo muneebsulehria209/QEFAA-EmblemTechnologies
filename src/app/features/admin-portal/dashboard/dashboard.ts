@@ -4,10 +4,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatPaginator, } from '@angular/material/paginator';
-import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Filters } from '../../../shared/components/filters/filters';
-import { Details } from '../../../shared/components/details/details';
+import { MatTableModule } from '@angular/material/table';
 import { CommonModule } from '@angular/common';
 import {
   Chart,
@@ -46,27 +43,24 @@ Chart.register(
   BarElement,
 );
 @Component({
-  selector: 'app-amanah-dashboard',
+  selector: 'app-qefaa-dashboard',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule,
-    // MatPaginator, 
     MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule
   ],
   providers: [provideNativeDateAdapter()],
-
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
 export class AdminDashboard implements AfterViewInit {
   @ViewChild('resourcesChart') resourcesChartRef!: ElementRef<HTMLCanvasElement>;
   @ViewChild('downloadsChart') downloadsChartRef!: ElementRef<HTMLCanvasElement>;
-
   resourcesChart!: Chart;
   downloadsChart!: Chart;
   snackBar = inject(MatSnackBar);
-  stats: any = null;
-
   isLoading = false;
+  
+  stats: any = null;
   maxDate: Date = new Date();
   startDate: Date | null = null;
   endDate: Date | null = null;

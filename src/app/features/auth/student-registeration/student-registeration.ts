@@ -16,6 +16,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatIconModule } from '@angular/material/icon';
 import { CustomValidators } from '../../../core/validators/SpaceValidation';
+import { APP_DATA } from '../../../core/constants/constants';
 
 @Component({
   selector: 'app-student-registeration',
@@ -27,42 +28,115 @@ import { CustomValidators } from '../../../core/validators/SpaceValidation';
   styleUrl: './student-registeration.scss',
 })
 export class StudentRegisteration implements OnInit {
-  loginForm!: FormGroup;
+  readonly provinces = APP_DATA.provinces;
+  readonly languages = APP_DATA.languages;
+  readonly subjects = APP_DATA.subjectsOfInterest;
+  form!: FormGroup;
   showLoader: boolean = false;
   hidePassword = true;
-  boards: any = [
-    { id: 1, board_name: 'CBSE' },
-    { id: 2, board_name: 'ICSE' },
-    { id: 3, board_name: 'State Board' },
-  ];
-  grades: any = [
-    { id: 1, grade_name: 'CBSE' },
-    { id: 2, grade_name: 'ICSE' },
-    { id: 3, grade_name: 'State Board' },
-  ];
+  boards: any = [];
+  grades: any = [];
+  selectedSubjects: string[] = [];
   constructor(
     private fb: FormBuilder,
     private apiService: ApiService,
     private _router: Router,
     private snackBar: MatSnackBar,
-    private cd: ChangeDetectorRef
-  ) { }
+    private cdr: ChangeDetectorRef,
+  ) {
+    this.getBoards();
+    // this.getGrades();
+  }
 
   ngOnInit() {
-    this.loginForm = this.fb.group({
+    this.form = this.fb.group({
+      role: ['student'],
+      full_name: ['', [Validators.required, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
+      phone: ['', [Validators.nullValidator, Validators.minLength(10), Validators.maxLength(15), CustomValidators.noOnlyWhitespace]],
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), CustomValidators.noOnlyWhitespace]],
-    });
+      confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), CustomValidators.noOnlyWhitespace]],
+      academic_board_id: ['', [Validators.required]],
+      grade_level_id: ['', [Validators.required]],
+      school_name: ['', [Validators.required, Validators.maxLength(100), CustomValidators.noOnlyWhitespace]],
+      city: ['', [Validators.required, Validators.maxLength(100), CustomValidators.noOnlyWhitespace]],
+      province: ['', [Validators.required]],
+      mother_language: ['', [Validators.required]],
+      preferred_language: ['', [Validators.required]],
+      subjects_of_interest: [[], [Validators.required]],
+      other_language: ['', [Validators.nullValidator, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
+      terms_accepted: [false, [Validators.requiredTrue]]
+    }, { validators: this.passwordMatchValidator });
+  }
+
+  passwordMatchValidator(g: FormGroup) {
+    const password = g.get('password')?.value;
+    const confirmPassword = g.get('confirm_password')?.value;
+    if (!confirmPassword) return null;
+    return password === confirmPassword ? null : { mismatch: true };
+  }
+
+  onLanguageSelect(val: string) {
+    const currentVal = this.form.get('preferred_language')?.value;
+    this.form.get('preferred_language')?.setValue(currentVal === val ? null : val);
+  }
+
+  onSubjectChange(event: any, subjectValue: string) {
+    if (event.checked) {
+      this.selectedSubjects.push(subjectValue);
+    } else {
+      this.selectedSubjects = this.selectedSubjects.filter(s => s !== subjectValue);
+    }
+    this.form.get('subjects_of_interest')?.setValue(this.selectedSubjects);
+  }
+
+  getBoards() {
+    this.boards = [];
+    let url = API_ENDPOINTS.public.getBoards;
+    this.apiService
+      .get(url)
+      .pipe(
+        catchError((err) => {
+          this.boards = [];
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.boards = res.data;
+          this.cdr.detectChanges();
+        }
+      );
+  }
+
+  getGrades() {
+    this.grades = [];
+    // let url = API_ENDPOINTS.public.getGrades;
+    let url = `${API_ENDPOINTS.public.getGrades}/?board_id=${this.form.get('academic_board_id')?.value}`;
+    this.apiService
+      .get(url)
+      .pipe(
+        catchError((err) => {
+          this.grades = [];
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.grades = res.data;
+          this.cdr.detectChanges();
+        }
+      );
   }
 
   onSubmit() {
-    if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
     this.showLoader = true;
     this.apiService
-      .post(API_ENDPOINTS.auth.login, this.loginForm.value)
+      .post(API_ENDPOINTS.auth.signup, this.form.value)
       .pipe(
         catchError((err) => {
           this.snackBar.open(err.error.message || 'Something went wrong!', '', {
@@ -75,34 +149,17 @@ export class StudentRegisteration implements OnInit {
         }),
         finalize(() => {
           this.showLoader = false;
-          this.cd.detectChanges();
+          this.cdr.detectChanges();
         })
       )
       .subscribe((res: any) => {
-        localStorage.setItem('access_token', res?.data?.access_token);
-        localStorage.setItem('refresh_token', res?.data?.refresh_token);
-        localStorage.setItem('user', JSON.stringify(res?.data?.user));
-        if (res?.data?.user?.role === 'slaughter_admin') {
-          this._router.navigate(['/slaughterhouse-admin/dashboard']);
-        }
-        else if (res?.data?.user?.role === 'superadmin') {
-          this._router.navigate(['/admin-portal/dashboard']);
-        }
-        else if (
-          res?.data?.user?.role === 'govt_admin' ||
-          res?.data?.user?.role === 'govt_regulator' ||
-          res?.data?.user?.role === 'govt_auditor'
-        ) {
-          this._router.navigate(['/govt_admin/dashboard']);
-        }
+        this.snackBar.open(res.message || 'Account created successfully! Please verify your email before logging in.', '', {
+          duration: 3000,
+          panelClass: ['success-snackbar'],
+          horizontalPosition: 'right',
+          verticalPosition: 'top'
+        });
+          this._router.navigate(['/activation']);
       });
-  }
-
-  backToRoleSelection() {
-    this._router.navigate(['/role']);
-  }
-
-  studentSubmit() {
-    this._router.navigate(['/role']);
   }
 }

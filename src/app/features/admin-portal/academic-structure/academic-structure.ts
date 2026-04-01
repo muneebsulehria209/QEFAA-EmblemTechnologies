@@ -69,7 +69,7 @@ export class AcademicStructure implements AfterViewInit {
   }
 
   getBoards() {
-    // this.isLoading = true;
+    this.isLoading = true;
     this.board_data = [];
     this.boardDataSource.data = [];
     let url = API_ENDPOINTS.boards.getAll;
@@ -85,7 +85,7 @@ export class AcademicStructure implements AfterViewInit {
           });
           this.boardDataSource.data = [];
           this.board_data = [];
-          // this.isLoading = false;
+          this.isLoading = false;
           return [];
         })
       )
@@ -99,7 +99,7 @@ export class AcademicStructure implements AfterViewInit {
             verticalPosition: 'top'
           });
           this.boardDataSource.data = res.data;
-          // this.isLoading = false;
+          this.isLoading = false;
         }
       );
   }
@@ -148,7 +148,7 @@ export class AcademicStructure implements AfterViewInit {
   }
 
   getLevels() {
-    // this.isLoading = true;
+    this.isLoading = true;
     this.level_data = [];
     this.levelDataSource.data = [];
     let url = API_ENDPOINTS.levels.getAll;
@@ -164,7 +164,7 @@ export class AcademicStructure implements AfterViewInit {
           });
           this.levelDataSource.data = [];
           this.level_data = [];
-          // this.isLoading = false;
+          this.isLoading = false;
           return [];
         })
       )
@@ -178,7 +178,7 @@ export class AcademicStructure implements AfterViewInit {
             verticalPosition: 'top'
           });
           this.levelDataSource.data = res.data;
-          // this.isLoading = false;
+          this.isLoading = false;
         }
       );
   }
@@ -227,7 +227,7 @@ export class AcademicStructure implements AfterViewInit {
   }
 
   getSubjects() {
-    // this.isLoading = true;
+    this.isLoading = true;
     this.subject_data = [];
     this.subjectDataSource.data = [];
     let url = API_ENDPOINTS.subjects.getAll;
@@ -243,7 +243,7 @@ export class AcademicStructure implements AfterViewInit {
           });
           this.subjectDataSource.data = [];
           this.subject_data = [];
-          // this.isLoading = false;
+          this.isLoading = false;
           return [];
         })
       )
@@ -257,7 +257,7 @@ export class AcademicStructure implements AfterViewInit {
             verticalPosition: 'top'
           });
           this.subjectDataSource.data = res.data;
-          // this.isLoading = false;
+          this.isLoading = false;
         }
       );
   }

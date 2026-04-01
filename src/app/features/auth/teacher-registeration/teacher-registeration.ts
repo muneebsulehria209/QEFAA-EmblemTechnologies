@@ -97,12 +97,4 @@ export class TeacherRegisteration implements OnInit {
         }
       });
   }
-
-  backToRoleSelection() {
-    this._router.navigate(['/role']);
-  }
-
-  studentSubmit() {
-    this._router.navigate(['/role']);
-  }
 }

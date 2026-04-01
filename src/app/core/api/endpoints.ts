@@ -1,10 +1,16 @@
 import { resource } from "@angular/core";
 
 export const API_ENDPOINTS = {
+  public: {
+    getBoards: '/academic/public/boards',
+    getGrades: '/academic/public/levels',
+    getSubjects: '/academic/public/subjects',
+  },
+
   auth: {
+    login: '/auth/login',
     profileInfo: '/auth/me',
     updateProfile: '/auth/update-profile',
-    login: '/auth/login',
     signup: '/auth/signup',
     verifyEmail: '/auth/verify-email',
     refresh: '/auth/refresh',
@@ -53,6 +59,22 @@ export const API_ENDPOINTS = {
     deleteResource: '/resources',
     stats: '/resources/stats',
   },
+
+  subscriptions: {
+    getAll: '/resources',
+    addResource: '/resources',
+    updateResource: '/resources',
+    deleteResource: '/resources',
+    stats: '/resources/stats',
+  },
+
+  students: {
+    getAll: '/admin/students',
+    addStudent: '/admin/students',
+    updateStudent: '/admin/students',
+    deleteStudent: '/admin/students',
+  },
+
 
   amanahAdmin: {
     recentActivities: '/dashboard/admin/recent-events'
@@ -112,6 +134,4 @@ export const API_ENDPOINTS = {
     getAll: '/notification/alerts?limit=100',
     gettop3: '/notification/alerts?limit=2'
   }
-
-
 };

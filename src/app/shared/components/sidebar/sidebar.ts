@@ -43,7 +43,7 @@ export class Sidebar {
         { routerLink: '/admin-portal/dashboard', img: 'assets/images/sidebar/dashboard.svg', text: 'Dashboard' },
         { routerLink: '/admin-portal/academic-structure', img: 'assets/images/sidebar/academic.svg', text: 'Academic Structure' },
         { routerLink: '/admin-portal/resource', img: 'assets/images/sidebar/resources.svg', text: 'Resources' },
-        { routerLink: '/admin-portal/live-feed', img: 'assets/images/sidebar/students.svg', text: 'Students' },
+        { routerLink: '/admin-portal/student', img: 'assets/images/sidebar/students.svg', text: 'Students' },
         { routerLink: '/admin-portal/devices', img: 'assets/images/sidebar/teachers.svg', text: 'Teachers' },
         { routerLink: '/admin-portal/zones', img: 'assets/images/sidebar/ai.svg', text: 'AI Processing' },
         { routerLink: '/admin-portal/shift', img: 'assets/images/sidebar/analytics.svg', text: 'Analytics' },
