@@ -9,19 +9,12 @@ interface LoginPayload {
   password: string;
 }
 
-// interface LoginResponse {
-//   access_token: string;
-//   refresh_token?: string;
-//   expires_in?: number;
-// }
-
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly TOKEN_KEY = 'access_token';
   private readonly REFRESH_TOKEN_KEY = 'refresh_token';
 
   private _isAuthenticated = signal<boolean>(this.hasToken());
-
   isAuthenticated = computed(() => this._isAuthenticated());
 
   constructor(
@@ -41,21 +34,20 @@ export class AuthService {
     return localStorage.getItem(this.REFRESH_TOKEN_KEY);
   }
 
-  private setSession(res: any): void {
-    localStorage.setItem(this.TOKEN_KEY, res.data.tokens.access_token);
-    console.log('setSession', res)
-    if (res.data.tokens.refresh_token) {
-      localStorage.setItem(this.REFRESH_TOKEN_KEY, res.data.tokens.refresh_token);
+  // Centralized method to save session data
+  saveToken(res: any): void {
+    if (res?.data?.tokens) {
+      localStorage.setItem(this.TOKEN_KEY, res.data.tokens.access_token);
+      if (res.data.tokens.refresh_token) {
+        localStorage.setItem(this.REFRESH_TOKEN_KEY, res.data.tokens.refresh_token);
+      }
+      this._isAuthenticated.set(true);
     }
-    this._isAuthenticated.set(true);
   }
 
   login(payload: LoginPayload) {
-    return this.api.post<any>(
-      API_ENDPOINTS.auth.login,
-      payload
-    ).pipe(
-      tap(res => this.setSession(res))
+    return this.api.post<any>(API_ENDPOINTS.auth.login, payload).pipe(
+      tap(res => this.saveToken(res))
     );
   }
 
@@ -67,16 +59,18 @@ export class AuthService {
   }
 
   refreshToken() {
+    const refreshToken = this.getRefreshToken();
+    // If no refresh token exists, we can't refresh; return an error handled by interceptor
+    if (!refreshToken) {
+      this.logout();
+      throw new Error('No refresh token available');
+    }
+
     return this.api.post<any>(
       API_ENDPOINTS.auth.refresh,
-      { refresh_token: this.getRefreshToken() }
+      { refresh_token: refreshToken }
     ).pipe(
-      tap(res => this.setSession(res))
+      tap(res => this.saveToken(res))
     );
-  }
-
-  saveToken(res: any): void {
-    localStorage.setItem('access_token', res.data.tokens.access_token);
-    localStorage.setItem(this.REFRESH_TOKEN_KEY, res.data.tokens.refresh_token);
   }
 }

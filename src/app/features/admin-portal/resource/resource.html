@@ -137,7 +137,7 @@
                             <ng-container matColumnDef="title">
                                 <th mat-header-cell *matHeaderCellDef> Title </th>
                                 <td mat-cell *matCellDef="let element">
-                                    <span class="title">{{element.title}}</span><br>
+                                    <span class="title">{{element?.title}}</span><br>
                                     <span class="date">{{ 'Uploaded ' + (element?.uploaded_date || '') }}</span>
                                 </td>
                             </ng-container>
@@ -147,10 +147,10 @@
                                 <td mat-cell *matCellDef="let element">
                                     <div class="text-center">
                                         <span class="badge board m-1">
-                                            {{ element.board_name }}
+                                            {{ element?.board_name }}
                                         </span>
                                         <span class="badge level m-1">
-                                            {{ element.level_name }}
+                                            {{ element?.level_name }}
                                         </span>
                                     </div>
                                 </td>
@@ -161,7 +161,7 @@
                                 <td mat-cell *matCellDef="let element">
                                     <div class="text-center">
                                         <span class="badge subject m-1">
-                                            {{element.subject_name}}
+                                            {{element?.subject_name}}
                                         </span>
                                     </div>
                                 </td>
@@ -176,20 +176,20 @@
 
                             <ng-container matColumnDef="size">
                                 <th mat-header-cell *matHeaderCellDef> Size </th>
-                                <td mat-cell *matCellDef="let element"> {{element.file_size + ' MB'}} </td>
+                                <td mat-cell *matCellDef="let element"> {{element?.file_size ? element?.file_size + ' MB' : ''}} </td>
                             </ng-container>
 
                             <ng-container matColumnDef="downloads">
                                 <th mat-header-cell *matHeaderCellDef> Downloads </th>
-                                <td mat-cell *matCellDef="let element"> {{element.total_downloads}} </td>
+                                <td mat-cell *matCellDef="let element"> {{element?.total_downloads}} </td>
                             </ng-container>
 
                             <ng-container matColumnDef="status">
                                 <th mat-header-cell *matHeaderCellDef> Status </th>
                                 <td mat-cell *matCellDef="let element">
                                     <span class="badge m-1"
-                                        [ngClass]="element.status === 'Published' ? 'published' : 'draft'">
-                                        {{element.status}}
+                                        [ngClass]="element?.status === 'Published' ? 'published' : 'draft'">
+                                        {{element?.status}}
                                     </span>
                                 </td>
                             </ng-container>
@@ -199,10 +199,10 @@
                                 <td mat-cell *matCellDef="let element">
                                     <div class="d-flex align-items-center gap-2">
                                         <img src="assets/images/brand/view.svg" alt="view button" class="pointer me-3"
-                                            (click)="viewPdf(element.resource_file)" />
+                                            (click)="viewPdf(element?.resource_file)" />
                                         <img src="assets/images/brand/download.svg" alt="download button"
                                             class="pointer me-3"
-                                            (click)="downloadPdfForce(element.resource_file, element.title)" />
+                                            (click)="downloadPdfForce(element?.resource_file, element?.title)" />
                                         <img src="assets/images/brand/edit.svg" alt="edit button" class="pointer me-3"
                                             (click)="openDialog(element)" />
                                         <img src="assets/images/brand/delete.svg" alt="delete button"

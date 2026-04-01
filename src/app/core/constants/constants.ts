@@ -79,4 +79,10 @@ export const APP_DATA = {
         { value: false, text: 'Inactive' },
         // { value: 'Suspended', text: 'Suspended' },
     ],
+
+    resourceStatuses: [
+        { value: 'Draft', text: 'Draft' },
+        { value: 'Published', text: 'Published' },
+        // { value: 'Suspended', text: 'Suspended' },
+    ],
 };

@@ -6,8 +6,6 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Filters } from '../../../shared/components/filters/filters';
-import { Details } from '../../../shared/components/details/details';
 import { CommonModule } from '@angular/common';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,8 +18,8 @@ import { RouterModule } from '@angular/router';
 @Component({
   selector: 'app-animals',
   standalone: true,
-  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule, Filters,
-    CommonModule, Details, FormsModule, InitialsPipe, RouterModule
+  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule,
+    CommonModule, FormsModule, InitialsPipe, RouterModule
   ],
   providers: [provideNativeDateAdapter()],
 

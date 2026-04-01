@@ -104,11 +104,3 @@
 
 <div class="backdrop" *ngIf="showFilters == true || showDetails == true || addNew == true" (click)="hideRightPanels()">
 </div>
-
-<app-filters *ngIf="showFilters" class="filters-overlay" (close)="showFilters = false"></app-filters>
-
-<app-details *ngIf="showDetails" class="filters-overlay" [detailItem]="detailItem"
-    (close)="showDetails = false"></app-details>
-
-<app-add-new-slaughterMan *ngIf="addNew" class="filters-overlay" [editObj]="editObj"
-    (close)="hideAddNewPanels()"></app-add-new-slaughterMan>

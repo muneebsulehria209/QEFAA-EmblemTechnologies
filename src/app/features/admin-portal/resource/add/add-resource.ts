@@ -33,6 +33,7 @@ export class AddResource {
     readonly regions = APP_DATA.regions;
     readonly difficultyLevels = APP_DATA.difficultyLevels;
     readonly sessions = APP_DATA.sessions;
+    readonly statuses = APP_DATA.resourceStatuses;
     form!: FormGroup;
     isLoading = false;
     snackBar = inject(MatSnackBar);
@@ -166,7 +167,7 @@ export class AddResource {
             .post(url, formData)
             .pipe(
                 catchError((err) => {
-                    this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+                    this.snackBar.open(err?.error.message || 'Something went wrong!', '', {
                         duration: 3000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
@@ -178,7 +179,7 @@ export class AddResource {
             )
             .subscribe(
                 (res: any) => {
-                    this.snackBar.open(res.message, '', {
+                    this.snackBar.open(res?.message, '', {
                         duration: 3000,
                         panelClass: ['success-snackbar'],
                         horizontalPosition: 'right',
@@ -197,7 +198,7 @@ export class AddResource {
         Object.keys(this.form.controls).forEach(key => {
             const value = this.form.get(key)?.value;
             if (value !== null && value !== undefined) {
-                if (key !== 'resource_file' && this.selectedFile) {
+                if (key !== 'resource_file') {
                     formData.append(key, value);
                 }
             }
@@ -206,7 +207,7 @@ export class AddResource {
             .put(`${API_ENDPOINTS.resource.updateResource}/${this.data.formData.id}`, formData)
             .pipe(
                 catchError((err) => {
-                    this.snackBar.open(err.detail.message || 'Something went wrong!', '', {
+                    this.snackBar.open(err?.detail?.message || 'Something went wrong!', '', {
                         duration: 3000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
@@ -218,7 +219,7 @@ export class AddResource {
             )
             .subscribe(
                 (res: any) => {
-                    this.snackBar.open(res.message, '', {
+                    this.snackBar.open(res?.message, '', {
                         duration: 3000,
                         panelClass: ['success-snackbar'],
                         horizontalPosition: 'right',

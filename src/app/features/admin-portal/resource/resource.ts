@@ -155,6 +155,7 @@ export class Resource implements AfterViewInit {
             verticalPosition: 'top'
           });
           this.statsObj = {};
+          this.cdr.detectChanges();
           return [];
         })
       )
@@ -167,6 +168,7 @@ export class Resource implements AfterViewInit {
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
+          this.cdr.detectChanges();
           // this.isLoading = false;
         }
       );
@@ -216,13 +218,13 @@ export class Resource implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.table_data = res.data.resources;
+          this.tableDataSource.data = res.data.resources;
           this.snackBar.open(res.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
-          this.tableDataSource.data = res.data.resources;
           this.isLoading = false;
         }
       );

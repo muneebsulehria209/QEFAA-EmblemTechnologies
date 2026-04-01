@@ -6,8 +6,6 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator, } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Filters } from '../../../shared/components/filters/filters';
-import { Details } from '../../../shared/components/details/details';
 import { CommonModule } from '@angular/common';
 import {
   Chart,
@@ -45,8 +43,8 @@ Chart.register(
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule, Filters,
-    CommonModule, Details, MatProgressSpinnerModule, FormsModule, RouterModule
+  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule,
+    CommonModule, MatProgressSpinnerModule, FormsModule, RouterModule
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './dashboard.html',

@@ -178,3 +178,11 @@ table {
     background-color: #F3E8FF;
     color: #8200DB;
 }
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  /* Optional: adds a nice shadow when scrolling starts */
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}

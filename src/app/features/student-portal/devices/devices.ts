@@ -6,21 +6,18 @@ import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
 import { MatPaginator, } from '@angular/material/paginator';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { Filters } from '../../../shared/components/filters/filters';
-import { Details } from '../../../shared/components/details/details';
 import { CommonModule } from '@angular/common';
 import { ApiService } from '../../../core/api/api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { catchError } from 'rxjs';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
 import { FormsModule } from '@angular/forms';
-import { AddNewDevice } from './add-new/add-new-device';
 
 @Component({
   selector: 'app-devices',
   standalone: true,
-  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule, Filters,
-    CommonModule, Details, FormsModule, AddNewDevice
+  imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatPaginator, MatTableModule,
+    CommonModule, FormsModule,
   ],
   providers: [provideNativeDateAdapter()],
 
