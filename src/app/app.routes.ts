@@ -90,6 +90,6 @@ export const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
-  { path: 'error', component: Error },
-  { path: '**', redirectTo: 'error' },
+  // { path: 'error', component: Error },
+  // { path: '**', redirectTo: 'error' },
 ];
