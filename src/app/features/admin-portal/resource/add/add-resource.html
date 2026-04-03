@@ -156,7 +156,7 @@
         <mat-label>Upload PDF</mat-label>
         <div class="upload-container" (click)="fileInput.click()" (dragover)="onDragOver($event)"
           (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class.drag-over]="isDragging"
-          *ngIf="!existingFileName && isEditMode">
+          *ngIf="!selectedFile && !existingFileName">
           <input type="file" #fileInput (change)="onFileSelected($event)" accept="application/pdf" hidden>
           <div class="upload-content text-center">
             <img src="assets/images/brand/upload.svg" alt="add button" class="pointer mb-2" (click)="onCancel()" />
@@ -165,7 +165,7 @@
           </div>
         </div>
 
-        <div *ngIf="selectedFile?.name || existingFileName" class="selected-file-info mt-2">
+        <div *ngIf="selectedFile || existingFileName" class="selected-file-info mt-2">
           <span>{{ selectedFile?.name || existingFileName }}</span>
           <button mat-icon-button color="warn" (click)="removeFile(); $event.stopPropagation()">
             <img src="assets/images/brand/delete.svg" alt="add button" class="pointer" (click)="onCancel()" />
