@@ -50,7 +50,8 @@ export class Activation implements OnInit {
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
         CustomValidators.noOnlyWhitespace, Validators.pattern('^(?=.*[0-9]).*$')]],
       confirmPassword: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
-        CustomValidators.noOnlyWhitespace]], }, { validator: this.passwordMatchValidator });
+        CustomValidators.noOnlyWhitespace]]
+      }, { validator: this.passwordMatchValidator });
   }
 
   passwordMatchValidator(g: FormGroup) {

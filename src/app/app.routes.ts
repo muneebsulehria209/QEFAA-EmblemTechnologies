@@ -50,7 +50,7 @@ export const routes: Routes = [
   // { path: 'signup', component: Register },  // QEFAA Admin
   // { path: 'verify-email', component: VerifyEmail },  // QEFAA Admin
 
-  { path: 'activation', component: Activation }, // SlaughterHouse & govt admins
+  { path: 'activation', component: Activation },
 
   { path: 'forgot-password', component: ForgetPassword },
   { path: 'reset-password', component: ResetPassword },

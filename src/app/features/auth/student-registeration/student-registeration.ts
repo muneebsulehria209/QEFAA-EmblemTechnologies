@@ -45,17 +45,18 @@ export class StudentRegisteration implements OnInit {
     private cdr: ChangeDetectorRef,
   ) {
     this.getBoards();
-    // this.getGrades();
   }
-
+  
   ngOnInit() {
     this.form = this.fb.group({
       role: ['student'],
       full_name: ['', [Validators.required, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
       phone: ['', [Validators.nullValidator, Validators.minLength(10), Validators.maxLength(15), CustomValidators.noOnlyWhitespace]],
-      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), CustomValidators.noOnlyWhitespace]],
-      confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), CustomValidators.noOnlyWhitespace]],
+      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
+        CustomValidators.noOnlyWhitespace, Validators.pattern('^(?=.*[0-9]).*$')]],
+      confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
+        CustomValidators.noOnlyWhitespace]],
       academic_board_id: ['', [Validators.required]],
       grade_level_id: ['', [Validators.required]],
       school_name: ['', [Validators.required, Validators.maxLength(100), CustomValidators.noOnlyWhitespace]],
@@ -66,13 +67,15 @@ export class StudentRegisteration implements OnInit {
       subjects_of_interest: [[], [Validators.required]],
       other_language: ['', [Validators.nullValidator, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       terms_accepted: [false, [Validators.requiredTrue]]
-    }, { validators: this.passwordMatchValidator });
+    }, { validator: this.passwordMatchValidator });
   }
 
   passwordMatchValidator(g: FormGroup) {
     const password = g.get('password')?.value;
     const confirmPassword = g.get('confirm_password')?.value;
     if (!confirmPassword) return null;
+    console.log('password', password ,'confirm', confirmPassword)
+    console.log('match', password === confirmPassword)
     return password === confirmPassword ? null : { mismatch: true };
   }
 
@@ -159,7 +162,12 @@ export class StudentRegisteration implements OnInit {
           horizontalPosition: 'right',
           verticalPosition: 'top'
         });
-          this._router.navigate(['/activation']);
+          this._router.navigate(['/verification']);
       });
+  }
+
+  print(){
+    console.log('form', this.form);
+    
   }
 }

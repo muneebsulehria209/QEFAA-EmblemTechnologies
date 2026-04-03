@@ -1,6 +1,5 @@
 <div class="main-container">
     <div class="row g-0 h-100">
-
         <div class="col-lg-6 left-panel d-none d-lg-flex">
             <div class="circle circle-top"></div>
             <div class="circle circle-bottom"></div>
@@ -14,12 +13,6 @@
                 <span class="heading">Journey Today</span>
                 <p class="sub-heading mt-3">Create your account and unlock access to personalized education content
                     tailored to your learning goals.</p>
-
-                <!-- <div class="stats-grid">
-                    <div class="stat-item"><strong class="count">10K+</strong><br>Active Students</div>
-                    <div class="stat-item"><strong class="count">500+</strong><br>Expert Teachers</div>
-                    <div class="stat-item"><strong class="count">50+</strong><br>Courses</div>
-                </div> -->
             </div>
         </div>
 
@@ -36,7 +29,7 @@
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Full Name</mat-label>
                                 <input matInput type="text" required formControlName="full_name"
-                                    placeholder="Enter full name">
+                                    placeholder="Enter full name" (blur)="print()">
                                 <mat-error *ngIf="form.get('full_name')?.hasError('required')">
                                     Full Name is required
                                 </mat-error>
@@ -44,7 +37,8 @@
                                     Full Name cannot exceed 50 characters
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Email Address</mat-label>
                                 <input matInput type="email" required formControlName="email" placeholder="Enter email">
@@ -58,7 +52,8 @@
                                     Email is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Phone Number (Optional)</mat-label>
                                 <input matInput type="text" formControlName="phone" placeholder="Enter phone number">
@@ -73,7 +68,8 @@
                                     Phone cannot exceed 15 digits
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Password</mat-label>
                                 <input matInput type="password" required formControlName="password"
@@ -84,14 +80,20 @@
                                 <mat-error *ngIf="form.get('password')?.hasError('required')">
                                     Password is required
                                 </mat-error>
-                                <mat-error *ngIf="form.get('password')?.hasError('minlength')">
+                                <mat-error
+                                    *ngIf="form.get('password')?.hasError('minlength') && !form.get('password')?.hasError('required')">
                                     Password must be at least 6 characters
                                 </mat-error>
                                 <mat-error *ngIf="form.get('password')?.hasError('maxlength')">
                                     Password cannot exceed 30 characters
                                 </mat-error>
+                                <mat-error
+                                    *ngIf="form.get('password')?.hasError('pattern') && !form.get('password')?.hasError('minlength')">
+                                    Must include at least one number
+                                </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Confirm Password</mat-label>
                                 <input matInput type="password" required formControlName="confirm_password"
@@ -103,12 +105,14 @@
                                 <mat-error *ngIf="form.hasError('mismatch') && form.get('confirm_password')?.touched">
                                     Passwords do not match
                                 </mat-error>
+
                                 <mat-hint *ngIf="!form.hasError('mismatch') && form.get('confirm_password')?.value"
                                     style="color: #28a745;">
                                     Password Matched!
                                 </mat-hint>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-select placeholder="Academic Board*" required formControlName="academic_board_id"
                                     placeholder="Select academic board" (selectionChange)="getGrades()">
@@ -120,7 +124,8 @@
                                     Academic Board is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-select required formControlName="grade_level_id" placeholder="Select grade level">
                                     @for (grade of grades; track grade) {
@@ -131,7 +136,8 @@
                                     Grade Level is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>School Name</mat-label>
                                 <input matInput type="text" required formControlName="school_name"
@@ -140,7 +146,8 @@
                                     School Name is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>City</mat-label>
                                 <input matInput type="text" required formControlName="city" placeholder="Enter city">
@@ -148,7 +155,8 @@
                                     City is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-select placeholder="Select province" required formControlName="province">
                                     @for (province of provinces; track province) {
@@ -159,7 +167,8 @@
                                     Province is required
                                 </mat-error>
                             </mat-form-field>
-
+                        </div>
+                        <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-select placeholder="Select mother language" required
                                     formControlName="mother_language">
@@ -191,11 +200,11 @@
                         <div class="col-12">
                             <mat-form-field appearance="outline" class="w-100">
                                 <mat-label>Other Language (if applicable)</mat-label>
-                                <input matInput type="text" formControlName="other_language" placeholder="Enter other language">
+                                <input matInput type="text" formControlName="other_language"
+                                    placeholder="Enter other language">
                             </mat-form-field>
                         </div>
                     </div>
-
 
                     <mat-label>Subjects of Interest *</mat-label>
                     <div class="row subjects-grid p-0">
@@ -217,9 +226,6 @@
                         </div>
                     </div>
 
-                    <!-- <div class="d-flex justify-content-between align-items-center mb-2">
-                        <a href="#" class="forgot-link">Forgot password?</a>
-                    </div> -->
                     <button class="btn btn-outline-dark w-100 my-2" routerLink="/role">
                         Back to Role Selection
                     </button>
@@ -227,7 +233,6 @@
                     <button type="submit" class="btn btn-primary w-100 my-2" [disabled]="!form.valid">
                         Create Account
                     </button>
-
 
                     <p class="text-center mt-4">
                         Already have an account? <a href="#" class="create-link">Sign In</a>
