@@ -33,7 +33,7 @@ import { APP_DATA } from '../../../core/constants/constants';
   styleUrl: './resource.scss',
 })
 export class Resource implements AfterViewInit {
-  readonly types = APP_DATA.types;
+  readonly resourceTypes = APP_DATA.resourceTypes;
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
@@ -257,7 +257,7 @@ export class Resource implements AfterViewInit {
       boards: this.boards,
       levels: this.levels,
       subjects: this.subjects,
-      types: this.types
+      resourceTypes: this.resourceTypes
     }
     const dialogRef = this.dialog.open(AddResource, {
       // width: '850px',

@@ -9,7 +9,7 @@
 <mat-dialog-content class="pt-0">
   <form [formGroup]="form" class="d-flex flex-column gap-2">
     <div class="row">
-      <div class="col-12 col-md-6 col-lg-6 mb-2">
+      <!-- <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Title</mat-label>
           <input matInput formControlName="title" placeholder="e.g. Cambridge">
@@ -17,8 +17,8 @@
             Title is required
           </mat-error>
         </mat-form-field>
-      </div>
-      <div class="col-12 col-md-6 col-lg-6 mb-2">
+      </div> -->
+      <!-- <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Status</mat-label>
           <mat-select formControlName="status" placeholder="Select status">
@@ -30,16 +30,16 @@
             Status is required
           </mat-error>
         </mat-form-field>
-      </div>
-      <div class="col-12 col-md-12 col-lg-12 mb-2">
+      </div> -->
+      <!-- <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Description</mat-label>
           <textarea matInput formControlName="description" rows="2"
             placeholder="Brief description of the resource..."></textarea>
         </mat-form-field>
-      </div>
-    </div>
-    <div class="row">
+      </div> -->
+    <!-- </div> -->
+    <!-- <div class="row"> -->
       <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Board</mat-label>
@@ -66,8 +66,8 @@
           </mat-error>
         </mat-form-field>
       </div>
-    </div>
-    <div class="row">
+    <!-- </div> -->
+    <!-- <div class="row"> -->
       <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Subject</mat-label>
@@ -94,8 +94,8 @@
           </mat-error>
         </mat-form-field>
       </div>
-    </div>
-    <div class="row">
+    <!-- </div> -->
+    <!-- <div class="row"> -->
       <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Resource Type</mat-label>
@@ -109,7 +109,7 @@
           </mat-error>
         </mat-form-field>
       </div>
-      <div class="col-12 col-md-6 col-lg-6 mb-2">
+      <!-- <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Difficulty Level</mat-label>
           <mat-select formControlName="difficulty_level" placeholder="Select difficulty level">
@@ -121,9 +121,9 @@
             Difficulty Level is required
           </mat-error>
         </mat-form-field>
-      </div>
-    </div>
-    <div class="row">
+      </div> -->
+    <!-- </div> -->
+    <!-- <div class="row"> -->
       <div class="col-12 col-md-6 col-lg-6 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Session</mat-label>
@@ -151,12 +151,53 @@
         </mat-form-field>
       </div>
     </div>
+
     <div class="row">
+  <div class="col-12 mb-2">
+    <mat-label>Upload PDFs</mat-label>
+    
+    <div class="upload-container" (click)="fileInput.click()" 
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)" 
+         (drop)="onDrop($event)" 
+         [class.drag-over]="isDragging"
+         *ngIf="selectedFiles.length < MAX_FILE_COUNT">
+      
+      <input type="file" #fileInput (change)="onFileSelected($event)" 
+             accept="application/pdf" hidden multiple>
+      
+      <div class="upload-content text-center">
+        <img src="assets/images/brand/upload.svg" alt="upload" class="pointer mb-2" />
+        <p class="main-text mb-0">Click to upload or drag and drop</p>
+        <p class="sub-text">PDF files only (Max 20 files, total file size 50MB)</p>
+      </div>
+    </div>
+
+    <div class="selected-files-list mt-3">
+      <div *ngFor="let file of selectedFiles; let i = index" class="selected-file-info d-flex align-items-center justify-content-between p-2 mb-2 border rounded">
+        <div class="d-flex align-items-center">
+          <!-- <mat-icon class="me-2 text-secondary">description</mat-icon> -->
+            <img src="assets/images/brand/upload.svg" alt="add button" class="pointer p-2" width="50px" />
+
+          <span>{{ file.name }} <small class="text-muted">({{ (file.size / 1024 / 1024) | number:'1.1-1' }}MB)</small></span>
+        </div>
+        <button mat-icon-button color="warn" (click)="removeFile(i); $event.stopPropagation()">
+          <!-- <mat-icon>delete</mat-icon> -->
+            <img src="assets/images/brand/delete.svg" alt="add button" class="pointer" />
+
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- <div class="row">
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-label>Upload PDF</mat-label>
         <div class="upload-container" (click)="fileInput.click()" (dragover)="onDragOver($event)"
           (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" [class.drag-over]="isDragging"
-          *ngIf="!selectedFile && !existingFileName">
+          *ngIf="!selectedFiles && !existingFileName">
           <input type="file" #fileInput (change)="onFileSelected($event)" accept="application/pdf" hidden>
           <div class="upload-content text-center">
             <img src="assets/images/brand/upload.svg" alt="add button" class="pointer mb-2" (click)="onCancel()" />
@@ -165,31 +206,31 @@
           </div>
         </div>
 
-        <div *ngIf="selectedFile || existingFileName" class="selected-file-info mt-2">
-          <span>{{ selectedFile?.name || existingFileName }}</span>
+        <div *ngIf="selectedFiles || existingFileName" class="selected-file-info mt-2">
+          <span>{{ selectedFiles || existingFileName }}</span>
           <button mat-icon-button color="warn" (click)="removeFile(); $event.stopPropagation()">
             <img src="assets/images/brand/delete.svg" alt="add button" class="pointer" (click)="onCancel()" />
           </button>
         </div>
       </div>
-    </div>
-    <div class="row">
+    </div> -->
+    <!-- <div class="row">
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Tags (comma-separated)</mat-label>
           <input matInput formControlName="tags" placeholder="e.g. Cambridge, Physics, Tutorial">
         </mat-form-field>
       </div>
-    </div>
+    </div> -->
   </form>
-  <div *ngIf="!selectedFile && !existingFileName" class="text-danger mt-1 small">
+  <div *ngIf="!selectedFiles && !existingFileName" class="text-danger mt-1 small">
     * Please upload a PDF resource to continue.
   </div>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end" class="gap-3 pb-3 px-3">
   <button (click)="onCancel()" class="btn btn-outline-dark py-1 px-3">Cancel</button>
-  <button (click)="onSubmit()" [disabled]="!form.valid || isLoading || (!selectedFile && !existingFileName)"
+  <button (click)="onSubmit()" [disabled]="!form.valid || isLoading || (!selectedFiles && !existingFileName)"
     class="btn btn-primary py-1 px-3">
     {{ isEditMode ? 'Update' : 'Save' }}
   </button>

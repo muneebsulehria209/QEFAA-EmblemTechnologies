@@ -107,7 +107,7 @@
                             <mat-label>All Types</mat-label>
                             <mat-select [(ngModel)]="resource_type" placeholder="Select type"
                                 (selectionChange)="getResources()">
-                                @for (type of types; track type) {
+                                @for (type of resourceTypes; track type) {
                                 <mat-option [value]="type.value">{{type.text}}</mat-option>
                                 }
                             </mat-select>

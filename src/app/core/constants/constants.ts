@@ -14,8 +14,8 @@ export const APP_DATA = {
     ],
 
     sessions: [
-        { value: 'may', text: 'May' },
-        { value: 'june', text: 'June' },
+        { value: 'may-june', text: 'May/June' },
+        { value: 'oct-nov', text: 'Oct/Nov' },
     ],
 
     regions: [
@@ -61,11 +61,12 @@ export const APP_DATA = {
         { value: 'Arts', text: 'Arts' }
     ],
 
-    types: [
+    resourceTypes: [
         { value: 'past_paper', text: 'Past Paper' },
         { value: 'notes', text: 'Notes' },
         { value: 'worksheet', text: 'Worksheet' },
         { value: 'marking_scheme', text: 'Marking Scheme' },
+        { value: 'examiner_report', text: 'Examiner Report' },
     ],
 
     subscriptions: [
