@@ -84,8 +84,9 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
-                                        showFirstLastButtons aria-label="Select items per page">
+                                    <mat-paginator class="paginator" [length]="totalBoardRecords"
+                                        [pageSize]="boardPageSize" [pageSizeOptions]="[10, 20, 25]"
+                                        (page)="onBoardPageChange($event)" showFirstLastButtons>
                                     </mat-paginator>
                                 </div>
                             </div>
@@ -172,8 +173,9 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
-                                        showFirstLastButtons aria-label="Select items per page">
+                                    <mat-paginator class="paginator" [length]="totalLevelRecords"
+                                        [pageSize]="levelPageSize" [pageSizeOptions]="[10, 20, 25]"
+                                        (page)="onLevelPageChange($event)" showFirstLastButtons>
                                     </mat-paginator>
                                 </div>
                             </div>
@@ -261,8 +263,9 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]"
-                                        showFirstLastButtons aria-label="Select items per page">
+                                    <mat-paginator class="paginator" [length]="totalSubjectRecords" [pageSize]="subjectPageSize"
+                                        [pageSizeOptions]="[10, 20, 25]" (page)="onSubjectPageChange($event)"
+                                        showFirstLastButtons>
                                     </mat-paginator>
                                 </div>
                             </div>

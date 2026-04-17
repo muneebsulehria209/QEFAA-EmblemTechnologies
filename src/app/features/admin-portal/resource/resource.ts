@@ -19,6 +19,7 @@ import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { AddResource } from './add/add-resource';
 import { APP_DATA } from '../../../core/constants/constants';
+import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-resource',
@@ -28,7 +29,6 @@ import { APP_DATA } from '../../../core/constants/constants';
     MatPaginator,
   ],
   providers: [provideNativeDateAdapter()],
-
   templateUrl: './resource.html',
   styleUrl: './resource.scss',
 })
@@ -40,6 +40,9 @@ export class Resource implements AfterViewInit {
   displayedColumns: string[] = ['title', 'board', 'subject', 'type', 'size', 'downloads', 'status', 'action'];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  totalRecords = 0;
+  pageSize = 10;
+  pageIndex = 0;
 
   statsObj: any = {};
   boards: any = [];
@@ -56,7 +59,7 @@ export class Resource implements AfterViewInit {
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
     private http: HttpClient,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {
     this.getBoards();
     this.getLevels();
@@ -133,7 +136,8 @@ export class Resource implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.tableDataSource.paginator = this.paginator;
+    // this.tableDataSource.paginator = this.paginator;
+    console.log('paginator', this.paginator);
   }
 
   onSearchChange(value: string) {
@@ -195,6 +199,8 @@ export class Resource implements AfterViewInit {
     if (this.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
     }
+    querySegments.push(`page=${this.pageIndex + 1}`);
+    querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {
       url += '?' + querySegments.join('&');
     }
@@ -219,6 +225,7 @@ export class Resource implements AfterViewInit {
         (res: any) => {
           this.table_data = res.data.resources;
           this.tableDataSource.data = res.data.resources;
+          this.totalRecords = res.data.total_count || 0;
           this.snackBar.open(res.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
@@ -276,11 +283,27 @@ export class Resource implements AfterViewInit {
   }
 
   deleteRecord(record: any) {
-        this.apiService
-      .delete(`${API_ENDPOINTS.resource.deleteResource}/${record.id}`)
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      width: '400px',
+      data: {
+        title: 'Delete Resource',
+        message: `Are you sure you want to delete "${record?.title || 'this record'}"?`
+      }
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed: boolean) => {
+      if (confirmed) {
+        this.executeDelete(record.id);
+      }
+    });
+  }
+
+  executeDelete(id: number) {
+    this.apiService
+      .delete(`${API_ENDPOINTS.resource.deleteResource}/${id}`)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          this.snackBar.open(err.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -289,21 +312,23 @@ export class Resource implements AfterViewInit {
           return [];
         })
       )
-      .subscribe(
-        (res: any) => {
-          this.snackBar.open(res.message, '', {
-            duration: 3000,
-            panelClass: ['success-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
-          this.getResources();
-          this.cdr.detectChanges();
-        }
-      );
+      .subscribe((res: any) => {
+        this.snackBar.open(res.message, '', {
+          duration: 3000,
+          panelClass: ['success-snackbar'],
+          horizontalPosition: 'right',
+          verticalPosition: 'top'
+        });
+        this.getResources(); // Refresh the list
+      });
+  }
+
+  onPageChange(event: any) {
+      this.pageIndex = event.pageIndex;
+      this.pageSize = event.pageSize;
+      this.getResources(); // Trigger API call with new page info
   }
 }
-
 
 export interface TableData {
   title: string;

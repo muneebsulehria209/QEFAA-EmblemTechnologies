@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>{{ data.title || 'Confirm Delete' }}</h2>
+<mat-dialog-content>
+  <p>{{ data.message || 'Are you sure you want to delete this record?' }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="gap-3">
+  <button class="btn btn-outline-dark py-1 px-3" (click)="onDismiss()">Cancel</button>
+  <button class="btn btn-primary py-1 px-3" (click)="onConfirm()">Delete</button>
+</mat-dialog-actions>

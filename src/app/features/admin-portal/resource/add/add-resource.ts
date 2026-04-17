@@ -198,29 +198,29 @@ export class AddResource {
         this.apiService
             .post(url, formData)
             .pipe(
-catchError((err) => {
-    const errorData = err?.error?.detail;
-    let errorMessage = errorData?.message || 'Something went wrong!';
+                catchError((err) => {
+                    const errorData = err?.error?.detail;
+                    let errorMessage = errorData?.message || 'Something went wrong!';
 
-    // Check if there are specific existing files in the error object
-    const existingFiles = errorData?.error?.existing_filename_files || [];
+                    // Check if there are specific existing files in the error object
+                    const existingFiles = errorData?.error?.existing_filename_files || [];
 
-    if (existingFiles.length > 0) {
-        // Create a string like: "Already exists: file1.pdf, file2.pdf"
-        const fileList = existingFiles.join(', ');
-        errorMessage = `${errorMessage}: ${fileList}`;
-    }
+                    if (existingFiles.length > 0) {
+                        // Create a string like: "Already exists: file1.pdf, file2.pdf"
+                        const fileList = existingFiles.join(', ');
+                        errorMessage = `${errorMessage}: ${fileList}`;
+                    }
 
-    this.snackBar.open(errorMessage, '', {
-        duration: 5000, // Increased duration so user can read filenames
-        panelClass: ['error-snackbar'],
-        horizontalPosition: 'right',
-        verticalPosition: 'top'
-    });
+                    this.snackBar.open(errorMessage, '', {
+                        duration: 5000, // Increased duration so user can read filenames
+                        panelClass: ['error-snackbar'],
+                        horizontalPosition: 'right',
+                        verticalPosition: 'top'
+                    });
 
-    this.isLoading = false;
-    return [];
-})
+                    this.isLoading = false;
+                    return [];
+                })
             )
             .subscribe((res: any) => {
                 this.snackBar.open(res?.message, '', {
