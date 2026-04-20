@@ -81,7 +81,7 @@ export class Student implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.boards = res.data;
+          this.boards = res?.data?.boards;
           this.cdr.detectChanges();
         }
       );
@@ -100,7 +100,7 @@ export class Student implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.levels = res.data;
+          this.levels = res?.data?.levels;
           this.cdr.detectChanges();
         }
       );

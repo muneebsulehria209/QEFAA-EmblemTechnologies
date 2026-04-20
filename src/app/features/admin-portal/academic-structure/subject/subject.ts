@@ -73,7 +73,7 @@ export class Subject {
             )
             .subscribe(
                 (res: any) => {
-                    this.levels = res.data;
+                    this.levels = res?.data?.levels;
                     this.cdr.detectChanges();
                 }
             );

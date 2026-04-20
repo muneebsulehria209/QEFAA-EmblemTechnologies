@@ -109,15 +109,15 @@ export class AcademicStructure implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.board_data = res.data.boards;
+          this.board_data = res?.data?.boards;
           this.snackBar.open(res.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
-          this.boardDataSource.data = res.data.boards;
-          this.totalBoardRecords = res.data.total_count || 0;
+          this.boardDataSource.data = res?.data?.boards;
+          this.totalBoardRecords = res?.data?.total_count || 0;
           this.isLoading = false;
           this.cdr.detectChanges();
         }
@@ -207,16 +207,16 @@ export class AcademicStructure implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.level_data = res.data.levels;
+          this.level_data = res?.data?.levels;
           this.snackBar.open(res.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
-          this.levelDataSource.data = res.data.levels;
+          this.levelDataSource.data = res?.data?.levels;
           this.isLoading = false;
-          this.totalLevelRecords = res.data.total_count || 0;
+          this.totalLevelRecords = res?.data?.total_count || 0;
           this.cdr.detectChanges();
         }
       );
@@ -305,16 +305,16 @@ export class AcademicStructure implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.subject_data = res.data.subjects;
+          this.subject_data = res?.data?.subjects;
           this.snackBar.open(res.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
-          this.subjectDataSource.data = res.data.subjects;
+          this.subjectDataSource.data = res?.data?.subjects;
           this.isLoading = false;
-          this.totalSubjectRecords = res.data.total_count || 0;
+          this.totalSubjectRecords = res?.data?.total_count || 0;
           this.cdr.detectChanges();
         }
       );

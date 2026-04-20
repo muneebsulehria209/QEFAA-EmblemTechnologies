@@ -86,7 +86,7 @@ export class Resource implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.boards = res.data;
+          this.boards = res?.data?.boards;
           this.cdr.detectChanges();
         }
       );
@@ -105,7 +105,7 @@ export class Resource implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.levels = res.data;
+          this.levels = res?.data?.levels;
           this.cdr.detectChanges();
         }
       );
@@ -124,7 +124,7 @@ export class Resource implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.subjects = res.data;
+          this.subjects = res?.data?.subjects;
           this.cdr.detectChanges();
         }
       );

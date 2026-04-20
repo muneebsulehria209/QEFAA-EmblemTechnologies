@@ -71,7 +71,7 @@ export class Level {
             )
             .subscribe(
                 (res: any) => {
-                    this.boards = res.data;
+                    this.boards = res?.data?.boards;
                     this.cdr.detectChanges();
                 }
             );
