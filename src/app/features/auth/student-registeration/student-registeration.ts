@@ -106,7 +106,7 @@ export class StudentRegisteration implements OnInit {
       )
       .subscribe(
         (res: any) => {
-          this.boards = res.data;
+          this.boards = res?.data?.boards;
           this.cdr.detectChanges();
         }
       );
@@ -126,7 +126,7 @@ export class StudentRegisteration implements OnInit {
       )
       .subscribe(
         (res: any) => {
-          this.grades = res.data;
+          this.grades = res?.data?.levels;
           this.cdr.detectChanges();
         }
       );
