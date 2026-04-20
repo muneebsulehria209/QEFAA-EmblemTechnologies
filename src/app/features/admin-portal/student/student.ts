@@ -148,12 +148,12 @@ if (typeof this.status === 'boolean') {
       .get(url)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-            duration: 3000,
-            panelClass: ['error-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          //   duration: 3000,
+          //   panelClass: ['error-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.tableDataSource.data = [];
           this.table_data = [];
           this.statsObj = {};
@@ -165,12 +165,12 @@ if (typeof this.status === 'boolean') {
         (res: any) => {
           this.table_data = res.data.students;
           this.statsObj = res.data.stats;
-          this.snackBar.open(res.message, '', {
-            duration: 3000,
-            panelClass: ['success-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(res.message, '', {
+          //   duration: 3000,
+          //   panelClass: ['success-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.tableDataSource.data = res.data.students;
           // this.isLoading = false;
         }

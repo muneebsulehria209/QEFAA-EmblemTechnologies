@@ -39,7 +39,7 @@
           <mat-label>Level</mat-label>
           <mat-select formControlName="level_id" placeholder="Select level">
             @for (level of levels; track level) {
-            <mat-option [value]="level.id">{{level.level_name}}</mat-option>
+            <mat-option [value]="level.id">{{level.level_name + ' (' + level.board.name + ')'}}</mat-option>
             }
           </mat-select>
           <mat-error *ngIf="form.controls['level_id'].hasError('required')">

@@ -84,12 +84,12 @@ export class AdminDashboard implements AfterViewInit {
       .get(API_ENDPOINTS.dashboard.stats)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-            duration: 3000,
-            panelClass: ['error-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          //   duration: 3000,
+          //   panelClass: ['error-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.isLoading = false;
           this.stats = null;
           return [];
@@ -98,12 +98,12 @@ export class AdminDashboard implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.stats = res.data;
-          this.snackBar.open(res.message, '', {
-            duration: 3000,
-            panelClass: ['success-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(res.message, '', {
+          //   duration: 3000,
+          //   panelClass: ['success-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.isLoading = false;
           setTimeout(() => { this.createResourcesChart() }, 100);
           setTimeout(() => { this.createDownloadsChart() }, 100);

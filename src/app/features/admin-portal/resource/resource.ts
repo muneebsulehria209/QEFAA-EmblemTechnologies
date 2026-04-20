@@ -69,7 +69,7 @@ export class Resource implements AfterViewInit {
       distinctUntilChanged()
     ).subscribe((searchText) => {
       console.log('Debounced Search Triggered:', searchText);
-      this.getResources();
+      this.onFilterApply();
     });
   }
 
@@ -81,6 +81,7 @@ export class Resource implements AfterViewInit {
       .pipe(
         catchError((err) => {
           this.boards = [];
+          this.cdr.detectChanges();
           return [];
         })
       )
@@ -100,6 +101,7 @@ export class Resource implements AfterViewInit {
       .pipe(
         catchError((err) => {
           this.levels = [];
+          this.cdr.detectChanges();
           return [];
         })
       )
@@ -119,6 +121,7 @@ export class Resource implements AfterViewInit {
       .pipe(
         catchError((err) => {
           this.subjects = [];
+          this.cdr.detectChanges();
           return [];
         })
       )
@@ -142,6 +145,7 @@ export class Resource implements AfterViewInit {
 
   onSearchChange(value: string) {
     this.searchSubject.next(value);
+    this.pageIndex = 0;
   }
 
   getResourceStats() {
@@ -152,12 +156,12 @@ export class Resource implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-            duration: 3000,
-            panelClass: ['error-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          //   duration: 3000,
+          //   panelClass: ['error-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.statsObj = {};
           this.cdr.detectChanges();
           return [];
@@ -166,12 +170,12 @@ export class Resource implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.statsObj = res.data;
-          this.snackBar.open(res.message, '', {
-            duration: 3000,
-            panelClass: ['success-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(res.message, '', {
+          //   duration: 3000,
+          //   panelClass: ['success-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.cdr.detectChanges();
           // this.isLoading = false;
         }
@@ -209,30 +213,35 @@ export class Resource implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-            duration: 3000,
-            panelClass: ['error-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          //   duration: 3000,
+          //   panelClass: ['error-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.tableDataSource.data = [];
           this.table_data = [];
           this.isLoading = false;
+          this.cdr.detectChanges();
           return [];
         })
       )
       .subscribe(
         (res: any) => {
-          this.table_data = res.data.resources;
-          this.tableDataSource.data = res.data.resources;
-          this.totalRecords = res.data.total_count || 0;
-          this.snackBar.open(res.message, '', {
-            duration: 3000,
-            panelClass: ['success-snackbar'],
-            horizontalPosition: 'right',
-            verticalPosition: 'top'
-          });
+          this.table_data = res?.data?.resources;
+          this.tableDataSource.data = res?.data?.resources;
+          this.totalRecords = res?.data?.total_count || 0;
+          if (this.paginator) {
+            this.paginator.length = res?.data?.total_count;
+          }
+          // this.snackBar.open(res.message, '', {
+          //   duration: 3000,
+          //   panelClass: ['success-snackbar'],
+          //   horizontalPosition: 'right',
+          //   verticalPosition: 'top'
+          // });
           this.isLoading = false;
+          this.cdr.detectChanges();
         }
       );
   }
@@ -324,9 +333,24 @@ export class Resource implements AfterViewInit {
   }
 
   onPageChange(event: any) {
+    if (this.pageSize !== event.pageSize) {
+      this.pageIndex = 0;
+      if (this.paginator) {
+        this.paginator.pageIndex = 0;
+      }
+    } else {
       this.pageIndex = event.pageIndex;
-      this.pageSize = event.pageSize;
-      this.getResources(); // Trigger API call with new page info
+    }
+    this.pageSize = event.pageSize;
+    this.getResources();
+  }
+
+  onFilterApply() {
+    this.pageIndex = 0;
+    if (this.paginator) {
+      this.paginator.pageIndex = 0;
+    }
+    this.getResources();
   }
 }
 

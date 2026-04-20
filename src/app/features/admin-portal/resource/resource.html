@@ -70,7 +70,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Boards</mat-label>
                             <mat-select [(ngModel)]="board_id" placeholder="Select board"
-                                (selectionChange)="getResources()">
+                                (selectionChange)="onFilterApply()">
                                 @for (board of boards; track board) {
                                 <mat-option [value]="board.id">{{board.name}}</mat-option>
                                 }
@@ -82,7 +82,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Levels</mat-label>
                             <mat-select [(ngModel)]="level_id" placeholder="Select level"
-                                (selectionChange)="getResources()">
+                                (selectionChange)="onFilterApply()">
                                 @for (level of levels; track level) {
                                 <mat-option [value]="level.id">{{level.level_name}}</mat-option>
                                 }
@@ -94,7 +94,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Subjects</mat-label>
                             <mat-select [(ngModel)]="subject_id" placeholder="Select subject"
-                                (selectionChange)="getResources()">
+                                (selectionChange)="onFilterApply()">
                                 @for (subject of subjects; track subject) {
                                 <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
                                 }
@@ -106,7 +106,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Types</mat-label>
                             <mat-select [(ngModel)]="resource_type" placeholder="Select type"
-                                (selectionChange)="getResources()">
+                                (selectionChange)="onFilterApply()">
                                 @for (type of resourceTypes; track type) {
                                 <mat-option [value]="type.value">{{type.text}}</mat-option>
                                 }

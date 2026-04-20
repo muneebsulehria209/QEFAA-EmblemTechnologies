@@ -84,7 +84,7 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [length]="totalBoardRecords"
+                                    <mat-paginator #boardPaginator class="paginator" [length]="totalBoardRecords"
                                         [pageSize]="boardPageSize" [pageSizeOptions]="[10, 20, 25]"
                                         (page)="onBoardPageChange($event)" showFirstLastButtons>
                                     </mat-paginator>
@@ -173,7 +173,7 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [length]="totalLevelRecords"
+                                    <mat-paginator #levelPaginator class="paginator" [length]="totalLevelRecords"
                                         [pageSize]="levelPageSize" [pageSizeOptions]="[10, 20, 25]"
                                         (page)="onLevelPageChange($event)" showFirstLastButtons>
                                     </mat-paginator>
@@ -263,9 +263,9 @@
                                             </td>
                                         </tr>
                                     </table>
-                                    <mat-paginator class="paginator" [length]="totalSubjectRecords" [pageSize]="subjectPageSize"
-                                        [pageSizeOptions]="[10, 20, 25]" (page)="onSubjectPageChange($event)"
-                                        showFirstLastButtons>
+                                    <mat-paginator #subjectPaginator class="paginator" [length]="totalSubjectRecords"
+                                        [pageSize]="subjectPageSize" [pageSizeOptions]="[10, 20, 25]"
+                                        (page)="onSubjectPageChange($event)" showFirstLastButtons>
                                     </mat-paginator>
                                 </div>
                             </div>
