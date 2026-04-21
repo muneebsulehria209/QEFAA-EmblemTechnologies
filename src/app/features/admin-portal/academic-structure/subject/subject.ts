@@ -59,7 +59,6 @@ export class Subject {
     }
 
     getLevels() {
-        // this.isLoading = true;
         this.levels = [];
         let url = API_ENDPOINTS.levels.getAll;
         this.apiService
@@ -67,7 +66,6 @@ export class Subject {
             .pipe(
                 catchError((err) => {
                     this.levels = [];
-                    // this.isLoading = false;
                     return [];
                 })
             )

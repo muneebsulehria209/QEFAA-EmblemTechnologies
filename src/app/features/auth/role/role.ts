@@ -29,7 +29,7 @@ import { MatCardModule } from '@angular/material/card';
 })
 export class Role implements OnInit {
   loginForm!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   hidePassword = true;
 
   constructor(
@@ -52,7 +52,7 @@ export class Role implements OnInit {
       this.loginForm.markAllAsTouched();
       return;
     }
-    this.showLoader = true;
+    this.isLoading = true;
     this.apiService
       .post(API_ENDPOINTS.auth.login, this.loginForm.value)
       .pipe(
@@ -66,7 +66,7 @@ export class Role implements OnInit {
           throw err;
         }),
         finalize(() => {
-          this.showLoader = false;
+          this.isLoading = false;
           this.cd.detectChanges();
         })
       )

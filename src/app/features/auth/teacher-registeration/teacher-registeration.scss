@@ -119,10 +119,8 @@ background: white;
   max-width: 100%;
   padding: 40px;
   border-radius: 16px;
-  /* This is the magic: it stays centered if there is room, 
-     but pushes to the top if the content grows */
   margin-bottom: 24px; 
-  flex-shrink: 0; /* Prevents the card itself from squishing */
+  flex-shrink: 0;
 }
 
 .card-heading {
@@ -170,12 +168,11 @@ background: white;
 .right-panel {
 background-color: #F9FAFB;
   height: 100vh;
-  overflow-y: auto; /* This enables scrolling */
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Remove justify-content: center; */
-  padding: 60px 20px; /* Gives consistent breathing room at top and bottom */
+  padding: 60px 20px;
 }
 
 .legal-text {

@@ -19,7 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './verification.scss',
 })
 export class Verification implements OnInit {
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   hidePassword = true;
 
   constructor() { }

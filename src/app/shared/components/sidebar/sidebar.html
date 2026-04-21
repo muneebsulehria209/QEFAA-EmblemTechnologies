@@ -1,31 +1,32 @@
 <aside class="sidebar" [class.open]="sidebarService.isCollapsed()" [class.collapsed]="sidebarService.isCollapsed()">
-  <div class="logo">
-    <img src="assets/images/brand/QEFAA-Logo.svg" alt="QEFAA" width="100%"/>
-    <!-- <img src="assets/images/sidebar/logo.svg" alt="QEFAA" *ngIf="!collapsed" /> -->
-    <!-- <img src="assets/images/sidebar/menu-icon.svg" alt="Menu" (click)="toggleCollapse()" class="d-none d-md-block" /> -->
-    <!-- <button class="btn btn-outline-light d-md-none" (click)="toggleSidebar()">☰</button> -->
+  <div class="sidebar-top">
+    <div class="logo">
+      <img src="assets/images/brand/QEFAA-Logo.svg" alt="QEFAA" width="100%" />
+    </div>
+    <div class="text-center">
+      <h2 class="portal">Admin Portal</h2>
+    </div>
+    <hr class="divider" />
   </div>
-  <div class="text-center">
-    <h2 class="portal">Admin Portal</h2>
+
+  <div class="sidebar-content">
+    <nav class="menu">
+      <ng-container *ngFor="let item of sideMenu">
+        <a [routerLink]="item.routerLink" routerLinkActive="active">
+          <img [src]="item.img" />
+          <span *ngIf="!sidebarService.isCollapsed()" class="text">{{item.text}}</span>
+        </a>
+      </ng-container>
+    </nav>
   </div>
 
-  <hr class="divider" />
-
-  <nav class="menu">
-    <ng-container *ngFor="let item of sideMenu">
-      <a [routerLink]="item.routerLink" routerLinkActive="active">
-        <img [src]="item.img" />
-        <span *ngIf="!sidebarService.isCollapsed()" class="text">{{item.text}}</span>
-      </a>
-    </ng-container>
-  </nav>
-
-  <hr class="divider" />
-
-  <div class="logout">
-    <div class="logout-btn">
-      <img src="assets/images/brand/logout.svg" />
-      <span *ngIf="!sidebarService.isCollapsed()" (click)="logout()">Logout</span>
+  <div class="sidebar-bottom">
+    <hr class="divider" />
+    <div class="logout">
+      <div class="logout-btn" (click)="logout()">
+        <img src="assets/images/brand/logout.svg" />
+        <span *ngIf="!sidebarService.isCollapsed()">Logout</span>
+      </div>
     </div>
   </div>
 </aside>

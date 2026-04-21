@@ -32,7 +32,7 @@ export class StudentRegisteration implements OnInit {
   readonly languages = APP_DATA.languages;
   readonly subjects = APP_DATA.subjectsOfInterest;
   form!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   hidePassword = true;
   boards: any = [];
   grades: any = [];
@@ -46,17 +46,17 @@ export class StudentRegisteration implements OnInit {
   ) {
     this.getBoards();
   }
-  
+
   ngOnInit() {
     this.form = this.fb.group({
       role: ['student'],
       full_name: ['', [Validators.required, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
       phone: ['', [Validators.nullValidator, Validators.minLength(10), Validators.maxLength(15), CustomValidators.noOnlyWhitespace]],
-      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
-        CustomValidators.noOnlyWhitespace, Validators.pattern('^(?=.*[0-9]).*$')]],
-      confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), 
-        CustomValidators.noOnlyWhitespace]],
+      password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30),
+      CustomValidators.noOnlyWhitespace, Validators.pattern('^(?=.*[0-9]).*$')]],
+      confirm_password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30),
+      CustomValidators.noOnlyWhitespace]],
       academic_board_id: ['', [Validators.required]],
       grade_level_id: ['', [Validators.required]],
       school_name: ['', [Validators.required, Validators.maxLength(100), CustomValidators.noOnlyWhitespace]],
@@ -74,7 +74,7 @@ export class StudentRegisteration implements OnInit {
     const password = g.get('password')?.value;
     const confirmPassword = g.get('confirm_password')?.value;
     if (!confirmPassword) return null;
-    console.log('password', password ,'confirm', confirmPassword)
+    console.log('password', password, 'confirm', confirmPassword)
     console.log('match', password === confirmPassword)
     return password === confirmPassword ? null : { mismatch: true };
   }
@@ -114,7 +114,6 @@ export class StudentRegisteration implements OnInit {
 
   getGrades() {
     this.grades = [];
-    // let url = API_ENDPOINTS.public.getGrades;
     let url = `${API_ENDPOINTS.public.getGrades}/?board_id=${this.form.get('academic_board_id')?.value}`;
     this.apiService
       .get(url)
@@ -137,7 +136,7 @@ export class StudentRegisteration implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
-    this.showLoader = true;
+    this.isLoading = true;
     this.apiService
       .post(API_ENDPOINTS.auth.signup, this.form.value)
       .pipe(
@@ -151,7 +150,7 @@ export class StudentRegisteration implements OnInit {
           throw err;
         }),
         finalize(() => {
-          this.showLoader = false;
+          this.isLoading = false;
           this.cdr.detectChanges();
         })
       )
@@ -162,12 +161,7 @@ export class StudentRegisteration implements OnInit {
           horizontalPosition: 'right',
           verticalPosition: 'top'
         });
-          this._router.navigate(['/verification']);
+        this._router.navigate(['/verification']);
       });
-  }
-
-  print(){
-    console.log('form', this.form);
-    
   }
 }

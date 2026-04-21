@@ -29,7 +29,7 @@
                             <mat-form-field appearance="outline" class="w-100 mb-2">
                                 <mat-label>Full Name</mat-label>
                                 <input matInput type="text" required formControlName="full_name"
-                                    placeholder="Enter full name" (blur)="print()">
+                                    placeholder="Enter full name">
                             </mat-form-field>
                             <mat-error
                                 *ngIf="form.get('full_name')?.hasError('required') && form.get('full_name')?.touched">
@@ -239,7 +239,7 @@
                     </button>
 
                     <button type="submit" class="btn btn-primary w-100 my-2"
-                        [disabled]="form.invalid || (form.get('password')?.value !== form.get('confirm_password')?.value)">
+                        [disabled]="form.invalid || isLoading || (form.get('password')?.value !== form.get('confirm_password')?.value)">
                         Create Account
                     </button>
 

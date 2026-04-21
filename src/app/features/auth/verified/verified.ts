@@ -20,7 +20,7 @@ import { RouterModule } from '@angular/router';
   styleUrl: './verified.scss',
 })
 export class Verified implements OnInit {
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   hidePassword = true;
 
   constructor() { }

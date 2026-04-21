@@ -42,7 +42,6 @@ export class AddResource {
     levels: any = [];
     subjects: any = [];
     resourceTypes: any = [];
-    // Change this in your variables
     selectedFiles: File[] = [];
     readonly MAX_FILE_COUNT = 20;
     readonly MAX_TOTAL_SIZE = 50 * 1024 * 1024; // 50MB Total
@@ -60,19 +59,14 @@ export class AddResource {
 
     ngOnInit() {
         this.form = this.fb.group({
-            // title: ['', [Validators.required, CustomValidators.noOnlyWhitespace]],
-            // description: ['', [CustomValidators.noOnlyWhitespace]],
             board_id: [null, [Validators.required]],
             level_id: [null, [Validators.required]],
             subject_id: [null, [Validators.required]],
             year: [null, [Validators.required]],
             resource_type: [null, [Validators.required]],
-            // difficulty_level: [null, [Validators.required]],
             session: [null, [Validators.required]],
             region: [null, [Validators.required]],
             resource_files: [null, [Validators.nullValidator]],
-            // tags: ['', [CustomValidators.noOnlyWhitespace]],
-            // status: ['Draft', [Validators.required]]
         });
         if (this.data) {
             this.boards = this.data.boards || [];
@@ -98,7 +92,7 @@ export class AddResource {
     onFileSelected(event: any) {
         const files = Array.from(event.target.files as FileList);
         this.processFiles(files);
-        event.target.value = ''; // Reset input so same file can be re-selected if removed
+        event.target.value = '';
     }
 
     onDragOver(event: DragEvent) {
@@ -124,22 +118,16 @@ export class AddResource {
     }
 
     processFiles(files: File[]) {
-        // 1. Check File Count Limit
         if (this.selectedFiles.length + files.length > this.MAX_FILE_COUNT) {
             this.showError(`You can only upload a maximum of ${this.MAX_FILE_COUNT} files.`);
             return;
         }
-
-        // 2. Calculate what the new total size would be
         const currentTotalSize = this.selectedFiles.reduce((sum, f) => sum + f.size, 0);
         const incomingTotalSize = files.reduce((sum, f) => sum + f.size, 0);
-
         if (currentTotalSize + incomingTotalSize > this.MAX_TOTAL_SIZE) {
             this.showError('The total size of all files combined cannot exceed 50MB.');
             return;
         }
-
-        // 3. Process individual files (type check)
         files.forEach(file => {
             if (file.type !== 'application/pdf') {
                 this.showError(`${file.name} is not a PDF.`);
@@ -153,7 +141,6 @@ export class AddResource {
         });
     }
 
-    // Helper for notifications
     showError(message: string) {
         this.snackBar.open(message, 'Close', { duration: 3000, panelClass: ['error-snackbar'] });
     }
@@ -178,46 +165,34 @@ export class AddResource {
         this.isLoading = true;
         let url = API_ENDPOINTS.resource.addResource;
         const formData = new FormData();
-
-        // 1. Append regular form fields
         Object.keys(this.form.controls).forEach(key => {
             const value = this.form.get(key)?.value;
             if (value !== null && value !== undefined) {
                 formData.append(key, value);
             }
         });
-
-        // 2. Handle Multiple Files
-        // Using 'resource_files' allows the backend to receive an array of files
         if (this.selectedFiles && this.selectedFiles.length > 0) {
             this.selectedFiles.forEach((file: File) => {
                 formData.append('resource_files', file, file.name);
             });
         }
-
         this.apiService
             .post(url, formData)
             .pipe(
                 catchError((err) => {
                     const errorData = err?.error?.detail;
                     let errorMessage = errorData?.message || 'Something went wrong!';
-
-                    // Check if there are specific existing files in the error object
                     const existingFiles = errorData?.error?.existing_filename_files || [];
-
                     if (existingFiles.length > 0) {
-                        // Create a string like: "Already exists: file1.pdf, file2.pdf"
                         const fileList = existingFiles.join(', ');
                         errorMessage = `${errorMessage}: ${fileList}`;
                     }
-
                     this.snackBar.open(errorMessage, '', {
-                        duration: 5000, // Increased duration so user can read filenames
+                        duration: 5000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
                         verticalPosition: 'top'
                     });
-
                     this.isLoading = false;
                     return [];
                 })

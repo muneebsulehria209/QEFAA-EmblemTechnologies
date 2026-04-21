@@ -75,11 +75,7 @@ export class AcademicStructure implements AfterViewInit {
     this.getSubjects();
   }
 
-  ngAfterViewInit() {
-    // this.boardDataSource.paginator = this.paginator;
-    // this.levelDataSource.paginator = this.paginator;
-    // this.subjectDataSource.paginator = this.paginator;
-  }
+  ngAfterViewInit() {}
 
   getBoards() {
     this.isLoading = true;
@@ -96,12 +92,6 @@ export class AcademicStructure implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.boardDataSource.data = [];
           this.board_data = [];
           this.isLoading = false;
@@ -112,18 +102,10 @@ export class AcademicStructure implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.board_data = res?.data?.boards;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.boardDataSource.data = res?.data?.boards;
           this.totalBoardRecords = res?.data?.total_count || 0;
           if (this.boardPaginator) {
             this.boardPaginator.length = res?.data?.total_count;
-            console.log('boardPaginator', this.boardPaginator.length);
-
           }
           this.isLoading = false;
           this.cdr.detectChanges();
@@ -199,12 +181,6 @@ export class AcademicStructure implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.levelDataSource.data = [];
           this.level_data = [];
           this.isLoading = false;
@@ -215,17 +191,10 @@ export class AcademicStructure implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.level_data = res?.data?.levels;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.levelDataSource.data = res?.data?.levels;
           this.totalLevelRecords = res?.data?.total_count || 0;
           if (this.levelPaginator) {
             this.levelPaginator.length = res?.data?.total_count;
-            console.log('levelPaginator', this.levelPaginator.length);
           }
           this.isLoading = false;
           this.cdr.detectChanges();
@@ -301,12 +270,6 @@ export class AcademicStructure implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.subjectDataSource.data = [];
           this.subject_data = [];
           this.isLoading = false;
@@ -317,17 +280,10 @@ export class AcademicStructure implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.subject_data = res?.data?.subjects;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.subjectDataSource.data = res?.data?.subjects;
           this.totalSubjectRecords = res?.data?.total_count || 0;
           if (this.subjectPaginator) {
             this.subjectPaginator.length = res?.data?.total_count;
-            console.log('subjectPaginator', this.subjectPaginator.length);
           }
           this.isLoading = false;
           this.cdr.detectChanges();

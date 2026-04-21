@@ -139,8 +139,6 @@ export class Resource implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // this.tableDataSource.paginator = this.paginator;
-    console.log('paginator', this.paginator);
   }
 
   onSearchChange(value: string) {
@@ -149,19 +147,12 @@ export class Resource implements AfterViewInit {
   }
 
   getResourceStats() {
-    // this.isLoading = true;
     this.statsObj = {};
     let url = API_ENDPOINTS.resource.stats;
     this.apiService
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.statsObj = {};
           this.cdr.detectChanges();
           return [];
@@ -169,15 +160,8 @@ export class Resource implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.statsObj = res.data;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
+          this.statsObj = res?.data;
           this.cdr.detectChanges();
-          // this.isLoading = false;
         }
       );
   }
@@ -213,12 +197,6 @@ export class Resource implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.tableDataSource.data = [];
           this.table_data = [];
           this.isLoading = false;
@@ -234,12 +212,6 @@ export class Resource implements AfterViewInit {
           if (this.paginator) {
             this.paginator.length = res?.data?.total_count;
           }
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.isLoading = false;
           this.cdr.detectChanges();
         }
@@ -276,7 +248,6 @@ export class Resource implements AfterViewInit {
       resourceTypes: this.resourceTypes
     }
     const dialogRef = this.dialog.open(AddResource, {
-      // width: '850px',
       panelClass: 'large-form-dialog',
       disableClose: true,
       autoFocus: false,
@@ -328,7 +299,7 @@ export class Resource implements AfterViewInit {
           horizontalPosition: 'right',
           verticalPosition: 'top'
         });
-        this.getResources(); // Refresh the list
+        this.getResources();
       });
   }
 

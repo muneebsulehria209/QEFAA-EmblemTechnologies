@@ -27,7 +27,7 @@ import { TrimInputDirective } from '../../../core/directives/TrimDirective';
 })
 export class Activation implements OnInit {
   inviteForm!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   snackBar = inject(MatSnackBar);
   token: any = '';
   hidePassword = true;
@@ -63,7 +63,7 @@ export class Activation implements OnInit {
 
   onSubmit() {
     if (this.inviteForm.valid) {
-      this.showLoader = true;
+      this.isLoading = true;
       const payload = {
         token: this.token,
         password: this.inviteForm.get('password')?.value
@@ -72,7 +72,7 @@ export class Activation implements OnInit {
         .post(API_ENDPOINTS.auth.acceptInvite, payload)
         .pipe(
           catchError((err) => {
-            this.showLoader = false;
+            this.isLoading = false;
             this.snackBar.open(err.error.message || 'Something went wrong!', '', {
               duration: 3000,
               panelClass: ['error-snackbar'],
@@ -90,14 +90,14 @@ export class Activation implements OnInit {
               horizontalPosition: 'right',
               verticalPosition: 'top'
             });
-            this.showLoader = false;
+            this.isLoading = false;
             this._router.navigate(['/login']);
           }
         );
-      this.showLoader = false;
+      this.isLoading = false;
     } else {
       this.inviteForm.markAllAsTouched();
-      this.showLoader = false;
+      this.isLoading = false;
     }
   }
 }

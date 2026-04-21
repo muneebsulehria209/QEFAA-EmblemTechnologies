@@ -1,18 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddNewShift } from './add-new-shift';
+import { MockExam } from './mock-exam';
 
-describe('AddNewShift', () => {
-  let component: AddNewShift;
-  let fixture: ComponentFixture<AddNewShift>;
-
+describe('MockExam', () => {
+  let component: MockExam;
+  let fixture: ComponentFixture<MockExam>; 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddNewShift]
+      imports: [MockExam]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AddNewShift);
+    fixture = TestBed.createComponent(MockExam);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

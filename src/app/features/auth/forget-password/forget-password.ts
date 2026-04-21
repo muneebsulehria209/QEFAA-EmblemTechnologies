@@ -26,7 +26,7 @@ import { TrimInputDirective } from '../../../core/directives/TrimDirective';
 })
 export class ForgetPassword implements OnInit {
   form!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   snackBar = inject(MatSnackBar);
   token: any = '';
   constructor(
@@ -49,12 +49,12 @@ export class ForgetPassword implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
-      this.showLoader = true;
+      this.isLoading = true;
       this.apiService
         .post(API_ENDPOINTS.auth.forgotPassword, this.form.value)
         .pipe(
           catchError((err) => {
-            this.showLoader = false;
+            this.isLoading = false;
             this.snackBar.open(err.error.message || 'Something went wrong!', '', {
               duration: 3000,
               panelClass: ['error-snackbar'],
@@ -72,16 +72,16 @@ export class ForgetPassword implements OnInit {
               horizontalPosition: 'right',
               verticalPosition: 'top'
             });
-            this.showLoader = false;
+            this.isLoading = false;
             this._router.navigate(['/follow-email']);
           }
         );
-      this.showLoader = false;
+      this.isLoading = false;
 
 
     } else {
       this.form.markAllAsTouched();
-      this.showLoader = false;
+      this.isLoading = false;
     }
   }
 }

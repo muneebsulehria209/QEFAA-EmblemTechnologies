@@ -27,7 +27,7 @@ import { CustomValidators } from '../../../core/validators/SpaceValidation';
 })
 export class ResetPassword implements OnInit {
   form!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   snackBar = inject(MatSnackBar);
   token: any = '';
   hidePassword = true;
@@ -63,7 +63,7 @@ export class ResetPassword implements OnInit {
 
   onSubmit() {
     if (this.form.valid) {
-      this.showLoader = true;
+      this.isLoading = true;
       const payload = {
         token: this.token,
         new_password: this.form.get('password')?.value
@@ -72,7 +72,7 @@ export class ResetPassword implements OnInit {
         .post(API_ENDPOINTS.auth.resetPassword, payload)
         .pipe(
           catchError((err) => {
-            this.showLoader = false;
+            this.isLoading = false;
             this.snackBar.open(err.error.message || 'Something went wrong!', '', {
               duration: 3000,
               panelClass: ['error-snackbar'],
@@ -90,14 +90,14 @@ export class ResetPassword implements OnInit {
               horizontalPosition: 'right',
               verticalPosition: 'top'
             });
-            this.showLoader = false;
+            this.isLoading = false;
             this._router.navigate(['/reset-password-successful']);
           }
         );
-      this.showLoader = false;
+      this.isLoading = false;
     } else {
       this.form.markAllAsTouched();
-      this.showLoader = false;
+      this.isLoading = false;
     }
   }
 }

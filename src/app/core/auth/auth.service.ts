@@ -34,7 +34,6 @@ export class AuthService {
     return localStorage.getItem(this.REFRESH_TOKEN_KEY);
   }
 
-  // Centralized method to save session data
   saveToken(res: any): void {
     if (res?.data?.tokens) {
       localStorage.setItem(this.TOKEN_KEY, res.data.tokens.access_token);
@@ -60,7 +59,6 @@ export class AuthService {
 
   refreshToken() {
     const refreshToken = this.getRefreshToken();
-    // If no refresh token exists, we can't refresh; return an error handled by interceptor
     if (!refreshToken) {
       this.logout();
       throw new Error('No refresh token available');

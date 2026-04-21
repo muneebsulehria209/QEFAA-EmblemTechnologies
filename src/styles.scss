@@ -72,8 +72,6 @@ body {
   border-radius: 14px;
   box-shadow: 0px 2px 4px -2px #0000001A,
     0px 4px 6px -1px #0000001A;
-  // background-color: #E5E7EB;
-  // border: none;
 }
 
 // Auth Screens SCSS CLASSES
@@ -334,11 +332,8 @@ canvas {
 }
 
 .paginator {
-  // border-bottom-left-radius: 10px;
-  // border-bottom-right-radius: 10px;
   background-color: #fff;
   border-top: 1px solid #F3F4F6 !important;
-  // border: 1px solid #DBDBDB;
 }
 
 .form-control {
@@ -407,13 +402,13 @@ label {
 }
 
 .active {
-    background-color: #DCFCE7;
-    color: #008236;
+  background-color: #DCFCE7;
+  color: #008236;
 }
 
 .inactive {
-    background-color: #FBE7E9;
-    color: #DC2626;
+  background-color: #FBE7E9;
+  color: #DC2626;
 }
 
 :root {
@@ -479,16 +474,16 @@ label {
 }
 
 .pointer {
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.1s;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
 }
 
 .pointer:hover {
-    opacity: 0.8;
+  opacity: 0.8;
 }
 
 .pointer:active {
-    transform: scale(0.95); /* Clicks slightly inward */
+  transform: scale(0.95);
 }
 
 .custom-mini-icon {
@@ -501,20 +496,13 @@ label {
   justify-content: center;
 }
 
-/* Target the modern Material Design Component (MDC) dialog container */
 .mat-mdc-dialog-container .mdc-dialog__surface {
-  /* Combined Shadows as requested */
-  box-shadow: 0px 4px 6px -4px #0000001A, 
-              0px 10px 15px -3px #0000001A !important;
-
-  /* Border Radius */
+  box-shadow: 0px 4px 6px -4px #0000001A,
+    0px 10px 15px -3px #0000001A !important;
   border-radius: 10px !important;
-  
-  /* Optional: Ensure the background is clean white */
   background-color: #ffffff !important;
 }
 
-/* Ensure the header and actions don't have square corners that clip the 10px radius */
 .mat-mdc-dialog-title {
   border-top-left-radius: 10px !important;
   border-top-right-radius: 10px !important;
@@ -525,7 +513,6 @@ label {
   border-bottom-right-radius: 10px !important;
 }
 
-/* Custom class for the Resource Dialog */
 .large-form-dialog {
   display: flex;
   align-items: center;
@@ -533,24 +520,52 @@ label {
 }
 
 .large-form-dialog .mdc-dialog__surface {
-  /* 1. Set the target width */
   width: 850px !important;
-  
-  /* 2. MAKE IT RESPONSIVE: 
-     On small screens, it will take 95% of the width instead of 850px */
-  max-width: 95vw !important; 
-  
-  /* 3. ENSURE CENTERING:
-     Remove any manual margins that might shift it */
+  max-width: 95vw !important;
   margin: 0 auto !important;
-  
-  /* Keep your previous styling */
   border-radius: 10px !important;
   box-shadow: 0px 4px 6px -4px #0000001A, 0px 10px 15px -3px #0000001A !important;
 }
 
-/* Optional: Make the content area scrollable if the screen is short */
 .large-form-dialog .mat-mdc-dialog-content {
   max-height: 80vh;
   overflow-y: auto;
+}
+
+.colorless-card {
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.colorless-card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  z-index: 1;
+}
+
+.colorless-card .card-footer .btn {
+  transition: all 0.2s ease;
+}
+
+.colorless-card .card-footer .btn:hover {
+  filter: brightness(0.9);
+}
+
+.color-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.color-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+.color-card:hover .icon-cover img {
+    transform: rotate(5deg);
+    transition: transform 0.3s ease;
 }

@@ -1,6 +1,6 @@
 .layout {
   display: flex;
-  min-height: 100vh;  // full viewport height
+  min-height: 100vh;
 }
 
 .sidebar {
@@ -17,30 +17,20 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  
-  /* CRITICAL: This prevents the area from pushing the sidebar off-screen 
-     when a large table is present */
-  min-width: 0; 
-  overflow: hidden; 
+  min-width: 0;
+  overflow: hidden;
 }
 
 .page-content {
   flex: 1;
   padding: 1.5rem;
-  
-  /* Vertical scrolling for long lists */
-  overflow-y: auto;  
-  
-  /* HORIZONTAL scrolling for wide tables */
-  overflow-x: auto;  
-  
+  overflow-y: auto;
+  overflow-x: auto;
   background-color: #F9FAFB;
-  
-  /* Ensures padding is included in width calculations */
-  box-sizing: border-box; 
+  box-sizing: border-box;
 }
 
-/* Optional: style header and footer if needed */
-app-header, app-footer {
-  flex-shrink: 0; // prevent shrinking
+app-header,
+app-footer {
+  flex-shrink: 0;
 }

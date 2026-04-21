@@ -78,12 +78,15 @@ export const APP_DATA = {
     statuses: [
         { value: true, text: 'Active' },
         { value: false, text: 'Inactive' },
-        // { value: 'Suspended', text: 'Suspended' },
+    ],
+    
+    viewStatuses: [
+        { value: true, text: 'Viewed' },
+        { value: false, text: 'Not Viewed' },
     ],
 
     resourceStatuses: [
         { value: 'Draft', text: 'Draft' },
         { value: 'Published', text: 'Published' },
-        // { value: 'Suspended', text: 'Suspended' },
     ],
 };

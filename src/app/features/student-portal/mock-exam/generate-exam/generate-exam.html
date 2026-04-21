@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-between align-items-center dialog-header">
+  <div>
+    <h2 class="dialog-title mb-0">Generate Mock Exam</h2>
+    <p class="dialog-subtitle">Create a personalized mock exam based on your preferences</p>
+  </div>
+  <img src="assets/images/brand/close.svg" alt="add button" class="pointer" (click)="onCancel()" />
+
+</div>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="d-flex flex-column gap-2">
+    <div class="row">
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Board</mat-label>
+          <input matInput formControlName="board" placeholder="e.g. Cambridge" readonly>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Level</mat-label>
+          <input matInput formControlName="level" placeholder="e.g. CAMB-01" readonly>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subjects</mat-label>
+          <mat-select formControlName="subject_id" placeholder="Select subject">
+            @for (subject of subjects; track subject) {
+            <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Difficulties</mat-label>
+          <mat-select formControlName="difficulty" placeholder="Select difficulty">
+            @for (difficulty of difficultyLevels; track difficulty) {
+            <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-3 pb-3 px-3">
+  <button (click)="onCancel()" class="btn btn-outline-dark py-1 px-3">Cancel</button>
+  <button (click)="onSubmit()" [disabled]="!form.valid || isLoading" class="btn btn-primary py-1 px-3">
+    Generate Exam
+  </button>
+</mat-dialog-actions>

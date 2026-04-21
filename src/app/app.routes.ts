@@ -8,19 +8,6 @@ import { TeacherRegisteration } from './features/auth/teacher-registeration/teac
 import { Verification } from './features/auth/verification/verification';
 import { Verified } from './features/auth/verified/verified';
 
-
-import { Dashboard } from './features/student-portal/dashboard/dashboard';
-import { Slaughterer } from './features/student-portal/slaughterer/slaughterer';
-import { Animals } from './features/student-portal/animals/animals';
-import { Devices } from './features/student-portal/devices/devices';
-import { Zones } from './features/student-portal/zones/zones';
-import { Shift } from './features/student-portal/shift/shift';
-import { Alerts } from './features/student-portal/alerts/alerts';
-
-// QEFAA Admin Signup Follow
-// import { Register } from './features/auth/qefaa-admin-signup/register/register';
-// import { VerifyEmail } from './features/auth/qefaa-admin-signup/verify-email/verify-email';
-
 import { Activation } from './features/auth/activation/activation';
 import { authGuard } from './core/guards/auth.guard';
 import { ForgetPassword } from './features/auth/forget-password/forget-password';
@@ -31,10 +18,14 @@ import { Error } from './features/auth/error/error';
 import { Download } from './features/auth/download/download';
 import { Profile } from './features/auth/profile/profile';
 
+//adminPortal
 import { AdminDashboard } from './features/admin-portal/dashboard/dashboard';
 import { AcademicStructure } from './features/admin-portal/academic-structure/academic-structure';
 import { Resource } from './features/admin-portal/resource/resource';
 import { Student } from './features/admin-portal/student/student';
+
+//studentPortal
+import { MockExam } from './features/student-portal/mock-exam/mock-exam';
 
 
 export const routes: Routes = [
@@ -43,19 +34,17 @@ export const routes: Routes = [
   { path: 'role', component: Role },
   { path: 'student-registeration', component: StudentRegisteration },
   { path: 'teacher-registeration', component: TeacherRegisteration },
-  { path: 'verification', component: Verification }, // SlaughterHouse & govt admins
-  { path: 'verified', component: Verified }, // SlaughterHouse & govt admins
+  { path: 'verification', component: Verification }, 
+  { path: 'verified', component: Verified }, 
 
 
   // { path: 'signup', component: Register },  // QEFAA Admin
   // { path: 'verify-email', component: VerifyEmail },  // QEFAA Admin
 
   { path: 'activation', component: Activation },
-
   { path: 'forgot-password', component: ForgetPassword },
   { path: 'reset-password', component: ResetPassword },
   { path: 'reset-password-successful', component: ResetPasswordSuccessful },
-
   { path: 'download', component: Download },
   {
     path: '',
@@ -65,16 +54,12 @@ export const routes: Routes = [
     ]
   },
   {
-    path: 'slaughterhouse-admin',
+    path: 'student-portal',
     component: MainLayoutComponent,
     children: [
-      { path: 'dashboard', component: Dashboard, canActivate: [authGuard] },
-      { path: 'slaughterer', component: Slaughterer, canActivate: [authGuard] },
-      { path: 'animals', component: Animals, canActivate: [authGuard] },
-      { path: 'devices', component: Devices, canActivate: [authGuard] },
-      { path: 'zones', component: Zones, canActivate: [authGuard] },
-      { path: 'shift', component: Shift, canActivate: [authGuard] },
-      { path: 'alerts', component: Alerts, canActivate: [authGuard] },
+      { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
+      { path: 'mock-exam', component: MockExam, canActivate: [authGuard] },
+
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

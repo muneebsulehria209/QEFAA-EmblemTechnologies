@@ -31,7 +31,6 @@ mat-dialog-content {
 
 .upload-container {
     border: 2px dashed #D1D5DB;
-    /* Light gray dashed border */
     border-radius: 12px;
     padding: 40px 20px;
     background-color: #F9FAFB;
@@ -46,7 +45,6 @@ mat-dialog-content {
 .upload-container:hover,
 .upload-container.drag-over {
     border-color: #1D60E5;
-    /* Material primary blue */
     background-color: #EFF6FF;
 }
 
@@ -67,11 +65,6 @@ mat-dialog-content {
     text-align: center;
     color: #4A5565;
 }
-
-// .highlight {
-//   color: #2563EB;
-//   font-weight: 600;
-// }
 
 .sub-text {
     font-weight: 500;

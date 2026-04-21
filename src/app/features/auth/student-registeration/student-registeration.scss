@@ -125,11 +125,8 @@
   max-width: 100%;
   padding: 40px;
   border-radius: 16px;
-  /* This is the magic: it stays centered if there is room, 
-     but pushes to the top if the content grows */
   margin-bottom: 24px;
   flex-shrink: 0;
-  /* Prevents the card itself from squishing */
 }
 
 .card-heading {
@@ -178,13 +175,10 @@
   background-color: #F9FAFB;
   height: 100vh;
   overflow-y: auto;
-  /* This enables scrolling */
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Remove justify-content: center; */
   padding: 60px 20px;
-  /* Gives consistent breathing room at top and bottom */
 }
 
 .legal-text {
@@ -208,13 +202,11 @@
   font-weight: 500;
   font-style: Medium;
   font-size: 15px;
-  // leading-trim: NONE;
   line-height: 27px;
   letter-spacing: 0%;
   vertical-align: middle;
   text-decoration: underline;
   text-decoration-style: solid;
-  // text-decoration-offset: 0%;
   text-decoration-thickness: 0%;
   color: #1D60E5;
 }

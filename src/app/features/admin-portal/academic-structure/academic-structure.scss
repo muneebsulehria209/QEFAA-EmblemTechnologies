@@ -1,17 +1,13 @@
-/* 1. Make the header container full width of the col-12 */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab-header {
     width: 100% !important;
     border-bottom: 2px solid #E5E7EB !important;
-    /* This is your full-width bottom border */
 }
 
-/* 2. Ensure the tabs don't stretch to fill the 100% width */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab-labels {
     width: fit-content !important;
     display: flex !important;
 }
 
-/* 3. Style the Text Labels (Default State) */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab .mdc-tab__text-label {
     color: #4A5565 !important;
     font-weight: 500;
@@ -22,7 +18,6 @@
     text-align: center;
 }
 
-/* 4. Style the Active Tab Label */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
     color: #1D60E5 !important;
     font-weight: 500;
@@ -33,19 +28,15 @@
     text-align: center;
 }
 
-/* 5. Style the Ink Bar (The moving blue line) */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab-ink-bar {
     background-color: #1D60E5 !important;
     height: 3px !important;
-    /* Makes the selected line thicker/clearer */
 }
 
-/* 6. Remove the default Material bottom border so it doesn't double up */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab-header .mdc-tab-indicator__content--underline {
     border-color: #1D60E5 !important;
 }
 
-/* 7. Fix the padding so labels have some breathing room */
 :host ::ng-deep .custom-tab-group .mat-mdc-tab {
     min-width: 120px !important;
     padding: 0 16px !important;
@@ -82,8 +73,6 @@
 table {
     width: 100%;
     border: none;
-    // border-top-right-radius: 10px;
-    // border-top-left-radius: 10px;
     overflow: hidden;
     background: white;
 }

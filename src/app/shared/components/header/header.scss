@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  height: 70px; /* Reduced height for a sleeker look */
+  height: 70px;
   border-bottom: 1px solid #E5E7EB;
   background: #ffffff;
   display: flex;
@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   width: 100%;
-  gap: 24px; /* Adjust this to control the "linear space" between sections */
+  gap: 24px;
 }
 
 .left-section {
@@ -21,23 +21,22 @@
 }
 
 .middle-section {
-  flex-grow: 1; /* Allows search to take available space up to its max-width */
+  flex-grow: 1;
   display: flex;
   align-items: center;
 }
 
 .search-field {
   width: 100%;
-  max-width: 400px; /* Limits search bar width */
+  max-width: 400px;
 }
 
-/* Remove Material Subscript (Hints/Errors) to keep header thin */
 :host ::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
   display: none !important;
 }
 
 :host ::ng-deep .search-field .mat-mdc-text-field-wrapper {
-  height: 45px !important; /* Makes the search bar more compact */
+  height: 45px !important;
   display: flex;
   align-items: center;
 }
@@ -45,7 +44,7 @@
 .right-section {
   display: flex;
   align-items: center;
-  gap: 16px; /* Space between bell and avatar */
+  gap: 16px;
   flex-shrink: 0;
 }
 
@@ -66,7 +65,7 @@
 .avatar {
   width: 36px;
   height: 36px;
-  background: #1D60E5; /* Your primary color */
+  background: #1D60E5;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -99,20 +98,19 @@
   height: 20px;
 }
 
-.cursor-pointer { cursor: pointer; }
+.cursor-pointer {
+  cursor: pointer;
+}
 
-/* 1. Hide the actual label text */
 :host ::ng-deep .search-field .mdc-floating-label {
   display: none !important;
 }
 
-/* 2. Fix the notch/gap in the outline border so it stays solid */
 :host ::ng-deep .search-field .mdc-notched-outline__notch {
   border-right: none !important;
   display: none !important;
 }
 
-/* 3. Adjust the search icon position for better alignment */
 .search-icon {
   margin-left: 12px;
   margin-right: 8px;
@@ -122,23 +120,20 @@
   align-items: center;
 }
 
-/* 4. Style the input area to look like a clean search bar */
 :host ::ng-deep .search-field .mat-mdc-text-field-wrapper {
-  background-color: #fff !important; /* Light gray background */
-  border-radius: 10px !important;       /* Rounded corners */
-  border-color: #D1D5DC !important;       /* Rounded corners */
-  height: 40px !important;              /* Compact height */
+  background-color: #fff !important;
+  border-radius: 10px !important;
+  border-color: #D1D5DC !important;
+  height: 40px !important;
   padding-top: 0 !important;
 }
 
-/* 5. Remove the bottom spacing (subscript wrapper) */
 :host ::ng-deep .search-field .mat-mdc-form-field-subscript-wrapper {
   display: none !important;
 }
 
-/* 6. Ensure the outline doesn't show unless focused (optional modern look) */
 :host ::ng-deep .search-field .mdc-outlined-text-field__outline {
-  border: none !important; 
+  border: none !important;
 }
 
 :host ::ng-deep .search-field.mat-focused .mdc-outlined-text-field__outline {

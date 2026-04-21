@@ -180,9 +180,8 @@ table {
 }
 
 .table-container {
-  width: 100%;
-  overflow-x: auto;
-  /* Optional: adds a nice shadow when scrolling starts */
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
+    width: 100%;
+    overflow-x: auto;
+    // border: 1px solid #e0e0e0;
+    // border-radius: 4px;
 }

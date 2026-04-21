@@ -84,12 +84,6 @@ export class AdminDashboard implements AfterViewInit {
       .get(API_ENDPOINTS.dashboard.stats)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.isLoading = false;
           this.stats = null;
           return [];
@@ -98,12 +92,6 @@ export class AdminDashboard implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.stats = res.data;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.isLoading = false;
           setTimeout(() => { this.createResourcesChart() }, 100);
           setTimeout(() => { this.createDownloadsChart() }, 100);
@@ -166,13 +154,11 @@ export class AdminDashboard implements AfterViewInit {
         datasets: [
           {
             label: '',
-            // fill: true,
             backgroundColor: '#1D60E5',
             data: [12, 19, 3, 5, 2, 3, 12, 19, 3, 5, 2, 3],
             borderColor: '#1D60E5',
-            // tension: 0.4,
             borderRadius: 5,
-            barThickness: 20,     // Fixed width for the bars
+            barThickness: 20,
             maxBarThickness: 30
           },
 

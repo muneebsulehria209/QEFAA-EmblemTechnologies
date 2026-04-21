@@ -107,7 +107,6 @@ export class Student implements AfterViewInit {
   }
 
   ngOnInit() {
-    // this.getResourceStats();
     this.getStudents();
   }
 
@@ -131,12 +130,9 @@ export class Student implements AfterViewInit {
     if (this.level_id) {
       querySegments.push(`level_id=${this.level_id}`);
     }
-    // if (this.subscription) {
-    //   querySegments.push(`subscription=${this.subscription}`);
-    // }
-if (typeof this.status === 'boolean') {
-    querySegments.push(`status=${this.status}`);
-}
+    if (typeof this.status === 'boolean') {
+      querySegments.push(`status=${this.status}`);
+    }
     if (this.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
     }
@@ -148,12 +144,6 @@ if (typeof this.status === 'boolean') {
       .get(url)
       .pipe(
         catchError((err) => {
-          // this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-          //   duration: 3000,
-          //   panelClass: ['error-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.tableDataSource.data = [];
           this.table_data = [];
           this.statsObj = {};
@@ -165,20 +155,14 @@ if (typeof this.status === 'boolean') {
         (res: any) => {
           this.table_data = res.data.students;
           this.statsObj = res.data.stats;
-          // this.snackBar.open(res.message, '', {
-          //   duration: 3000,
-          //   panelClass: ['success-snackbar'],
-          //   horizontalPosition: 'right',
-          //   verticalPosition: 'top'
-          // });
           this.tableDataSource.data = res.data.students;
-          // this.isLoading = false;
+          this.isLoading = false;
         }
       );
   }
 
   deleteRecord(record: any) {
-        this.apiService
+    this.apiService
       .delete(`${API_ENDPOINTS.resource.deleteResource}/${record.id}`)
       .pipe(
         catchError((err) => {

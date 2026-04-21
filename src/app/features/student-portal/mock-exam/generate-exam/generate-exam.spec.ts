@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddNewZone } from './add-new-zone';
+import { GenerateExam } from './generate-exam';
 
-describe('AddNewZone', () => {
-  let component: AddNewZone;
-  let fixture: ComponentFixture<AddNewZone>;
+describe('GenerateExam', () => {
+  let component: GenerateExam;
+  let fixture: ComponentFixture<GenerateExam>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AddNewZone]
+      imports: [GenerateExam]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AddNewZone);
+    fixture = TestBed.createComponent(GenerateExam);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

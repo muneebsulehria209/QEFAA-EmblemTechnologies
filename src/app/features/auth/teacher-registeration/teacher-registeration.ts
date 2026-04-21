@@ -28,7 +28,7 @@ import { CustomValidators } from '../../../core/validators/SpaceValidation';
 })
 export class TeacherRegisteration implements OnInit {
   loginForm!: FormGroup;
-  showLoader: boolean = false;
+  isLoading: boolean = false;
   hidePassword = true;
   qualifications: any = [
     { id: 1, board_name: 'CBSE' },
@@ -60,7 +60,7 @@ export class TeacherRegisteration implements OnInit {
       this.loginForm.markAllAsTouched();
       return;
     }
-    this.showLoader = true;
+    this.isLoading = true;
     this.apiService
       .post(API_ENDPOINTS.auth.login, this.loginForm.value)
       .pipe(
@@ -74,7 +74,7 @@ export class TeacherRegisteration implements OnInit {
           throw err;
         }),
         finalize(() => {
-          this.showLoader = false;
+          this.isLoading = false;
           this.cd.detectChanges();
         })
       )

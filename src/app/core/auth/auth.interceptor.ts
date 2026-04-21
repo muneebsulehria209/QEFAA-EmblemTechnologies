@@ -15,17 +15,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const token = authService.getToken();
   let authReq = req;
-  
+
   if (token) {
     authReq = addTokenHeader(req, token);
   }
 
   return next(authReq).pipe(
     catchError((error) => {
-      // 1. If the error is 401 and it's NOT a login attempt
       if (error instanceof HttpErrorResponse && error.status === 401 && !req.url.includes('/auth/login')) {
-        
-        // 2. If the Refresh Token call itself returns 401, logout immediately
         if (req.url.includes('/auth/refresh')) {
           authService.logout();
           return throwError(() => error);
@@ -45,9 +42,9 @@ const addTokenHeader = (request: HttpRequest<any>, token: string) => {
 };
 
 const handle401Error = (
-  request: HttpRequest<any>, 
-  next: HttpHandlerFn, 
-  authService: AuthService, 
+  request: HttpRequest<any>,
+  next: HttpHandlerFn,
+  authService: AuthService,
   snackBar: MatSnackBar,
   router: Router
 ) => {
@@ -58,23 +55,22 @@ const handle401Error = (
     return authService.refreshToken().pipe(
       switchMap((res: any) => {
         isRefreshing = false;
-        
+
         const newToken = res.data.tokens.access_token;
         authService.saveToken(res);
         refreshTokenSubject.next(newToken);
-        
+
         return next(addTokenHeader(request, newToken));
       }),
       catchError((err) => {
         isRefreshing = false;
         authService.logout();
         snackBar.open('Session expired. Please login again.', 'Close', { duration: 3000 });
-        router.navigate(['/login']); // Explicitly redirect
+        router.navigate(['/login']);
         return throwError(() => err);
       })
     );
   } else {
-    // Queue subsequent requests while refreshing
     return refreshTokenSubject.pipe(
       filter(token => token !== null),
       take(1),
