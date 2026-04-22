@@ -144,10 +144,10 @@
                             <ng-container matColumnDef="board">
                                 <th mat-header-cell *matHeaderCellDef> Board/Level </th>
                                 <td mat-cell *matCellDef="let element">
-                                    <div class="text-center">
+                                    <div class="text-start">
                                         <span class="badge board m-1">
                                             {{ element?.board_name }}
-                                        </span>
+                                        </span><br>
                                         <span class="badge level m-1">
                                             {{ element?.level_name }}
                                         </span>
@@ -158,7 +158,7 @@
                             <ng-container matColumnDef="subject">
                                 <th mat-header-cell *matHeaderCellDef> Subject </th>
                                 <td mat-cell *matCellDef="let element">
-                                    <div class="text-center">
+                                    <div class="text-start">
                                         <span class="badge subject m-1">
                                             {{element?.subject_name}}
                                         </span>

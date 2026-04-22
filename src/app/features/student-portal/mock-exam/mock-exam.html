@@ -18,7 +18,7 @@
                 </div>
             </div>
             <div class="card-body pt-2">
-                <span class="count">{{ statsObj.total_students || 0}}</span>
+                <span class="count">{{ statsObj?.total_students || 0}}</span>
                 <h5 class="card-title text-white">Exams Generated</h5>
             </div>
         </div>
@@ -31,7 +31,7 @@
                 </div>
             </div>
             <div class="card-body pt-2">
-                <span class="count">{{ statsObj.active_students || 0}}</span>
+                <span class="count">{{ statsObj?.active_students || 0}}</span>
                 <h5 class="card-title text-white">Study Time</h5>
             </div>
         </div>
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <div class="card-body pt-2">
-                <span class="count">{{ statsObj.total_resources || 0}}</span>
+                <span class="count">{{ statsObj?.total_resources || 0}}</span>
                 <h5 class="card-title text-white">Viewed Exams</h5>
             </div>
         </div>
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="card-body pt-2">
-                <span class="count">{{ statsObj.last_7_days_students || 0}}</span>
+                <span class="count">{{ statsObj?.last_7_days_students || 0}}</span>
                 <h5 class="card-title text-white">Viewed Solutions</h5>
             </div>
         </div>
@@ -73,7 +73,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Subjects</mat-label>
                             <mat-select [(ngModel)]="subject_id" placeholder="Select subject"
-                                (selectionChange)="getStudents()">
+                                (selectionChange)="getMockExams()">
                                 @for (subject of subjects; track subject) {
                                 <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
                                 }
@@ -85,7 +85,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Difficulties</mat-label>
                             <mat-select [(ngModel)]="difficulty" placeholder="Select difficulty"
-                                (selectionChange)="getStudents()">
+                                (selectionChange)="getMockExams()">
                                 @for (difficulty of difficultyLevels; track difficulty) {
                                 <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
                                 }
@@ -97,7 +97,7 @@
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Status</mat-label>
                             <mat-select [(ngModel)]="status" placeholder="Select status"
-                                (selectionChange)="getStudents()">
+                                (selectionChange)="getMockExams()">
                                 @for (status of statuses; track status) {
                                 <mat-option [value]="status.value">{{status.text}}</mat-option>
                                 }
@@ -119,12 +119,25 @@
 </div>
 
 <div class="row my-1 g-3">
+    <div class="col-12 col-md-12 col-lg-12 text-center" *ngIf="table_data.length === 0">
+        <span *ngIf="isLoading">
+            Loading data, please wait...
+        </span>
+        <span *ngIf="!isLoading">
+            No data available
+        </span>
+    </div>
+
+    @for (element of table_data; track element) {
     <div class="col-4 col-md-4 col-lg-4">
         <div class="card border-0 colorless-card">
             <div class="card-header pt-4">
                 <div>
-                    <span class="badge m-1 easy">
-                        {{ 'Easy' }}
+                    <span class="badge m-1" *ngIf="element?.difficulty_level" [ngClass]="{
+                                            'easy': element.difficulty_level === 'easy',
+                                            'medium': element.difficulty_level === 'medium',
+                                            'hard': element.difficulty_level === 'hard'
+                                        }"> {{ element?.difficulty_level | titlecase}}
                     </span>
                 </div>
                 <div class="icon-cover exam-cover">
@@ -132,34 +145,36 @@
                 </div>
             </div>
             <div class="card-body pt-2">
-                <h5 class="card-body-title">Physics</h5>
+                <h5 class="card-body-title">{{element?.subject_name}}</h5>
                 <div class="d-flex justify-content-between">
                     <span class="heading">Date:</span>
-                    <span class="value">Apr 20, 2026</span>
+                    <span class="value">{{ element?.created_at | date: 'MMM d, y' }}</span>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span class="heading">Time:</span>
-                    <span class="value">10:30 AM</span>
+                    <span class="value">{{ element?.created_at | date: 'h:mm a' }}</span>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span class="heading">Duration:</span>
-                    <span class="value">90 min</span>
+                    <span class="value">{{element?.duration + ' min'}}</span>
                 </div>
                 <div class="d-flex justify-content-between">
-                    <span class="heading">Questions:</span>
-                    <span class="value">45</span>
+                    <span class="heading">Total Marks:</span>
+                    <span class="value">{{element?.total_marks}}</span>
                 </div>
             </div>
             <div class="card-footer d-flex justify-content-between gap-2">
-                <button class="btn btn-primary py-2 px-3" type="button">
+                <button class="btn btn-primary py-2 px-3" type="button" (click)="viewPdf(element.mock_exam_url)">
                     <img src="assets/images/brand/viewed.svg" alt="add button" class="me-3" />
                     View Exam
                 </button>
-                <button class="btn btn-outline-primary py-2 px-3" type="button">
+                <button class="btn btn-outline-primary py-2 px-3" type="button"
+                    (click)="viewPdf(element.marking_scheme_url)">
                     <img src="assets/images/brand/exam-blue.svg" alt="add button" class="me-3" />
                     View Solution
                 </button>
             </div>
         </div>
     </div>
+    }
 </div>

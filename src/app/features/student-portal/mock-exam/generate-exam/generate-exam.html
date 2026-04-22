@@ -34,8 +34,8 @@
       </div>
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Difficulties</mat-label>
-          <mat-select formControlName="difficulty" placeholder="Select difficulty">
+          <mat-label>Difficulty Level</mat-label>
+          <mat-select formControlName="difficulty_level" placeholder="Select difficulty level">
             @for (difficulty of difficultyLevels; track difficulty) {
             <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
             }

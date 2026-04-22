@@ -34,22 +34,27 @@ export class GenerateExam {
     isLoading = false;
     snackBar = inject(MatSnackBar);
     subjects: any = [];
+    user: any;
     constructor(private fb: FormBuilder,
         private apiService: ApiService,
         public dialogRef: MatDialogRef<any>,
         @Inject(MAT_DIALOG_DATA) public data: any
     ) {
+        let userObj: any = localStorage.getItem('user');
+        this.user = JSON.parse(userObj); 
     }
 
     ngOnInit() {
         this.form = this.fb.group({
-            board: ['', [CustomValidators.noOnlyWhitespace]],
-            level: ['', [CustomValidators.noOnlyWhitespace]],
+            board: [''],
+            level: [''],
             subject_id: [''],
-            difficulty: ['Active']
+            difficulty_level: ['']
         });
         if (this.data) {
             this.subjects = this.data || [];
+            this.form.get('board')?.patchValue(this.user.board_name);
+            this.form.get('level')?.patchValue(this.user.level_name);
             this.form.patchValue(this.data);
         }
     }
@@ -70,9 +75,13 @@ export class GenerateExam {
 
     save() {
         this.isLoading = true;
-        let url = API_ENDPOINTS.boards.addBoard;
+        let url = API_ENDPOINTS.mockExams.add;
+        let payload = {
+            subject_id: this.form.get('subject_id')?.value,
+            difficulty_level: this.form.get('difficulty_level')?.value
+        }
         this.apiService
-            .post(url, this.form.value)
+            .post(url, payload)
             .pipe(
                 catchError((err) => {
                     this.snackBar.open(err.error.message || 'Something went wrong!', '', {

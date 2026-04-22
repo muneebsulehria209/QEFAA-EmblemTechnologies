@@ -1,5 +1,3 @@
-import { resource } from "@angular/core";
-
 export const API_ENDPOINTS = {
   public: {
     getBoards: '/academic/public/boards',
@@ -73,6 +71,14 @@ export const API_ENDPOINTS = {
     addStudent: '/admin/students',
     updateStudent: '/admin/students',
     deleteStudent: '/admin/students',
+  },
+
+
+  mockExams: {
+    getAll: '/student/mock-exams',
+    add: '/student/mock-exams',
+    update: '/student/mock-exams',
+    delete: '/student/mock-exams',
   },
 
 };

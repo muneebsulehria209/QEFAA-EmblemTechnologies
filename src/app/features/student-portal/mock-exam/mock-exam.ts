@@ -38,7 +38,7 @@ export class MockExam implements AfterViewInit {
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
-  displayedColumns: string[] = ['id', 'full_name', 'email', 'board', 'subscription', 'studyHours', 'accuracy', 'join_date', 'status', 'action'];
+  displayedColumns: string[] = ['difficulty_level', 'subject_name', 'created_at', 'time', 'duration', 'total_marks', 'mock_exam_url', 'marking_scheme_url'];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
 
   statsObj: any = {};
@@ -55,13 +55,14 @@ export class MockExam implements AfterViewInit {
     private http: HttpClient,
     private dialog: MatDialog
   ) {
+    this.getMockExams();
     this.getSubjects();
     this.searchSubject.pipe(
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
       console.log('Debounced Search Triggered:', searchText);
-      this.getStudents();
+      this.getMockExams();
     });
   }
 
@@ -86,7 +87,6 @@ export class MockExam implements AfterViewInit {
 
   ngOnInit() {
     // this.getResourceStats();
-    // this.getStudents();
   }
 
   ngAfterViewInit() {
@@ -113,11 +113,11 @@ export class MockExam implements AfterViewInit {
     });
   }
 
-  getStudents() {
+  getMockExams() {
     this.isLoading = true;
     this.table_data = [];
     this.tableDataSource.data = [];
-    let url = API_ENDPOINTS.students.getAll;
+    let url = API_ENDPOINTS.mockExams.getAll;
     let querySegments: string[] = [];
     if (typeof this.status === 'boolean') {
       querySegments.push(`status=${this.status}`);
@@ -142,9 +142,9 @@ export class MockExam implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.table_data = res.data.students;
-          this.statsObj = res.data.stats;
-          this.tableDataSource.data = res.data.students;
+          this.table_data = res?.data?.mock_exams;
+          this.statsObj = res?.data?.stats;
+          this.tableDataSource.data = res?.data?.mock_exams;
           this.isLoading = false;
         }
       );
@@ -172,22 +172,29 @@ export class MockExam implements AfterViewInit {
             horizontalPosition: 'right',
             verticalPosition: 'top'
           });
-          this.getStudents();
+          this.getMockExams();
           this.cdr.detectChanges();
         }
       );
+  }
+
+  viewPdf(url: string) {
+    if (url) {
+      window.open(url, '_blank');
+    } else {
+      this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
+    }
   }
 }
 
 
 export interface TableData {
-  id: number;
-  full_name: string;
-  email: string;
-  board: string;
-  subscription: string;
-  studyHours: string;
-  accuracy: number;
-  join_date: string;
-  status: string;
+  difficulty_level: string;
+  subject_name: string;
+  created_at: string;
+  time: string;
+  duration: number;
+  total_marks: number;
+  mock_exam_url: string;
+  marking_scheme_url: string;
 }

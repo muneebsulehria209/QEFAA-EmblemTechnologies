@@ -26,6 +26,7 @@ import { Student } from './features/admin-portal/student/student';
 
 //studentPortal
 import { MockExam } from './features/student-portal/mock-exam/mock-exam';
+import { AIprocessing } from './features/admin-portal/ai-processing/ai-processing';
 
 
 export const routes: Routes = [
@@ -71,6 +72,7 @@ export const routes: Routes = [
       { path: 'academic-structure', component: AcademicStructure, canActivate: [authGuard] },
       { path: 'resource', component: Resource, canActivate: [authGuard] },
       { path: 'student', component: Student, canActivate: [authGuard] },
+      { path: 'ai-processing', component: AIprocessing, canActivate: [authGuard] },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
