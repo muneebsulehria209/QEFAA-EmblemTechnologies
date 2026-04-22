@@ -49,8 +49,8 @@ export class GenerateExam {
         this.form = this.fb.group({
             board: [''],
             level: [''],
-            subject_id: [''],
-            difficulty_level: ['']
+            subject_id: ['', [Validators.required]],
+            difficulty_level: ['', [Validators.required]]
         });
         if (this.data) {
             this.subjects = this.data || [];

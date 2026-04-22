@@ -56,7 +56,7 @@ export class Login implements OnInit {
       .post(API_ENDPOINTS.auth.login, this.form.value)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err?.error?.detail?.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.detail?.message || err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
