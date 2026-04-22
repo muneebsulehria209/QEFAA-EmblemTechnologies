@@ -58,7 +58,7 @@ export const routes: Routes = [
     path: 'student-portal',
     component: MainLayoutComponent,
     children: [
-      { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
+      // { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
       { path: 'mock-exam', component: MockExam, canActivate: [authGuard] },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }

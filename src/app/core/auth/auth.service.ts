@@ -36,9 +36,9 @@ export class AuthService {
 
   saveToken(res: any): void {
     if (res?.data?.tokens) {
-      localStorage.setItem(this.TOKEN_KEY, res.data.tokens.access_token);
-      if (res.data.tokens.refresh_token) {
-        localStorage.setItem(this.REFRESH_TOKEN_KEY, res.data.tokens.refresh_token);
+      localStorage.setItem(this.TOKEN_KEY, res?.data?.tokens?.access_token);
+      if (res?.data?.tokens?.refresh_token) {
+        localStorage.setItem(this.REFRESH_TOKEN_KEY, res?.data?.tokens?.refresh_token);
       }
       this._isAuthenticated.set(true);
     }

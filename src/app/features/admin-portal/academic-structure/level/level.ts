@@ -96,7 +96,7 @@ export class Level {
             .post(url, this.form.value)
             .pipe(
                 catchError((err) => {
-                    this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+                    this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                         duration: 3000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
@@ -108,7 +108,7 @@ export class Level {
             )
             .subscribe(
                 (res: any) => {
-                    this.snackBar.open(res.message, '', {
+                    this.snackBar.open(res?.message, '', {
                         duration: 3000,
                         panelClass: ['success-snackbar'],
                         horizontalPosition: 'right',
@@ -124,10 +124,10 @@ export class Level {
     update() {
         this.isLoading = true;
         this.apiService
-            .put(`${API_ENDPOINTS.levels.updateLevel}/${this.data.id}`, this.form.value)
+            .put(`${API_ENDPOINTS.levels.updateLevel}/${this.data?.id}`, this.form.value)
             .pipe(
                 catchError((err) => {
-                    this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+                    this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                         duration: 3000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
@@ -139,7 +139,7 @@ export class Level {
             )
             .subscribe(
                 (res: any) => {
-                    this.snackBar.open(res.message, '', {
+                    this.snackBar.open(res?.message, '', {
                         duration: 3000,
                         panelClass: ['success-snackbar'],
                         horizontalPosition: 'right',

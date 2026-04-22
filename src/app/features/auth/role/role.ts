@@ -57,7 +57,7 @@ export class Role implements OnInit {
       .post(API_ENDPOINTS.auth.login, this.loginForm.value)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',

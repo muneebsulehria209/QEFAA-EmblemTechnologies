@@ -143,7 +143,7 @@ export class AcademicStructure implements AfterViewInit {
           .delete(`${API_ENDPOINTS.boards.deleteBoard}/${element.id}`)
           .pipe(
             catchError((err) => {
-              this.snackBar.open(err.error?.message || 'Something went wrong!', '', {
+              this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                 duration: 3000,
                 panelClass: ['error-snackbar'],
                 horizontalPosition: 'right',
@@ -153,7 +153,7 @@ export class AcademicStructure implements AfterViewInit {
             })
           )
           .subscribe((res: any) => {
-            this.snackBar.open(res.message, '', {
+            this.snackBar.open(res?.message, '', {
               duration: 3000,
               panelClass: ['success-snackbar'],
               horizontalPosition: 'right',
@@ -232,7 +232,7 @@ export class AcademicStructure implements AfterViewInit {
           .delete(`${API_ENDPOINTS.levels.deleteLevel}/${element.id}`)
           .pipe(
             catchError((err) => {
-              this.snackBar.open(err.error?.message || 'Something went wrong!', '', {
+              this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                 duration: 3000,
                 panelClass: ['error-snackbar'],
                 horizontalPosition: 'right',
@@ -242,7 +242,7 @@ export class AcademicStructure implements AfterViewInit {
             })
           )
           .subscribe((res: any) => {
-            this.snackBar.open(res.message, '', {
+            this.snackBar.open(res?.message, '', {
               duration: 3000,
               panelClass: ['success-snackbar'],
               horizontalPosition: 'right',
@@ -321,7 +321,7 @@ export class AcademicStructure implements AfterViewInit {
           .delete(`${API_ENDPOINTS.subjects.deleteSubject}/${element.id}`)
           .pipe(
             catchError((err) => {
-              this.snackBar.open(err.error?.message || 'Something went wrong!', '', {
+              this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                 duration: 3000,
                 panelClass: ['error-snackbar'],
                 horizontalPosition: 'right',
@@ -331,7 +331,7 @@ export class AcademicStructure implements AfterViewInit {
             })
           )
           .subscribe((res: any) => {
-            this.snackBar.open(res.message, '', {
+            this.snackBar.open(res?.message, '', {
               duration: 3000,
               panelClass: ['success-snackbar'],
               horizontalPosition: 'right',

@@ -153,9 +153,9 @@ export class Student implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.table_data = res.data.students;
-          this.statsObj = res.data.stats;
-          this.tableDataSource.data = res.data.students;
+          this.table_data = res?.data?.students;
+          this.statsObj = res?.data?.stats;
+          this.tableDataSource.data = res?.data?.students;
           this.isLoading = false;
         }
       );
@@ -166,7 +166,7 @@ export class Student implements AfterViewInit {
       .delete(`${API_ENDPOINTS.resource.deleteResource}/${record.id}`)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -177,7 +177,7 @@ export class Student implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.snackBar.open(res.message, '', {
+          this.snackBar.open(res?.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
