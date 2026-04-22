@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Inject, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -37,11 +37,12 @@ export class GenerateExam {
     user: any;
     constructor(private fb: FormBuilder,
         private apiService: ApiService,
+        private cdr: ChangeDetectorRef,
         public dialogRef: MatDialogRef<any>,
         @Inject(MAT_DIALOG_DATA) public data: any
     ) {
         let userObj: any = localStorage.getItem('user');
-        this.user = JSON.parse(userObj); 
+        this.user = JSON.parse(userObj);
     }
 
     ngOnInit() {
@@ -69,7 +70,6 @@ export class GenerateExam {
             this.form.markAllAsTouched();
             return;
         }
-        // this.isEditMode ? this.update() : this.save();
         this.save();
     }
 
@@ -84,50 +84,20 @@ export class GenerateExam {
             .post(url, payload)
             .pipe(
                 catchError((err) => {
-                    this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+                    this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
                         duration: 3000,
                         panelClass: ['error-snackbar'],
                         horizontalPosition: 'right',
                         verticalPosition: 'top'
                     });
                     this.isLoading = false;
+                    this.cdr.detectChanges();
                     return [];
                 })
             )
             .subscribe(
                 (res: any) => {
-                    this.snackBar.open(res.message, '', {
-                        duration: 3000,
-                        panelClass: ['success-snackbar'],
-                        horizontalPosition: 'right',
-                        verticalPosition: 'top'
-                    });
-                    this.isLoading = false;
-                    this.dialogRef.close(true);
-
-                }
-            );
-    }
-
-    update() {
-        this.isLoading = true;
-        this.apiService
-            .put(`${API_ENDPOINTS.boards.updateBoard}/${this.data.id}`, this.form.value)
-            .pipe(
-                catchError((err) => {
-                    this.snackBar.open(err.error.message || 'Something went wrong!', '', {
-                        duration: 3000,
-                        panelClass: ['error-snackbar'],
-                        horizontalPosition: 'right',
-                        verticalPosition: 'top'
-                    });
-                    this.isLoading = false;
-                    return [];
-                })
-            )
-            .subscribe(
-                (res: any) => {
-                    this.snackBar.open(res.message, '', {
+                    this.snackBar.open(res?.message, '', {
                         duration: 3000,
                         panelClass: ['success-snackbar'],
                         horizontalPosition: 'right',

@@ -141,7 +141,7 @@ export class StudentRegisteration implements OnInit {
       .post(API_ENDPOINTS.auth.signup, this.form.value)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.detail.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.detail?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -155,7 +155,7 @@ export class StudentRegisteration implements OnInit {
         })
       )
       .subscribe((res: any) => {
-        this.snackBar.open(res.message || 'Account created successfully! Please verify your email before logging in.', '', {
+        this.snackBar.open(res?.message || 'Account created successfully! Please verify your email before logging in.', '', {
           duration: 3000,
           panelClass: ['success-snackbar'],
           horizontalPosition: 'right',

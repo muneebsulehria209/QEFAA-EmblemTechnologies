@@ -283,7 +283,7 @@ export class Resource implements AfterViewInit {
       .delete(`${API_ENDPOINTS.resource.deleteResource}/${id}`)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error?.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -293,7 +293,7 @@ export class Resource implements AfterViewInit {
         })
       )
       .subscribe((res: any) => {
-        this.snackBar.open(res.message, '', {
+        this.snackBar.open(res?.message, '', {
           duration: 3000,
           panelClass: ['success-snackbar'],
           horizontalPosition: 'right',

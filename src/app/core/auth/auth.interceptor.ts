@@ -22,7 +22,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(authReq).pipe(
     catchError((error) => {
-      if (error instanceof HttpErrorResponse && error.status === 401 && !req.url.includes('/auth/login')) {
+      if (error instanceof HttpErrorResponse && error?.status === 401 && !req.url.includes('/auth/login')) {
         if (req.url.includes('/auth/refresh')) {
           authService.logout();
           return throwError(() => error);
@@ -56,7 +56,7 @@ const handle401Error = (
       switchMap((res: any) => {
         isRefreshing = false;
 
-        const newToken = res.data.tokens.access_token;
+        const newToken = res?.data?.tokens?.access_token;
         authService.saveToken(res);
         refreshTokenSubject.next(newToken);
 

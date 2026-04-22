@@ -74,7 +74,8 @@ export class Login implements OnInit {
         localStorage.setItem('refresh_token', res?.data?.tokens?.refresh_token);
         localStorage.setItem('user', JSON.stringify(res?.data?.user));
         if (res?.data?.user?.role === 'student') {
-          this._router.navigate(['/student-portal/dashboard']);
+          // this._router.navigate(['/student-portal/dashboard']);
+          this._router.navigate(['/student-portal/mock-exam']);
         }
         else if (res?.data?.user?.role === 'superadmin') {
           this._router.navigate(['/admin-portal/dashboard']);
