@@ -91,7 +91,7 @@ export class AdminDashboard implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.stats = res.data;
+          this.stats = res?.data;
           this.isLoading = false;
           setTimeout(() => { this.createResourcesChart() }, 100);
           setTimeout(() => { this.createDownloadsChart() }, 100);

@@ -58,7 +58,7 @@ export class Profile implements OnInit {
       .get(API_ENDPOINTS.auth.profileInfo)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -70,7 +70,7 @@ export class Profile implements OnInit {
       )
       .subscribe(
         (res: any) => {
-          this.profileInfo = res.data;
+          this.profileInfo = res?.data;
           this.snackBar.open("Data fetch successfully", '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
@@ -91,7 +91,7 @@ export class Profile implements OnInit {
         .pipe(
           catchError((err) => {
             this.isLoading = false;
-            this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+            this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
               duration: 3000,
               panelClass: ['error-snackbar'],
               horizontalPosition: 'right',
@@ -103,7 +103,7 @@ export class Profile implements OnInit {
         .subscribe(
           (res: any) => {
             this.isLoading = false;
-            this.snackBar.open(res.message, '', {
+            this.snackBar.open(res?.message, '', {
               duration: 3000,
               panelClass: ['success-snackbar'],
               horizontalPosition: 'right',

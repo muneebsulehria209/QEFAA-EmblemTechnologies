@@ -69,15 +69,15 @@ export class AddResource {
             resource_files: [null, [Validators.nullValidator]],
         });
         if (this.data) {
-            this.boards = this.data.boards || [];
-            this.levels = this.data.levels || [];
-            this.subjects = this.data.subjects || [];
-            this.resourceTypes = this.data.resourceTypes || [];
+            this.boards = this.data?.boards || [];
+            this.levels = this.data?.levels || [];
+            this.subjects = this.data?.subjects || [];
+            this.resourceTypes = this.data?.resourceTypes || [];
         }
         if (this.data?.formData) {
             this.isEditMode = true;
-            this.existingFileName = this.getFileName(this.data.formData.resource_files);
-            this.form.patchValue(this.data.formData);
+            this.existingFileName = this.getFileName(this.data?.formData.resource_files);
+            this.form.patchValue(this.data?.formData);
         }
     }
 
@@ -221,7 +221,7 @@ export class AddResource {
             }
         });
         this.apiService
-            .put(`${API_ENDPOINTS.resource.updateResource}/${this.data.formData.id}`, formData)
+            .put(`${API_ENDPOINTS.resource.updateResource}/${this.data?.formData?.id}`, formData)
             .pipe(
                 catchError((err) => {
                     this.snackBar.open(err?.detail?.message || 'Something went wrong!', '', {

@@ -55,7 +55,7 @@ export class ForgetPassword implements OnInit {
         .pipe(
           catchError((err) => {
             this.isLoading = false;
-            this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+            this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
               duration: 3000,
               panelClass: ['error-snackbar'],
               horizontalPosition: 'right',
@@ -66,7 +66,7 @@ export class ForgetPassword implements OnInit {
         )
         .subscribe(
           (res: any) => {
-            this.snackBar.open(res.message, '', {
+            this.snackBar.open(res?.message, '', {
               duration: 3000,
               panelClass: ['success-snackbar'],
               horizontalPosition: 'right',

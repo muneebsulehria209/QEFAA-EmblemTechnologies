@@ -56,7 +56,7 @@ export class Login implements OnInit {
       .post(API_ENDPOINTS.auth.login, this.form.value)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err?.error?.detail?.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.detail?.message || err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -74,7 +74,8 @@ export class Login implements OnInit {
         localStorage.setItem('refresh_token', res?.data?.tokens?.refresh_token);
         localStorage.setItem('user', JSON.stringify(res?.data?.user));
         if (res?.data?.user?.role === 'student') {
-          this._router.navigate(['/student-portal/dashboard']);
+          // this._router.navigate(['/student-portal/dashboard']);
+          this._router.navigate(['/student-portal/mock-exam']);
         }
         else if (res?.data?.user?.role === 'superadmin') {
           this._router.navigate(['/admin-portal/dashboard']);

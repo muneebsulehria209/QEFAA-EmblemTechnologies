@@ -25,8 +25,9 @@ import { GenerateExam } from './generate-exam/generate-exam';
   selector: 'app-mock-exam',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, InitialsPipe,
-    MatPaginator,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
+    //  InitialsPipe,
+    // MatPaginator,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './mock-exam.html',
@@ -107,7 +108,7 @@ export class MockExam implements AfterViewInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        // this.getResources();
+        this.getMockExams();
         this.cdr.detectChanges();
       }
     });
@@ -137,6 +138,7 @@ export class MockExam implements AfterViewInit {
           this.table_data = [];
           this.statsObj = {};
           this.isLoading = false;
+          this.cdr.detectChanges();
           return [];
         })
       )
@@ -146,6 +148,7 @@ export class MockExam implements AfterViewInit {
           this.statsObj = res?.data?.stats;
           this.tableDataSource.data = res?.data?.mock_exams;
           this.isLoading = false;
+          this.cdr.detectChanges();
         }
       );
   }
@@ -155,7 +158,7 @@ export class MockExam implements AfterViewInit {
       .delete(`${API_ENDPOINTS.resource.deleteResource}/${record.id}`)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err.error.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',
@@ -166,7 +169,7 @@ export class MockExam implements AfterViewInit {
       )
       .subscribe(
         (res: any) => {
-          this.snackBar.open(res.message, '', {
+          this.snackBar.open(res?.message, '', {
             duration: 3000,
             panelClass: ['success-snackbar'],
             horizontalPosition: 'right',
