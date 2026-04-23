@@ -8,6 +8,7 @@ import { Router, RouterModule } from '@angular/router';
 import { InitialsPipe } from '../../../../../src/app/core/pipes/initials.pipe';
 import { SidebarService } from '../../../core/auth/sidebar.service';
 import { FormsModule } from '@angular/forms';
+import { SearchService } from '../../../core/services/search.service';
 
 @Component({
   selector: 'app-header',
@@ -36,15 +37,21 @@ export class Header {
   search: string = '';
   constructor(
     private _router: Router,
-    public sidebarService: SidebarService
+    public sidebarService: SidebarService,
+    private searchService: SearchService
   ) {
     const userStr = localStorage.getItem('user');
     if (userStr) {
       this.user = JSON.parse(userStr);
     }
   }
+
   logout() {
     localStorage.clear();
     this._router.navigate(['/login']);
+  }
+
+  onSearchChange() {
+    this.searchService.updateSearch(this.search);
   }
 }

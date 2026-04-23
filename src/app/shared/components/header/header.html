@@ -6,16 +6,16 @@
     </div>
 
     <div class="middle-section">
-      <mat-form-field appearance="outline" class="search-field" floatLabel="always">
-        <mat-icon matPrefix class="search-icon">search</mat-icon>
+      <!-- <mat-form-field appearance="outline" class="search-field" floatLabel="always">
+         <img src="assets/images/brand/search.svg" alt="search icon" class="search-icon" matPrefix>
         <mat-label>Search</mat-label>
-        <input matInput type="text" [(ngModel)]="search" placeholder="Search students, teachers, resources...">
-      </mat-form-field>
+        <input matInput type="text" [(ngModel)]="search" (ngModelChange)="onSearchChange()" placeholder="Search students, teachers, resources...">
+      </mat-form-field> -->
     </div>
 
     <div class="right-section">
       <button mat-icon-button class="notification-btn">
-        <mat-icon>notifications</mat-icon>
+         <img src="assets/images/brand/bell.svg" alt="notification icon">
       </button>
 
       <div class="user-profile" [matMenuTriggerFor]="profileMenu">

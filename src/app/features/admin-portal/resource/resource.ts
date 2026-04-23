@@ -20,6 +20,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AddResource } from './add/add-resource';
 import { APP_DATA } from '../../../core/constants/constants';
 import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
+import { SearchService } from '../../../core/services/search.service';
 
 @Component({
   selector: 'app-resource',
@@ -60,6 +61,7 @@ export class Resource implements AfterViewInit {
     private cdr: ChangeDetectorRef,
     private http: HttpClient,
     private dialog: MatDialog,
+    private searchService: SearchService
   ) {
     this.getBoards();
     this.getLevels();
@@ -69,6 +71,14 @@ export class Resource implements AfterViewInit {
       distinctUntilChanged()
     ).subscribe((searchText) => {
       console.log('Debounced Search Triggered:', searchText);
+      this.onFilterApply();
+    });
+    this.searchService.currentSearch$.pipe(
+      debounceTime(400),        
+      distinctUntilChanged()
+    ).subscribe(term => {
+      // this.getStudents(term);
+      this.searchText = term;
       this.onFilterApply();
     });
   }

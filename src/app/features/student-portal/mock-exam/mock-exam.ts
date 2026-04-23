@@ -45,10 +45,14 @@ export class MockExam implements AfterViewInit {
   statsObj: any = {};
   subjects: any = [];
   subject_id: any;
-  difficulty: any;
-  status: any;
+  difficulty_level: any;
+  exam_viewed: any;
   searchText: string = '';
   private searchSubject = new Subject<string>();
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  totalRecords = 0;
+  pageSize = 10;
+  pageIndex = 0;
 
   constructor(
     private apiService: ApiService,
@@ -87,14 +91,35 @@ export class MockExam implements AfterViewInit {
   }
 
   ngOnInit() {
-    // this.getResourceStats();
+    this.getMockExamStats();
   }
 
   ngAfterViewInit() {
   }
 
+  getMockExamStats() {
+    this.statsObj = {};
+    let url = API_ENDPOINTS.mockExams.stats;
+    this.apiService
+      .get(url)
+      .pipe(
+        catchError((err) => {
+          this.statsObj = {};
+          this.cdr.detectChanges();
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.statsObj = res?.data;
+          this.cdr.detectChanges();
+        }
+      );
+  }
+
   onSearchChange(value: string) {
     this.searchSubject.next(value);
+    this.pageIndex = 0;
   }
 
   openDialog(record?: any) {
@@ -120,12 +145,20 @@ export class MockExam implements AfterViewInit {
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.mockExams.getAll;
     let querySegments: string[] = [];
-    if (typeof this.status === 'boolean') {
-      querySegments.push(`status=${this.status}`);
+    if (this.subject_id) {
+      querySegments.push(`subject_id=${this.subject_id}`);
+    }
+    if (this.difficulty_level) {
+      querySegments.push(`difficulty_level=${this.difficulty_level}`);
+    }
+    if (typeof this.exam_viewed === 'boolean') {
+      querySegments.push(`exam_viewed=${this.exam_viewed}`);
     }
     if (this.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
     }
+    querySegments.push(`page=${this.pageIndex + 1}`);
+    querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {
       url += '?' + querySegments.join('&');
     }
@@ -136,7 +169,6 @@ export class MockExam implements AfterViewInit {
         catchError((err) => {
           this.tableDataSource.data = [];
           this.table_data = [];
-          this.statsObj = {};
           this.isLoading = false;
           this.cdr.detectChanges();
           return [];
@@ -145,7 +177,6 @@ export class MockExam implements AfterViewInit {
       .subscribe(
         (res: any) => {
           this.table_data = res?.data?.mock_exams;
-          this.statsObj = res?.data?.stats;
           this.tableDataSource.data = res?.data?.mock_exams;
           this.isLoading = false;
           this.cdr.detectChanges();
@@ -181,12 +212,58 @@ export class MockExam implements AfterViewInit {
       );
   }
 
-  viewPdf(url: string) {
-    if (url) {
-      window.open(url, '_blank');
+  viewPdf(obj: any, text: string) {
+    if (text === 'Solution') {
+      window.open(obj?.marking_scheme_url, '_blank');
+      if (!obj.solution_viewed) {
+        this.viewedPDF(obj.id, text);
+      }
+    }
+    else if (text === 'Exam') {
+      window.open(obj?.mock_exam_url, '_blank');
+      if (!obj.exam_viewed) {
+        this.viewedPDF(obj.id, text);
+      }
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
+  }
+
+  viewedPDF(id: number, text: string) {
+    this.subjects = [];
+    let url = `${API_ENDPOINTS.mockExams.update}/${id}/view`;
+    let querySegments: string[] = [];
+    if (text === 'Exam') {
+      querySegments.push(`exam_viewed=${true}`);
+    } else if (text === 'Solution') {
+      querySegments.push(`solution_viewed=${true}`);
+    }
+    if (querySegments.length > 0) {
+      url += '?' + querySegments.join('&');
+    }
+    this.apiService
+      .get(url)
+      .pipe(
+        catchError((err) => {
+          this.subjects = [];
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          // this.subjects = res?.data?.subjects;
+          this.onFilterApply();
+          this.cdr.detectChanges();
+        }
+      );
+  }
+
+  onFilterApply() {
+    this.pageIndex = 0;
+    if (this.paginator) {
+      this.paginator.pageIndex = 0;
+    }
+    this.getMockExams();
   }
 }
 
@@ -200,4 +277,6 @@ export interface TableData {
   total_marks: number;
   mock_exam_url: string;
   marking_scheme_url: string;
+  exam_viewed: boolean;
+  solution_viewed: boolean;
 }

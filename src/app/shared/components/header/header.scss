@@ -44,7 +44,7 @@
 .right-section {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -123,7 +123,7 @@
 :host ::ng-deep .search-field .mat-mdc-text-field-wrapper {
   background-color: #fff !important;
   border-radius: 10px !important;
-  border-color: #D1D5DC !important;
+  border-color: #1D60E5 !important;
   height: 40px !important;
   padding-top: 0 !important;
 }

@@ -79,6 +79,7 @@ export const API_ENDPOINTS = {
     add: '/student/mock-exams',
     update: '/student/mock-exams',
     delete: '/student/mock-exams',
+    stats: '/student/mock-exams/stats',
   },
 
 };
