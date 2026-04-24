@@ -23,10 +23,11 @@ import { AdminDashboard } from './features/admin-portal/dashboard/dashboard';
 import { AcademicStructure } from './features/admin-portal/academic-structure/academic-structure';
 import { Resource } from './features/admin-portal/resource/resource';
 import { Student } from './features/admin-portal/student/student';
+import { AIprocessing } from './features/admin-portal/ai-processing/ai-processing';
 
 //studentPortal
 import { MockExam } from './features/student-portal/mock-exam/mock-exam';
-import { AIprocessing } from './features/admin-portal/ai-processing/ai-processing';
+import { StudentResources } from './features/student-portal/resources/resources';
 
 
 export const routes: Routes = [
@@ -60,6 +61,7 @@ export const routes: Routes = [
     children: [
       // { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
       { path: 'mock-exam', component: MockExam, canActivate: [authGuard] },
+      { path: 'resource', component: StudentResources, canActivate: [authGuard] },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]

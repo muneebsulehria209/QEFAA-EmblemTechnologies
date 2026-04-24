@@ -21,13 +21,14 @@ import { AddResource } from './add/add-resource';
 import { APP_DATA } from '../../../core/constants/constants';
 import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { SearchService } from '../../../core/services/search.service';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
   selector: 'app-resource',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
     MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
-    MatPaginator,
+    MatPaginator, MatSlideToggleModule
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './resource.html',
@@ -73,14 +74,14 @@ export class Resource implements AfterViewInit {
       console.log('Debounced Search Triggered:', searchText);
       this.onFilterApply();
     });
-    this.searchService.currentSearch$.pipe(
-      debounceTime(400),        
-      distinctUntilChanged()
-    ).subscribe(term => {
-      // this.getStudents(term);
-      this.searchText = term;
-      this.onFilterApply();
-    });
+    // this.searchService.currentSearch$.pipe(
+    //   debounceTime(400),        
+    //   distinctUntilChanged()
+    // ).subscribe(term => {
+    //   // this.getStudents(term);
+    //   this.searchText = term;
+    //   this.onFilterApply();
+    // });
   }
 
   getBoards() {
@@ -333,6 +334,29 @@ export class Resource implements AfterViewInit {
     }
     this.getResources();
   }
+
+onStatusToggle(element: any, event: any) {
+  const newStatus = event.checked ? 'published' : 'draft';
+  element.status = newStatus;
+  let formData = {
+    status: newStatus
+  };
+  this.isLoading = true;
+  this.apiService
+    .put(`${API_ENDPOINTS.resource.updateResource}/${element?.id}`, formData)
+    .pipe(
+      catchError((err) => {
+        element.status = newStatus === 'published' ? 'draft' : 'published';
+        this.isLoading = false;
+        return [];
+      })
+    )
+    .subscribe((res: any) => {
+      this.isLoading = false;
+      // console.log('Status updated successfully');
+      this.getResources();
+    });
+}
 }
 
 export interface TableData {

@@ -56,6 +56,7 @@ export const API_ENDPOINTS = {
     updateResource: '/resources',
     deleteResource: '/resources',
     stats: '/resources/stats',
+    studentResources: '/student/resources',
   },
 
   subscriptions: {

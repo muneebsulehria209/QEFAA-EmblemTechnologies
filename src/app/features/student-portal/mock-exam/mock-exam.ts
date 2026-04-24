@@ -18,7 +18,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { APP_DATA } from '../../../core/constants/constants';
-import { InitialsPipe } from '../../../core/pipes/initials.pipe';
 import { GenerateExam } from './generate-exam/generate-exam';
 
 @Component({
@@ -26,8 +25,6 @@ import { GenerateExam } from './generate-exam/generate-exam';
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
     MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
-    //  InitialsPipe,
-    // MatPaginator,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './mock-exam.html',
@@ -230,7 +227,6 @@ export class MockExam implements AfterViewInit {
   }
 
   viewedPDF(id: number, text: string) {
-    this.subjects = [];
     let url = `${API_ENDPOINTS.mockExams.update}/${id}/view`;
     let querySegments: string[] = [];
     if (text === 'Exam') {
@@ -245,13 +241,11 @@ export class MockExam implements AfterViewInit {
       .get(url)
       .pipe(
         catchError((err) => {
-          this.subjects = [];
           return [];
         })
       )
       .subscribe(
         (res: any) => {
-          // this.subjects = res?.data?.subjects;
           this.onFilterApply();
           this.cdr.detectChanges();
         }
@@ -264,6 +258,7 @@ export class MockExam implements AfterViewInit {
       this.paginator.pageIndex = 0;
     }
     this.getMockExams();
+    this.getMockExamStats();
   }
 }
 
