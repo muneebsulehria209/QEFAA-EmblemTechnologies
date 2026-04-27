@@ -23,8 +23,8 @@
                     </div>
                     <div class="col-8">
                         <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>Search exams...</mat-label>
-                            <input matInput [(ngModel)]="searchText" placeholder="Search students..."
+                            <mat-label>Search resources...</mat-label>
+                            <input matInput [(ngModel)]="searchText" placeholder="Search resources..."
                                 (input)="onSearchChange(searchText)">
                         </mat-form-field>
                     </div>
@@ -47,7 +47,7 @@
             Loading data, please wait...
         </span>
         <span *ngIf="!isLoading">
-            No data available
+            No resources found
         </span>
     </div>
 </div>

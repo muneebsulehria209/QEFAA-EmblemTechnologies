@@ -94,9 +94,9 @@ export class StudentResources {
     // if (typeof this.exam_viewed === 'boolean') {
     //   querySegments.push(`exam_viewed=${this.exam_viewed}`);
     // }
-    // if (this.searchText) {
-    //   querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
-    // }
+    if (this.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    }
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {

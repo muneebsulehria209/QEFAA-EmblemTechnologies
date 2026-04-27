@@ -51,7 +51,7 @@ export class StudentRegisteration implements OnInit {
     this.form = this.fb.group({
       role: ['student'],
       full_name: ['', [Validators.required, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       phone: ['', [Validators.nullValidator, Validators.minLength(10), Validators.maxLength(15), CustomValidators.noOnlyWhitespace]],
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30),
       CustomValidators.noOnlyWhitespace, Validators.pattern('^(?=.*[0-9]).*$')]],

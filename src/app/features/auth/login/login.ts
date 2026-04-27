@@ -41,7 +41,7 @@ export class Login implements OnInit {
 
   ngOnInit() {
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
       password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(30), CustomValidators.noOnlyWhitespace]],
     });
   }
