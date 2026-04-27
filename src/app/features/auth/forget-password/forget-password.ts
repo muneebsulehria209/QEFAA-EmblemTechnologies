@@ -1,6 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -8,19 +7,21 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { ApiService } from '../../../core/api/api.service';
-import { API_ENDPOINTS } from '../../../core/api/endpoints';
-import { catchError } from 'rxjs';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { ApiService } from '../../../core/api/api.service';
+import { catchError } from 'rxjs';
+import { API_ENDPOINTS } from '../../../core/api/endpoints';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CustomValidators } from '../../../core/validators/SpaceValidation';
-import { TrimInputDirective } from '../../../core/directives/TrimDirective';
 
 @Component({
   selector: 'app-forget-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule,
-    MatCheckboxModule, MatButtonModule, MatDatepickerModule, MatNativeDateModule, RouterModule, TrimInputDirective],
+  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, RouterModule,
+    MatButtonModule, MatDatepickerModule, MatNativeDateModule, MatProgressSpinnerModule, MatIconModule],
   templateUrl: './forget-password.html',
   styleUrl: './forget-password.scss',
 })
@@ -28,60 +29,61 @@ export class ForgetPassword implements OnInit {
   form!: FormGroup;
   isLoading: boolean = false;
   snackBar = inject(MatSnackBar);
-  token: any = '';
+
   constructor(
-    private fb: FormBuilder,
     private apiService: ApiService,
+    private fb: FormBuilder,
     private route: ActivatedRoute,
     private _router: Router,
+    private cdr: ChangeDetectorRef,
   ) {
-    this.route.queryParams.subscribe(params => {
-      const token = params['token'];
-      this.token = token;
-    });
+    this.initResendEmailForm();
   }
 
   ngOnInit() {
+  }
+
+  initResendEmailForm() {
     this.form = this.fb.group({
-      email: ['', [Validators.required, Validators.email, Validators.maxLength(35), CustomValidators.noOnlyWhitespace]],
+      email: ['', [Validators.required, Validators.email, Validators.maxLength(50), CustomValidators.noOnlyWhitespace]],
     });
   }
 
-  onSubmit() {
-    if (this.form.valid) {
-      this.isLoading = true;
-      this.apiService
-        .post(API_ENDPOINTS.auth.forgotPassword, this.form.value)
-        .pipe(
-          catchError((err) => {
-            this.isLoading = false;
-            this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
-              duration: 3000,
-              panelClass: ['error-snackbar'],
-              horizontalPosition: 'right',
-              verticalPosition: 'top'
-            });
-            return [];
-          })
-        )
-        .subscribe(
-          (res: any) => {
-            this.snackBar.open(res?.message, '', {
-              duration: 3000,
-              panelClass: ['success-snackbar'],
-              horizontalPosition: 'right',
-              verticalPosition: 'top'
-            });
-            this.isLoading = false;
-            this._router.navigate(['/follow-email']);
-          }
-        );
-      this.isLoading = false;
 
-
-    } else {
-      this.form.markAllAsTouched();
-      this.isLoading = false;
+  forgotPassword() {
+    this.isLoading = true;
+    let payload = {
+      email: this.form.get('email')?.value
     }
+    this.apiService
+      .post(API_ENDPOINTS.auth.forgotPassword, payload)
+      .pipe(
+        catchError((err) => {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
+            duration: 3000,
+            panelClass: ['error-snackbar'],
+            horizontalPosition: 'right',
+            verticalPosition: 'top'
+          });
+          this.isLoading = false;
+          this.cdr.detectChanges();
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.snackBar.open(res?.message , '', {
+            duration: 3000,
+            panelClass: ['success-snackbar'],
+            horizontalPosition: 'right',
+            verticalPosition: 'top'
+          });
+          this.isLoading = false;
+          this.cdr.detectChanges();
+          this._router.navigate(['/check-email']);
+        }
+      );
+    this.isLoading = false;
+    this.cdr.detectChanges();
   }
 }

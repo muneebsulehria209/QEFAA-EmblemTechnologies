@@ -34,6 +34,7 @@ export class StudentRegisteration implements OnInit {
   form!: FormGroup;
   isLoading: boolean = false;
   hidePassword = true;
+  hideConfirmPassword = true;
   boards: any = [];
   grades: any = [];
   selectedSubjects: string[] = [];
@@ -74,8 +75,6 @@ export class StudentRegisteration implements OnInit {
     const password = g.get('password')?.value;
     const confirmPassword = g.get('confirm_password')?.value;
     if (!confirmPassword) return null;
-    console.log('password', password, 'confirm', confirmPassword)
-    console.log('match', password === confirmPassword)
     return password === confirmPassword ? null : { mismatch: true };
   }
 
@@ -141,7 +140,7 @@ export class StudentRegisteration implements OnInit {
       .post(API_ENDPOINTS.auth.signup, this.form.value)
       .pipe(
         catchError((err) => {
-          this.snackBar.open(err?.error?.detail?.message || 'Something went wrong!', '', {
+          this.snackBar.open(err?.error?.message || 'Something went wrong!', '', {
             duration: 3000,
             panelClass: ['error-snackbar'],
             horizontalPosition: 'right',

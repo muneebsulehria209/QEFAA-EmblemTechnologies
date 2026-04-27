@@ -31,7 +31,14 @@
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Category</mat-label>
-          <input matInput formControlName="category" placeholder="e.g. CAMB-01">
+          <mat-select formControlName="level_id" placeholder="Select category">
+            @for (category of categories; track category) {
+            <mat-option [value]="category.id">{{category.category_name}}</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['level_id'].hasError('required')">
+            Category is required
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-12 col-md-12 col-lg-12 mb-2">

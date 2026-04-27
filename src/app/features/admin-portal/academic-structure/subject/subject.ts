@@ -33,6 +33,7 @@ export class Subject {
     snackBar = inject(MatSnackBar);
     isEditMode = false;
     levels: any = [];
+    categories: any = [];
 
     constructor(
         private fb: FormBuilder,
@@ -42,13 +43,14 @@ export class Subject {
         @Inject(MAT_DIALOG_DATA) public data: any
     ) {
         this.getLevels();
+        this.getCategories();
     }
 
     ngOnInit() {
         this.form = this.fb.group({
             subject_name: ['', [Validators.required, CustomValidators.noOnlyWhitespace]],
             subject_code: ['', [Validators.required, CustomValidators.noOnlyWhitespace]],
-            category: ['', [CustomValidators.noOnlyWhitespace]],
+            category_id: [null, [Validators.required]],
             level_id: [null, [Validators.required]],
             status: ['Active', [Validators.required]]
         });
@@ -72,6 +74,25 @@ export class Subject {
             .subscribe(
                 (res: any) => {
                     this.levels = res?.data?.levels;
+                    this.cdr.detectChanges();
+                }
+            );
+    }
+
+    getCategories() {
+        this.categories = [];
+        let url = API_ENDPOINTS.subjects.getSubjectCategories;
+        this.apiService
+            .get(url)
+            .pipe(
+                catchError((err) => {
+                    this.categories = [];
+                    return [];
+                })
+            )
+            .subscribe(
+                (res: any) => {
+                    this.categories = res?.data?.categories;
                     this.cdr.detectChanges();
                 }
             );

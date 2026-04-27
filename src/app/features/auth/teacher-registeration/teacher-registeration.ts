@@ -30,6 +30,7 @@ export class TeacherRegisteration implements OnInit {
   loginForm!: FormGroup;
   isLoading: boolean = false;
   hidePassword = true;
+  hideConfirmPassword = true;
   qualifications: any = [
     { id: 1, board_name: 'CBSE' },
     { id: 2, board_name: 'ICSE' },

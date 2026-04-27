@@ -11,10 +11,11 @@ export const API_ENDPOINTS = {
     updateProfile: '/auth/update-profile',
     signup: '/auth/signup',
     verifyEmail: '/auth/verify-email',
+    resendEmail: '/auth/verify-email/resend',
+    forgotPassword: '/auth/forgot-password',
     refresh: '/auth/refresh',
     logout: '/auth/logout',
     acceptInvite: '/invitation/accept-invite',
-    forgotPassword: '/auth/forgot-password',
     resetPassword: '/auth/reset-password'
   },
 
@@ -41,6 +42,7 @@ export const API_ENDPOINTS = {
     addSubject: '/academic/subjects',
     updateSubject: '/academic/subjects',
     deleteSubject: '/academic/subjects',
+    getSubjectCategories: '/academic/subject-categories',
   },
 
   types: {

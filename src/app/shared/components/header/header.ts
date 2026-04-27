@@ -29,10 +29,9 @@ import { SearchService } from '../../../core/services/search.service';
 export class Header {
   user: any = {};
   roleText: Record<string, string> = {
-    'slaughter_admin': 'Slaughterhouse Admin',
     'superadmin': 'Super Admin',
-    'govt_regulator': 'Government Admin',
-    'govt_auditor': 'Government Admin',
+    'student': 'Student',
+    'teacher': 'Teacher',
   };
   search: string = '';
   constructor(

@@ -7,12 +7,13 @@ import { StudentRegisteration } from './features/auth/student-registeration/stud
 import { TeacherRegisteration } from './features/auth/teacher-registeration/teacher-registeration';
 import { Verification } from './features/auth/verification/verification';
 import { Verified } from './features/auth/verified/verified';
+import { ForgetPassword } from './features/auth/forget-password/forget-password';
+import { CheckEmail } from './features/auth/check-email/check-email';
+import { ResetPassword } from './features/auth/reset-password/reset-password';
+import { ResetPasswordSuccessful } from './features/auth/reset-password-successful/reset-password-successful';
 
 import { Activation } from './features/auth/activation/activation';
 import { authGuard } from './core/guards/auth.guard';
-import { ForgetPassword } from './features/auth/forget-password/forget-password';
-import { ResetPassword } from './features/auth/reset-password/reset-password';
-import { ResetPasswordSuccessful } from './features/auth/reset-password-successful/reset-password-successful';
 import { Error } from './features/auth/error/error';
 
 import { Download } from './features/auth/download/download';
@@ -38,15 +39,15 @@ export const routes: Routes = [
   { path: 'teacher-registeration', component: TeacherRegisteration },
   { path: 'verification', component: Verification }, 
   { path: 'verified', component: Verified }, 
-
+  { path: 'forgot-password', component: ForgetPassword },
+  { path: 'check-email', component: CheckEmail },
+  { path: 'reset-password', component: ResetPassword },
+  { path: 'reset-password-successful', component: ResetPasswordSuccessful },
 
   // { path: 'signup', component: Register },  // QEFAA Admin
   // { path: 'verify-email', component: VerifyEmail },  // QEFAA Admin
 
   { path: 'activation', component: Activation },
-  { path: 'forgot-password', component: ForgetPassword },
-  { path: 'reset-password', component: ResetPassword },
-  { path: 'reset-password-successful', component: ResetPasswordSuccessful },
   { path: 'download', component: Download },
   {
     path: '',

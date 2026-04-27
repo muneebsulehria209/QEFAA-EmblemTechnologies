@@ -268,6 +268,7 @@ export class Resource implements AfterViewInit {
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
         this.getResources();
+        this.getResourceStats();
         this.cdr.detectChanges();
       }
     });
@@ -311,6 +312,7 @@ export class Resource implements AfterViewInit {
           verticalPosition: 'top'
         });
         this.getResources();
+        this.getResourceStats();
       });
   }
 
@@ -333,6 +335,7 @@ export class Resource implements AfterViewInit {
       this.paginator.pageIndex = 0;
     }
     this.getResources();
+    this.getResourceStats();
   }
 
 onStatusToggle(element: any, event: any) {

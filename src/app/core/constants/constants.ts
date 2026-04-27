@@ -31,7 +31,7 @@ export const APP_DATA = {
         { value: 'Balochistan', text: 'Balochistan' },
         { value: 'Gilgit-Baltistan', text: 'Gilgit-Baltistan' },
         { value: 'Azad Kashmir', text: 'Azad Kashmir' },
-        { value: 'Islamabad Capital Territory', text: 'Islamabad Capital Territory' }
+        // { value: 'Islamabad Capital Territory', text: 'Islamabad Capital Territory' }
     ],
 
     languages: [
