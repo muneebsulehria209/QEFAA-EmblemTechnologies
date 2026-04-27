@@ -92,7 +92,7 @@ export class Subject {
             )
             .subscribe(
                 (res: any) => {
-                    this.categories = res?.data?.categories;
+                    this.categories = res?.data;
                     this.cdr.detectChanges();
                 }
             );
@@ -124,6 +124,7 @@ export class Subject {
                         verticalPosition: 'top'
                     });
                     this.isLoading = false;
+                    this.cdr.detectChanges();
                     return [];
                 })
             )
@@ -137,7 +138,7 @@ export class Subject {
                     });
                     this.isLoading = false;
                     this.dialogRef.close(true);
-
+                    this.cdr.detectChanges();
                 }
             );
     }
@@ -155,6 +156,7 @@ export class Subject {
                         verticalPosition: 'top'
                     });
                     this.isLoading = false;
+                    this.cdr.detectChanges();
                     return [];
                 })
             )
@@ -168,7 +170,7 @@ export class Subject {
                     });
                     this.isLoading = false;
                     this.dialogRef.close(true);
-
+                    this.cdr.detectChanges();
                 }
             );
     }
