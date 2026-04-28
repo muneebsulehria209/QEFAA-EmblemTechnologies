@@ -14,7 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-resources',
-  imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule],
+  imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule, MatPaginator],
   templateUrl: './resources.html',
   styleUrl: './resources.scss',
 })
@@ -127,6 +127,8 @@ export class StudentResources {
     if (element?.resource_file) {
       if (!element.is_viewed) {
         this.viewedPDF(element);
+      } else {
+        window.open(element.resource_file, '_blank');
       }
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
@@ -162,5 +164,18 @@ export class StudentResources {
           this.cdr.detectChanges();
         }
       );
+  }
+
+  onPageChange(event: any) {
+    if (this.pageSize !== event.pageSize) {
+      this.pageIndex = 0;
+      if (this.paginator) {
+        this.paginator.pageIndex = 0;
+      }
+    } else {
+      this.pageIndex = event.pageIndex;
+    }
+    this.pageSize = event.pageSize;
+    this.getResources();
   }
 }
