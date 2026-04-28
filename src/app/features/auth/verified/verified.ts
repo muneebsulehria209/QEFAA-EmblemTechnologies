@@ -39,17 +39,17 @@ export class Verified implements OnInit {
     private _router: Router,
     private cdr: ChangeDetectorRef,
   ) {
+    this.initResendEmailForm();
     this.route.queryParams.subscribe(params => {
       const token = params['token'];
       this.token = token;
     });
+  }
+  
+  ngOnInit() {
     if (this.token) {
       this.verifyEmail();
     }
-    this.initResendEmailForm();
-  }
-
-  ngOnInit() {
   }
 
   verifyEmail() {
@@ -79,19 +79,23 @@ export class Verified implements OnInit {
           this.isVerified = true;
           if (!res?.success && res?.message === 'Invalid or expired token') {
             this.isVerified = false;
-            this.snackBar.open(res?.message || 'Something went wrong!', '', {
-              duration: 3000,
-              panelClass: ['error-snackbar'],
-              horizontalPosition: 'right',
-              verticalPosition: 'top'
-            });
+          } else if (res?.success && res?.message === "Email already verified") {
+            this.isVerified = true;
           }
+          this.snackBar.open(res?.message || 'Something went wrong!', '', {
+            duration: 3000,
+            panelClass: ['error-snackbar'],
+            horizontalPosition: 'right',
+            verticalPosition: 'top'
+          });
           this.cdr.detectChanges();
           // this._router.navigate(['/login']);
         }
       );
     this.isLoading = false;
     this.cdr.detectChanges();
+    console.log('isVerified', this.isVerified);
+    
   }
 
   initResendEmailForm() {

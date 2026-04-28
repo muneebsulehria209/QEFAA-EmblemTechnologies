@@ -34,6 +34,7 @@ export class Subject {
     isEditMode = false;
     levels: any = [];
     categories: any = [];
+    subjectCodes: any = [];
 
     constructor(
         private fb: FormBuilder,
@@ -44,12 +45,13 @@ export class Subject {
     ) {
         this.getLevels();
         this.getCategories();
+        this.getSubjectCodes();
     }
 
     ngOnInit() {
         this.form = this.fb.group({
             subject_name: ['', [Validators.required, CustomValidators.noOnlyWhitespace]],
-            subject_code: ['', [Validators.required, CustomValidators.noOnlyWhitespace]],
+            subject_code: ['', [Validators.required, Validators.pattern('^[0-9]{4}$'), CustomValidators.noOnlyWhitespace]],
             category_id: [null, [Validators.required]],
             level_id: [null, [Validators.required]],
             status: ['Active', [Validators.required]]
@@ -96,6 +98,32 @@ export class Subject {
                     this.cdr.detectChanges();
                 }
             );
+    }
+
+    getSubjectCodes() {
+        this.subjectCodes = [];
+        let url = API_ENDPOINTS.subjects.getSubjectCodes;
+        this.apiService
+            .get(url)
+            .pipe(
+                catchError((err) => {
+                    this.subjectCodes = [];
+                    return [];
+                })
+            )
+            .subscribe(
+                (res: any) => {
+                    this.subjectCodes = res?.data?.items;
+                    this.cdr.detectChanges();
+                }
+            );
+    }
+
+    searchSubjectCode() {
+        const code = this.form.value.subject_code;
+        const subject = this.subjectCodes?.find((c: any) => c.subject_code === code);
+        const subjectName = subject ? subject.subject_name : '';
+        this.form.patchValue({ subject_name: subjectName });
     }
 
     onCancel(): void {

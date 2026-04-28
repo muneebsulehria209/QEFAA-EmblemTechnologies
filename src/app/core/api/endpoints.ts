@@ -43,6 +43,7 @@ export const API_ENDPOINTS = {
     updateSubject: '/academic/subjects',
     deleteSubject: '/academic/subjects',
     getSubjectCategories: '/academic/subject-categories',
+    getSubjectCodes: '/subject-code-mappings',
   },
 
   types: {

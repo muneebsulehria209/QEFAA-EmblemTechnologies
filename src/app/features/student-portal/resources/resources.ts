@@ -117,6 +117,9 @@ export class StudentResources {
         (res: any) => {
           this.resources = res?.data?.resources;
           this.totalRecords = res?.data?.total_count || 0;
+          if (this.paginator) {
+            this.paginator.length = res?.data?.total_count;
+          }
           this.isLoading = false;
           this.cdr.detectChanges();
         }

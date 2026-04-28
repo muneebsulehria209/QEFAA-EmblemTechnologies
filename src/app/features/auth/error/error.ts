@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -8,7 +8,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-error',
@@ -20,4 +20,13 @@ import { RouterModule } from '@angular/router';
 })
 export class Error {
 
+  constructor(private location: Location, private router: Router) { }
+
+  goBack() {
+    // Option 1: Go to previous page
+    this.location.back();
+
+    // Option 2: Go to a specific route (Uncomment if preferred)
+    // this.router.navigate(['/dashboard']);
+  }
 }

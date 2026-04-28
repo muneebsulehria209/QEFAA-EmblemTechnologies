@@ -108,7 +108,7 @@
 <div class="row my-1 g-3">
     <div class="col-12 col-md-12 col-lg-12 text-center" *ngIf="resources.length > 0">
         <mat-paginator class="paginator" [length]="totalRecords" [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 25]"
-            (page)="onPageChange($event)" showFirstLastButtons>
+            [pageIndex]="pageIndex" (page)="onPageChange($event)" showFirstLastButtons>
         </mat-paginator>
     </div>
 </div>
