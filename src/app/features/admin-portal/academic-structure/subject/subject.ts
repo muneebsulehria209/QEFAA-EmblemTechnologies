@@ -121,9 +121,18 @@ export class Subject {
 
     searchSubjectCode() {
         const code = this.form.value.subject_code;
-        const subject = this.subjectCodes?.find((c: any) => c.subject_code === code);
-        const subjectName = subject ? subject.subject_name : '';
-        this.form.patchValue({ subject_name: subjectName });
+        if (code && code.length === 4) {
+            const foundSubject = this.subjectCodes?.find((c: any) =>
+                String(c.subject_code) === String(code)
+            );
+            if (foundSubject) {
+                this.form.patchValue({ subject_name: foundSubject.subject_name });
+            } else {
+                this.form.patchValue({ subject_name: '' });
+            }
+        } else if (!code || code.length < 4) {
+            this.form.patchValue({ subject_name: '' });
+        }
     }
 
     onCancel(): void {

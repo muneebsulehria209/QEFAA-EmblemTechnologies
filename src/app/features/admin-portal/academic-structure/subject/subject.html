@@ -12,22 +12,22 @@
     <div class="row">
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
-          <mat-label>Subject Name</mat-label>
-          <input matInput formControlName="subject_name" placeholder="e.g. Cambridge" readonly>
-          <mat-error *ngIf="form.get('subject_name')?.value === ''">
-            Subject Code does not exist
-          </mat-error>
-        </mat-form-field>
-      </div>
-      <div class="col-12 col-md-12 col-lg-12 mb-2">
-        <mat-form-field appearance="outline" class="w-100">
           <mat-label>Subject Code</mat-label>
-          <input matInput formControlName="subject_code" placeholder="e.g. CAMB-01" (blur)="searchSubjectCode()">
+          <input matInput formControlName="subject_code" placeholder="e.g. CAMB-01" maxlength="4" (input)="searchSubjectCode()">
           <mat-error *ngIf="form.controls['subject_code'].hasError('required')">
             Subject code is required
           </mat-error>
           <mat-error *ngIf="form.get('subject_code')?.hasError('pattern')">
             Please enter exactly 4 numbers (e.g., 1234)
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Subject Name</mat-label>
+          <input matInput formControlName="subject_name" placeholder="e.g. Cambridge" readonly>
+          <mat-error *ngIf="form.get('subject_name')?.value === ''">
+            Subject Code does not exist
           </mat-error>
         </mat-form-field>
       </div>
