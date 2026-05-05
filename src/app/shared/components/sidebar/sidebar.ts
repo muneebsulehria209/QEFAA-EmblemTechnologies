@@ -32,7 +32,7 @@ export class Sidebar {
       this.sideMenu = [
         { routerLink: '/student-portal/dashboard', img: 'assets/images/sidebar/dashboard.svg', text: 'Dashboard' },
         { routerLink: '/student-portal/resource', img: 'assets/images/sidebar/resources-student.svg', text: 'Resources' },
-        { routerLink: '/student-portal/ai-practice', img: 'assets/images/sidebar/ai-student.svg', text: 'AI Practive' },
+        { routerLink: '/student-portal/ai-practice', img: 'assets/images/sidebar/ai-student.svg', text: 'AI Practice' },
         { routerLink: '/student-portal/mock-exam', img: 'assets/images/sidebar/mock-exam.svg', text: 'Mock Exam' },
         { routerLink: '/student-portal/activity', img: 'assets/images/sidebar/my-activity.svg', text: 'My Activity' },
         { routerLink: '/student-portal/progress', img: 'assets/images/sidebar/progress.svg', text: 'Progress' },
