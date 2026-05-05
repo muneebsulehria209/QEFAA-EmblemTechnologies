@@ -225,15 +225,18 @@ export class Student implements AfterViewInit {
       board_id: null,
       level_id: null,
       subject_id: null,
-      resource_type: null,
+      status: null,
       searchText: ''
     };
     this.onFilterApply();
   }
 
-  checkIfFiltersEmpty() {
-    return !this.filters.board_id && !this.filters.level_id && !this.filters.subscription && !this.filters.status && !this.filters.searchText;
-  }
+checkIfFiltersEmpty() {
+  // Returns false (meaning filters are NOT empty) if any value is not null/undefined/''
+  return !Object.values(this.filters).some(value => 
+    value !== null && value !== undefined && value !== ''
+  );
+}
 
 }
 
