@@ -113,7 +113,7 @@ export class StudentRegisteration implements OnInit {
 
   getGrades() {
     this.grades = [];
-    let url = `${API_ENDPOINTS.public.getGrades}/?board_id=${this.form.get('academic_board_id')?.value}`;
+    let url = `${API_ENDPOINTS.public.getLevels}/?board_id=${this.form.get('academic_board_id')?.value}`;
     this.apiService
       .get(url)
       .pipe(

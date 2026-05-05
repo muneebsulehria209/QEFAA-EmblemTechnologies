@@ -1,0 +1,11 @@
+::ng-deep .pdf-viewer-container {
+    overflow: hidden !important;
+}
+
+/* Ensure the wrapper doesn't allow double scrolling */
+.pdf-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 800px; /* Match your viewer height */
+    overflow: hidden; 
+}

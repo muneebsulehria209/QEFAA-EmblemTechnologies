@@ -1,7 +1,7 @@
 export const API_ENDPOINTS = {
   public: {
     getBoards: '/academic/public/boards',
-    getGrades: '/academic/public/levels',
+    getLevels: '/academic/public/levels',
     getSubjects: '/academic/public/subjects',
   },
 

@@ -20,6 +20,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { AddResource } from './add/add-resource';
 import { APP_DATA } from '../../../core/constants/constants';
 import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
+import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
 import { SearchService } from '../../../core/services/search.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
@@ -28,7 +29,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
     MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
-    MatPaginator, MatSlideToggleModule
+    MatPaginator, MatSlideToggleModule, PdfViewer
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './resource.html',
@@ -39,7 +40,7 @@ export class Resource implements AfterViewInit {
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
-  displayedColumns: string[] = ['title', 'board', 'subject', 'type', 'size', 'downloads', 'status', 'action'];
+  displayedColumns: string[] = ['title', 'board', 'subject', 'type', 'size', 'views', 'status', 'action'];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   totalRecords = 0;
@@ -50,11 +51,20 @@ export class Resource implements AfterViewInit {
   boards: any = [];
   levels: any = [];
   subjects: any = [];
-  board_id: any;
-  level_id: any;
-  subject_id: any;
-  resource_type: any;
-  searchText: string = '';
+  filters: any = {
+    board_id: null,
+    level_id: null,
+    subject_id: null,
+    resource_type: null,
+    searchText: ''
+  };
+
+  // board_id: any;
+  // level_id: any;
+  // subject_id: any;
+  // resource_type: any;
+  // searchText: string = '';
+  fileURL: any = null;
   private searchSubject = new Subject<string>();
 
   constructor(
@@ -71,7 +81,6 @@ export class Resource implements AfterViewInit {
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
-      console.log('Debounced Search Triggered:', searchText);
       this.onFilterApply();
     });
     // this.searchService.currentSearch$.pipe(
@@ -183,20 +192,20 @@ export class Resource implements AfterViewInit {
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.resource.getAll;
     let querySegments: string[] = [];
-    if (this.board_id) {
-      querySegments.push(`board_id=${this.board_id}`);
+    if (this.filters.board_id) {
+      querySegments.push(`board_id=${this.filters.board_id}`);
     }
-    if (this.level_id) {
-      querySegments.push(`level_id=${this.level_id}`);
+    if (this.filters.level_id) {
+      querySegments.push(`level_id=${this.filters.level_id}`);
     }
-    if (this.subject_id) {
-      querySegments.push(`subject_id=${this.subject_id}`);
+    if (this.filters.subject_id) {
+      querySegments.push(`subject_id=${this.filters.subject_id}`);
     }
-    if (this.resource_type) {
-      querySegments.push(`resource_type=${this.resource_type}`);
+    if (this.filters.resource_type) {
+      querySegments.push(`resource_type=${this.filters.resource_type}`);
     }
-    if (this.searchText) {
-      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    if (this.filters.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
@@ -231,10 +240,16 @@ export class Resource implements AfterViewInit {
 
   viewPdf(url: string) {
     if (url) {
-      window.open(url, '_blank');
+      // window.open(url, '_blank');
+      this.fileURL = url;
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
+  }
+
+  handleClose() {
+    this.fileURL = null;
+    this.cdr.detectChanges();
   }
 
   downloadPdfForce(url: string, fileName: string) {
@@ -338,28 +353,42 @@ export class Resource implements AfterViewInit {
     this.getResourceStats();
   }
 
-onStatusToggle(element: any, event: any) {
-  const newStatus = event.checked ? 'published' : 'draft';
-  element.status = newStatus;
-  let formData = {
-    status: newStatus
-  };
-  this.isLoading = true;
-  this.apiService
-    .put(`${API_ENDPOINTS.resource.updateResource}/${element?.id}`, formData)
-    .pipe(
-      catchError((err) => {
-        element.status = newStatus === 'published' ? 'draft' : 'published';
+  resetFilters() {
+    this.filters = {
+      board_id: null,
+      level_id: null,
+      subject_id: null,
+      resource_type: null,
+      searchText: ''
+    };
+    this.onFilterApply();
+  }
+
+  checkIfFiltersEmpty() {
+    return !this.filters.board_id && !this.filters.level_id && !this.filters.subject_id && !this.filters.resource_type && !this.filters.searchText;
+  }
+
+  onStatusToggle(element: any, event: any) {
+    const newStatus = event.checked ? 'published' : 'draft';
+    element.status = newStatus;
+    let formData = {
+      status: newStatus
+    };
+    this.isLoading = true;
+    this.apiService
+      .put(`${API_ENDPOINTS.resource.updateResource}/${element?.id}`, formData)
+      .pipe(
+        catchError((err) => {
+          element.status = newStatus === 'published' ? 'draft' : 'published';
+          this.isLoading = false;
+          return [];
+        })
+      )
+      .subscribe((res: any) => {
         this.isLoading = false;
-        return [];
-      })
-    )
-    .subscribe((res: any) => {
-      this.isLoading = false;
-      // console.log('Status updated successfully');
-      this.getResources();
-    });
-}
+        this.getResources();
+      });
+  }
 }
 
 export interface TableData {
@@ -368,6 +397,6 @@ export interface TableData {
   subject: string;
   type: string;
   size: string;
-  downloads: number;
+  views: number;
   status: string;
 }

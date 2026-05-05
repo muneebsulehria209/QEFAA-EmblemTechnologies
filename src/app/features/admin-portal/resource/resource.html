@@ -1,241 +1,245 @@
-<div class="d-flex justify-content-between align-items-center">
-    <div>
-        <h2 class="page-header">Resource Management</h2>
-        <h2 class="page-subheader">Upload and manage educational resources</h2>
+<div [hidden]="fileURL">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="page-header">Resource Management</h2>
+            <h2 class="page-subheader">Upload and manage educational resources</h2>
+        </div>
+        <button class="btn btn-primary px-3" type="button" (click)="openDialog()">
+            <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
+            Upload Resource
+        </button>
     </div>
-    <button class="btn btn-primary px-3" type="button" (click)="openDialog()">
-        <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
-        Upload Resource
-    </button>
+
+    <div class="row my-1 g-3">
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card border-0">
+                <div class="card-header pt-4">
+                    <h5 class="card-title">Total Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="count">{{ statsObj.total_resources || 0}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card border-0">
+                <div class="card-header pt-4">
+                    <h5 class="card-title">Published</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="count">{{ statsObj.published_resources || 0 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card border-0">
+                <div class="card-header pt-4">
+                    <h5 class="card-title">Drafts</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="count">{{ statsObj.draft_resources || 0 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="card border-0">
+                <div class="card-header pt-4">
+                    <h5 class="card-title">Total Downloads</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="count">{{ statsObj?.total_downloads || 0 }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row my-1 g-3">
+        <div class="col-12">
+            <div class="card border-0">
+                <div class="card-body">
+                    <div class="row pt-4 align-items-center g-2">
+                        <div class="col">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>All Boards</mat-label>
+                                <mat-select [(ngModel)]="filters.board_id" (selectionChange)="onFilterApply()">
+                                    @for (board of boards; track board) {
+                                    <mat-option [value]="board.id">{{board.name}}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>All Levels</mat-label>
+                                <mat-select [(ngModel)]="filters.level_id" (selectionChange)="onFilterApply()">
+                                    @for (level of levels; track level) {
+                                    <mat-option [value]="level.id">{{level.level_name}}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>All Subjects</mat-label>
+                                <mat-select [(ngModel)]="filters.subject_id" (selectionChange)="onFilterApply()">
+                                    @for (subject of subjects; track subject) {
+                                    <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>All Types</mat-label>
+                                <mat-select [(ngModel)]="filters.resource_type" (selectionChange)="onFilterApply()">
+                                    @for (type of resourceTypes; track type) {
+                                    <mat-option [value]="type.value">{{type.text}}</mat-option>
+                                    }
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-md-3">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Search...</mat-label>
+                                <input matInput [(ngModel)]="filters.searchText"
+                                    (input)="onSearchChange(filters.searchText)">
+                                <mat-icon matSuffix>search</mat-icon>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-auto">
+                            <button mat-icon-button (click)="resetFilters()" class="refreshBtn"
+                                [disabled]="checkIfFiltersEmpty()">
+                                <mat-icon class="mt-2">refresh</mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row my-1 g-3">
+        <div class="col-12 col-md-12 col-lg-12">
+            <div class="card border-0">
+                <div class="card-body p-0">
+                    <div class="table">
+                        <div class="mat-elevation-z8">
+                            <table mat-table [dataSource]="tableDataSource">
+                                <ng-container matColumnDef="title">
+                                    <th mat-header-cell *matHeaderCellDef> Title </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <span class="title">{{element?.title}}</span><br>
+                                        <span class="date">{{ 'Uploaded ' + (element?.uploaded_date || '') }}</span>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="board">
+                                    <th mat-header-cell *matHeaderCellDef> Board/Level </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="text-start">
+                                            <span class="badge board m-1">
+                                                {{ element?.board_name }}
+                                            </span><br>
+                                            <span class="badge level m-1">
+                                                {{ element?.level_name }}
+                                            </span>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="subject">
+                                    <th mat-header-cell *matHeaderCellDef> Subject </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="text-start">
+                                            <span class="badge subject m-1">
+                                                {{element?.subject_name}}
+                                            </span>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="type">
+                                    <th mat-header-cell *matHeaderCellDef> Type </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{element?.resource_type}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="size">
+                                    <th mat-header-cell *matHeaderCellDef> Size </th>
+                                    <td mat-cell *matCellDef="let element"> {{element?.file_size ? element?.file_size +
+                                        '
+                                        MB' : ''}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="views">
+                                    <th mat-header-cell *matHeaderCellDef> Views </th>
+                                    <td mat-cell *matCellDef="let element"> {{element?.total_views}} </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="status">
+                                    <th mat-header-cell *matHeaderCellDef> Status </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <p>
+                                            <mat-slide-toggle [checked]="element?.status === 'published'"
+                                                (change)="onStatusToggle(element, $event)">
+                                                {{ element?.status }}
+                                            </mat-slide-toggle>
+                                        </p>
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="action">
+                                    <th mat-header-cell *matHeaderCellDef> Actions </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="assets/images/brand/view.svg" alt="view button"
+                                                class="pointer me-3" (click)="viewPdf(element?.resource_file)" />
+                                            <!-- <img src="assets/images/brand/download.svg" alt="download button"
+                                                class="pointer me-3"
+                                                (click)="downloadPdfForce(element?.resource_file, element?.title)" /> -->
+                                            <!-- <img src="assets/images/brand/edit.svg" alt="edit button" class="pointer me-3"
+                                                (click)="openDialog(element)" /> -->
+                                            <img src="assets/images/brand/delete.svg" alt="delete button"
+                                                class="pointer me-3" (click)="deleteRecord(element)" />
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                <tr class="mat-row" *matNoDataRow>
+                                    <td class="text-center" [attr.colspan]="displayedColumns.length" *ngIf="isLoading">
+                                        Loading data, please wait...
+                                    </td>
+                                    <td class="text-center" [attr.colspan]="displayedColumns.length"
+                                        *ngIf="!isLoading && table_data.length === 0">
+                                        No data available
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <mat-paginator class="paginator" [length]="totalRecords" [pageSize]="pageSize"
+                                [pageSizeOptions]="[10, 20, 25]" (page)="onPageChange($event)" showFirstLastButtons>
+                            </mat-paginator>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div class="row my-1 g-3">
-    <div class="col-12 col-md-6 col-lg-3">
-        <div class="card border-0">
-            <div class="card-header pt-4">
-                <h5 class="card-title">Total Resources</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="count">{{ statsObj.total_resources || 0}}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-md-6 col-lg-3">
-        <div class="card border-0">
-            <div class="card-header pt-4">
-                <h5 class="card-title">Published</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="count">{{ statsObj.published_resources || 0 }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-md-6 col-lg-3">
-        <div class="card border-0">
-            <div class="card-header pt-4">
-                <h5 class="card-title">Drafts</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="count">{{ statsObj.draft_resources || 0 }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-md-6 col-lg-3">
-        <div class="card border-0">
-            <div class="card-header pt-4">
-                <h5 class="card-title">Total Downloads</h5>
-            </div>
-            <div class="card-body">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="count">{{ statsObj?.total_downloads || 0 }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row my-1 g-3">
-    <div class="col-12">
-        <div class="card border-0">
-            <div class="card-body">
-                <div class="row pt-4 row-cols-1 row-cols-md-5 g-2">
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Boards</mat-label>
-                            <mat-select [(ngModel)]="board_id" placeholder="Select board"
-                                (selectionChange)="onFilterApply()">
-                                @for (board of boards; track board) {
-                                <mat-option [value]="board.id">{{board.name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Levels</mat-label>
-                            <mat-select [(ngModel)]="level_id" placeholder="Select level"
-                                (selectionChange)="onFilterApply()">
-                                @for (level of levels; track level) {
-                                <mat-option [value]="level.id">{{level.level_name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Subjects</mat-label>
-                            <mat-select [(ngModel)]="subject_id" placeholder="Select subject"
-                                (selectionChange)="onFilterApply()">
-                                @for (subject of subjects; track subject) {
-                                <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Types</mat-label>
-                            <mat-select [(ngModel)]="resource_type" placeholder="Select type"
-                                (selectionChange)="onFilterApply()">
-                                @for (type of resourceTypes; track type) {
-                                <mat-option [value]="type.value">{{type.text}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>Search resources...</mat-label>
-                            <input matInput [(ngModel)]="searchText" placeholder="Search resources..."
-                                (input)="onSearchChange(searchText)">
-                        </mat-form-field>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row my-1 g-3">
-    <div class="col-12 col-md-12 col-lg-12">
-        <div class="card border-0">
-            <div class="card-body p-0">
-                <div class="table">
-                    <div class="mat-elevation-z8">
-                        <table mat-table [dataSource]="tableDataSource">
-                            <ng-container matColumnDef="title">
-                                <th mat-header-cell *matHeaderCellDef> Title </th>
-                                <td mat-cell *matCellDef="let element">
-                                    <span class="title">{{element?.title}}</span><br>
-                                    <span class="date">{{ 'Uploaded ' + (element?.uploaded_date || '') }}</span>
-                                </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="board">
-                                <th mat-header-cell *matHeaderCellDef> Board/Level </th>
-                                <td mat-cell *matCellDef="let element">
-                                    <div class="text-start">
-                                        <span class="badge board m-1">
-                                            {{ element?.board_name }}
-                                        </span><br>
-                                        <span class="badge level m-1">
-                                            {{ element?.level_name }}
-                                        </span>
-                                    </div>
-                                </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="subject">
-                                <th mat-header-cell *matHeaderCellDef> Subject </th>
-                                <td mat-cell *matCellDef="let element">
-                                    <div class="text-start">
-                                        <span class="badge subject m-1">
-                                            {{element?.subject_name}}
-                                        </span>
-                                    </div>
-                                </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="type">
-                                <th mat-header-cell *matHeaderCellDef> Type </th>
-                                <td mat-cell *matCellDef="let element">
-                                    {{element?.resource_type}}
-                                </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="size">
-                                <th mat-header-cell *matHeaderCellDef> Size </th>
-                                <td mat-cell *matCellDef="let element"> {{element?.file_size ? element?.file_size + '
-                                    MB' : ''}} </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="downloads">
-                                <th mat-header-cell *matHeaderCellDef> Downloads </th>
-                                <td mat-cell *matCellDef="let element"> {{element?.total_downloads}} </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="status">
-                                <th mat-header-cell *matHeaderCellDef> Status </th>
-                                <td mat-cell *matCellDef="let element">
-                                    <!-- <span class="badge m-1"
-                                        [ngClass]="element?.status === 'Published' ? 'published' : 'draft'">
-                                        {{element?.status}}
-                                    </span> -->
-                                    <p>
-                                        <mat-slide-toggle [checked]="element?.status === 'published'"
-                                            (change)="onStatusToggle(element, $event)">
-                                            {{ element?.status }}
-                                        </mat-slide-toggle>
-                                    </p>
-                                </td>
-                            </ng-container>
-
-                            <ng-container matColumnDef="action">
-                                <th mat-header-cell *matHeaderCellDef> Actions </th>
-                                <td mat-cell *matCellDef="let element">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <img src="assets/images/brand/view.svg" alt="view button" class="pointer me-3"
-                                            (click)="viewPdf(element?.resource_file)" />
-                                        <img src="assets/images/brand/download.svg" alt="download button"
-                                            class="pointer me-3"
-                                            (click)="downloadPdfForce(element?.resource_file, element?.title)" />
-                                        <!-- <img src="assets/images/brand/edit.svg" alt="edit button" class="pointer me-3"
-                                            (click)="openDialog(element)" /> -->
-                                        <img src="assets/images/brand/delete.svg" alt="delete button"
-                                            class="pointer me-3" (click)="deleteRecord(element)" />
-                                    </div>
-                                </td>
-                            </ng-container>
-
-                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-                            <tr class="mat-row" *matNoDataRow>
-                                <td class="text-center" [attr.colspan]="displayedColumns.length" *ngIf="isLoading">
-                                    Loading data, please wait...
-                                </td>
-                                <td class="text-center" [attr.colspan]="displayedColumns.length"
-                                    *ngIf="!isLoading && table_data.length === 0">
-                                    No data available
-                                </td>
-                            </tr>
-                        </table>
-
-                        <mat-paginator class="paginator" [length]="totalRecords" [pageSize]="pageSize"
-                            [pageSizeOptions]="[10, 20, 25]" (page)="onPageChange($event)" showFirstLastButtons>
-                        </mat-paginator>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<app-pdf-viewer [hidden]="!fileURL" [pdfUrl]="fileURL" (onClose)="handleClose()"></app-pdf-viewer>

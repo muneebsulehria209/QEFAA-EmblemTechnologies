@@ -54,7 +54,6 @@ export class Level {
         if (this.data) {
             this.isEditMode = true;
             this.form.patchValue(this.data);
-            console.log(this.form.value);
         }
     }
 

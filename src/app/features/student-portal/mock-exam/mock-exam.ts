@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,10 +41,12 @@ export class MockExam implements AfterViewInit {
 
   statsObj: any = {};
   subjects: any = [];
-  subject_id: any;
-  difficulty_level: any;
-  exam_viewed: any;
-  searchText: string = '';
+  filters: any = {
+    subject_id: null,
+    difficulty_level: null,
+    exam_viewed: null,
+    searchText: ''
+  }
   private searchSubject = new Subject<string>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   totalRecords = 0;
@@ -63,7 +65,6 @@ export class MockExam implements AfterViewInit {
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
-      console.log('Debounced Search Triggered:', searchText);
       this.getMockExams();
     });
   }
@@ -142,17 +143,17 @@ export class MockExam implements AfterViewInit {
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.mockExams.getAll;
     let querySegments: string[] = [];
-    if (this.subject_id) {
-      querySegments.push(`subject_id=${this.subject_id}`);
+    if (this.filters.subject_id) {
+      querySegments.push(`subject_id=${this.filters.subject_id}`);
     }
-    if (this.difficulty_level) {
-      querySegments.push(`difficulty_level=${this.difficulty_level}`);
+    if (this.filters.difficulty_level) {
+      querySegments.push(`difficulty_level=${this.filters.difficulty_level}`);
     }
-    if (typeof this.exam_viewed === 'boolean') {
-      querySegments.push(`exam_viewed=${this.exam_viewed}`);
+    if (typeof this.filters.exam_viewed === 'boolean') {
+      querySegments.push(`exam_viewed=${this.filters.exam_viewed}`);
     }
-    if (this.searchText) {
-      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    if (this.filters.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
@@ -259,6 +260,20 @@ export class MockExam implements AfterViewInit {
     }
     this.getMockExams();
     this.getMockExamStats();
+  }
+
+    resetFilters() {
+    this.filters = {
+      subject_id: null,
+      difficulty_level: null,
+      exam_viewed: null,
+      searchText: ''
+    };
+    this.onFilterApply();
+  }
+
+  checkIfFiltersEmpty() {
+    return !this.filters.subject_id && !this.filters.difficulty_level && !this.filters.exam_viewed && !this.filters.searchText;
   }
 }
 

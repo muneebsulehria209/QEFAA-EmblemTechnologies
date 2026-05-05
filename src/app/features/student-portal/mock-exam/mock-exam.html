@@ -70,11 +70,11 @@
     <div class="col-12">
         <div class="card border-0">
             <div class="card-body">
-                <div class="row pt-4 g-2">
-                    <div class="col-3">
+                <div class="row pt-4 align-items-center g-2">
+                    <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Subjects</mat-label>
-                            <mat-select [(ngModel)]="subject_id" placeholder="Select subject"
+                            <mat-select [(ngModel)]="filters.subject_id" placeholder="Select subject"
                                 (selectionChange)="onFilterApply()">
                                 @for (subject of subjects; track subject) {
                                 <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
@@ -83,10 +83,10 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="col-3">
+                    <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Difficulties</mat-label>
-                            <mat-select [(ngModel)]="difficulty_level" placeholder="Select difficulty"
+                            <mat-select [(ngModel)]="filters.difficulty_level" placeholder="Select difficulty"
                                 (selectionChange)="onFilterApply()">
                                 @for (difficulty of difficultyLevels; track difficulty) {
                                 <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
@@ -95,10 +95,10 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="col-3">
+                    <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Exam Status</mat-label>
-                            <mat-select [(ngModel)]="exam_viewed" placeholder="Select status"
+                            <mat-select [(ngModel)]="filters.exam_viewed" placeholder="Select status"
                                 (selectionChange)="onFilterApply()">
                                 @for (status of statuses; track status) {
                                 <mat-option [value]="status.value">{{status.text}}</mat-option>
@@ -107,12 +107,19 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="col-3">
+                    <div class="col-md-3">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Search exams...</mat-label>
-                            <input matInput [(ngModel)]="searchText" placeholder="Search students..."
-                                (input)="onSearchChange(searchText)">
+                            <input matInput [(ngModel)]="filters.searchText" placeholder="Search students..."
+                                (input)="onSearchChange(filters.searchText)">
                         </mat-form-field>
+                    </div>
+
+                    <div class="col-auto">
+                        <button mat-icon-button (click)="resetFilters()" class="refreshBtn"
+                            [disabled]="checkIfFiltersEmpty()">
+                            <mat-icon class="mt-2">refresh</mat-icon>
+                        </button>
                     </div>
                 </div>
             </div>

@@ -25,11 +25,14 @@
       <div class="col-12 col-md-12 col-lg-12 mb-2">
         <mat-form-field appearance="outline" class="w-100">
           <mat-label>Subjects</mat-label>
-          <mat-select formControlName="subject_id" placeholder="Select subject">
+          <mat-select formControlName="subject_id" placeholder="Select subject" (selectionChange)="getPapers($event)">
             @for (subject of subjects; track subject) {
             <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
             }
           </mat-select>
+          <mat-error *ngIf="form.controls['subject_id'].hasError('required')">
+            Subject is required
+          </mat-error>
         </mat-form-field>
       </div>
       <div class="col-12 col-md-12 col-lg-12 mb-2">
@@ -40,6 +43,25 @@
             <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
             }
           </mat-select>
+          <mat-error *ngIf="form.controls['difficulty_level'].hasError('required')">
+            Difficulty level is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div class="col-12 col-md-12 col-lg-12 mb-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Paper Type</mat-label>
+          <mat-select formControlName="paper_type" placeholder="Select paper type">
+            @for (paper of paperOptions; track paper) {
+            <mat-option [value]="paper">{{ paper }}</mat-option>
+            }
+            @if (paperOptions.length === 0) {
+            <mat-option disabled>No papers available for this subject</mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="form.controls['paper_type'].hasError('required')">
+            Paper type is required
+          </mat-error>
         </mat-form-field>
       </div>
     </div>

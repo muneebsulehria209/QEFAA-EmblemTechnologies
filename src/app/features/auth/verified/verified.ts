@@ -93,9 +93,7 @@ export class Verified implements OnInit {
         }
       );
     this.isLoading = false;
-    this.cdr.detectChanges();
-    console.log('isVerified', this.isVerified);
-    
+    this.cdr.detectChanges();    
   }
 
   initResendEmailForm() {

@@ -47,11 +47,13 @@ export class AIprocessing implements AfterViewInit {
   boards: any = [];
   levels: any = [];
   subjects: any = [];
-  board_id: any;
-  level_id: any;
-  subject_id: any;
-  difficulty_level: any;
-  searchText: string = '';
+  filters: any = {
+    board_id: null,
+    level_id: null,
+    subject_id: null,
+    difficulty_level: null,
+    searchText: ''
+  };
   private searchSubject = new Subject<string>();
 
   constructor(
@@ -67,7 +69,6 @@ export class AIprocessing implements AfterViewInit {
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
-      console.log('Debounced Search Triggered:', searchText);
       this.onFilterApply();
     });
   }
@@ -171,20 +172,20 @@ export class AIprocessing implements AfterViewInit {
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.resource.getAll;
     let querySegments: string[] = [];
-    if (this.board_id) {
-      querySegments.push(`board_id=${this.board_id}`);
+    if (this.filters.board_id) {
+      querySegments.push(`board_id=${this.filters.board_id}`);
     }
-    if (this.level_id) {
-      querySegments.push(`level_id=${this.level_id}`);
+    if (this.filters.level_id) {
+      querySegments.push(`level_id=${this.filters.level_id}`);
     }
-    if (this.subject_id) {
-      querySegments.push(`subject_id=${this.subject_id}`);
+    if (this.filters.subject_id) {
+      querySegments.push(`subject_id=${this.filters.subject_id}`);
     }
-    if (this.difficulty_level) {
-      querySegments.push(`difficulty_level=${this.difficulty_level}`);
+    if (this.filters.difficulty_level) {
+      querySegments.push(`difficulty_level=${this.filters.difficulty_level}`);
     }
-    if (this.searchText) {
-      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    if (this.filters.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
@@ -298,6 +299,22 @@ export class AIprocessing implements AfterViewInit {
       this.paginator.pageIndex = 0;
     }
     this.getMockExams();
+    this.getMockExamStats();
+  }
+
+    resetFilters() {
+    this.filters = {
+      board_id: null,
+      level_id: null,
+      subject_id: null,
+      difficulty_level: null,
+      searchText: ''
+    };
+    this.onFilterApply();
+  }
+
+  checkIfFiltersEmpty() {
+    return !this.filters.board_id && !this.filters.level_id && !this.filters.subject_id && !this.filters.difficulty_level && !this.filters.searchText;
   }
 }
 

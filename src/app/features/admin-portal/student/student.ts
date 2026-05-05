@@ -44,11 +44,16 @@ export class Student implements AfterViewInit {
   statsObj: any = {};
   boards: any = [];
   levels: any = [];
-  board_id: any;
-  level_id: any;
-  subscription: any;
-  status: any;
-  searchText: string = '';
+  filters: any = {
+    board_id: null,
+    level_id: null,
+    subscription: null,
+    status: null,
+    searchText: ''
+  };
+  totalRecords = 0;
+  pageSize = 10;
+  pageIndex = 0;
   private searchSubject = new Subject<string>();
 
   constructor(
@@ -63,7 +68,6 @@ export class Student implements AfterViewInit {
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
-      console.log('Debounced Search Triggered:', searchText);
       this.getStudents();
     });
   }
@@ -124,18 +128,23 @@ export class Student implements AfterViewInit {
     this.tableDataSource.data = [];
     let url = API_ENDPOINTS.students.getAll;
     let querySegments: string[] = [];
-    if (this.board_id) {
-      querySegments.push(`board_id=${this.board_id}`);
+    if (this.filters.board_id) {
+      querySegments.push(`board_id=${this.filters.board_id}`);
     }
-    if (this.level_id) {
-      querySegments.push(`level_id=${this.level_id}`);
+    if (this.filters.level_id) {
+      querySegments.push(`level_id=${this.filters.level_id}`);
     }
-    if (typeof this.status === 'boolean') {
-      querySegments.push(`status=${this.status}`);
+    if (this.filters.subscription) {
+      querySegments.push(`subscription=${this.filters.subscription}`);
     }
-    if (this.searchText) {
-      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    if (typeof this.filters.status === 'boolean') {
+      querySegments.push(`status=${this.filters.status}`);
     }
+    if (this.filters.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
+    }
+    querySegments.push(`page=${this.pageIndex + 1}`);
+    querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {
       url += '?' + querySegments.join('&');
     }
@@ -156,6 +165,7 @@ export class Student implements AfterViewInit {
           this.table_data = res?.data?.students;
           this.statsObj = res?.data?.stats;
           this.tableDataSource.data = res?.data?.students;
+          this.totalRecords = res?.data?.total_count || 0;
           this.isLoading = false;
         }
       );
@@ -188,6 +198,43 @@ export class Student implements AfterViewInit {
         }
       );
   }
+
+  onPageChange(event: any) {
+    if (this.pageSize !== event.pageSize) {
+      this.pageIndex = 0;
+      if (this.paginator) {
+        this.paginator.pageIndex = 0;
+      }
+    } else {
+      this.pageIndex = event.pageIndex;
+    }
+    this.pageSize = event.pageSize;
+    this.getStudents();
+  }
+
+  onFilterApply() {
+    this.pageIndex = 0;
+    if (this.paginator) {
+      this.paginator.pageIndex = 0;
+    }
+    this.getStudents();
+  }
+
+  resetFilters() {
+    this.filters = {
+      board_id: null,
+      level_id: null,
+      subject_id: null,
+      resource_type: null,
+      searchText: ''
+    };
+    this.onFilterApply();
+  }
+
+  checkIfFiltersEmpty() {
+    return !this.filters.board_id && !this.filters.level_id && !this.filters.subscription && !this.filters.status && !this.filters.searchText;
+  }
+
 }
 
 

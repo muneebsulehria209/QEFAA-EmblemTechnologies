@@ -9,7 +9,6 @@ import { API_ENDPOINTS } from '../../../../core/api/endpoints';
 import { ApiService } from '../../../../core/api/api.service';
 import { catchError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { CustomValidators } from '../../../../core/validators/SpaceValidation';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { APP_DATA } from '../../../../core/constants/constants';
@@ -34,6 +33,8 @@ export class GenerateExam {
     isLoading = false;
     snackBar = inject(MatSnackBar);
     subjects: any = [];
+    subjectCodes: any = [];
+    paperOptions: string[] = [];
     user: any;
     constructor(private fb: FormBuilder,
         private apiService: ApiService,
@@ -43,6 +44,7 @@ export class GenerateExam {
     ) {
         let userObj: any = localStorage.getItem('user');
         this.user = JSON.parse(userObj);
+        this.getSubjectCodes();
     }
 
     ngOnInit() {
@@ -50,7 +52,8 @@ export class GenerateExam {
             board: [''],
             level: [''],
             subject_id: ['', [Validators.required]],
-            difficulty_level: ['', [Validators.required]]
+            difficulty_level: ['', [Validators.required]],
+            paper_type: ['', [Validators.required]],
         });
         if (this.data) {
             this.subjects = this.data || [];
@@ -60,6 +63,38 @@ export class GenerateExam {
         }
     }
 
+    getSubjectCodes() {
+        this.subjectCodes = [];
+        let url = API_ENDPOINTS.subjects.getSubjectCodes;
+        this.apiService
+            .get(url)
+            .pipe(
+                catchError((err) => {
+                    this.subjectCodes = [];
+                    return [];
+                })
+            )
+            .subscribe(
+                (res: any) => {
+                    this.subjectCodes = res?.data?.items;
+                    this.cdr.detectChanges();
+                }
+            );
+    }
+
+    getPapers(event: any) {
+        const selectedId = event.value;
+        const selectedSubject = this.subjects.find((s: any) => s.id === selectedId);
+        if (selectedSubject) {
+            const noOfPapers = this.subjectCodes.find((s: any) => s.subject_code === selectedSubject.subject_code)?.no_of_papers || 0;
+            if (noOfPapers > 0) {
+                this.paperOptions = Array.from({ length: noOfPapers }, (_, i) => `P${i + 1}`);
+            }   else {
+                this.paperOptions = [];
+                this.form.get('paper_type')?.setValue('');
+            }
+        }
+    }
 
     onCancel(): void {
         this.dialogRef.close();
@@ -78,7 +113,8 @@ export class GenerateExam {
         let url = API_ENDPOINTS.mockExams.add;
         let payload = {
             subject_id: this.form.get('subject_id')?.value,
-            difficulty_level: this.form.get('difficulty_level')?.value
+            difficulty_level: this.form.get('difficulty_level')?.value,
+            paper_type: this.form.get('paper_type')?.value
         }
         this.apiService
             .post(url, payload)

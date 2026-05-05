@@ -72,12 +72,12 @@
     <div class="col-12">
         <div class="card border-0">
             <div class="card-body">
-                <div class="row pt-4 row-cols-1 row-cols-md-5 g-2">
+                <div class="row pt-4 align-items-center g-2">
                     <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Boards</mat-label>
-                            <mat-select [(ngModel)]="board_id" placeholder="Select board"
-                                (selectionChange)="getStudents()">
+                            <mat-select [(ngModel)]="filters.board_id" placeholder="Select board"
+                                (selectionChange)="onFilterApply()">
                                 @for (board of boards; track board) {
                                 <mat-option [value]="board.id">{{board.name}}</mat-option>
                                 }
@@ -88,8 +88,8 @@
                     <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Levels</mat-label>
-                            <mat-select [(ngModel)]="level_id" placeholder="Select level"
-                                (selectionChange)="getStudents()">
+                            <mat-select [(ngModel)]="filters.level_id" placeholder="Select level"
+                                (selectionChange)="onFilterApply()">
                                 @for (level of levels; track level) {
                                 <mat-option [value]="level.id">{{level.level_name}}</mat-option>
                                 }
@@ -100,8 +100,8 @@
                     <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Subscriptions</mat-label>
-                            <mat-select [(ngModel)]="subscription" placeholder="Select subscription"
-                                (selectionChange)="getStudents()">
+                            <mat-select [(ngModel)]="filters.subscription" placeholder="Select subscription"
+                                (selectionChange)="onFilterApply()">
                                 @for (subscription of subscriptions; track subscription) {
                                 <mat-option [value]="subscription.value">{{subscription.text}}</mat-option>
                                 }
@@ -112,8 +112,8 @@
                     <div class="col">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>All Status</mat-label>
-                            <mat-select [(ngModel)]="status" placeholder="Select status"
-                                (selectionChange)="getStudents()">
+                            <mat-select [(ngModel)]="filters.status" placeholder="Select status"
+                                (selectionChange)="onFilterApply()">
                                 @for (status of statuses; track status) {
                                 <mat-option [value]="status.value">{{status.text}}</mat-option>
                                 }
@@ -121,12 +121,19 @@
                         </mat-form-field>
                     </div>
 
-                    <div class="col">
+                    <div class="col-md-3">
                         <mat-form-field appearance="outline" class="w-100">
                             <mat-label>Search students...</mat-label>
-                            <input matInput [(ngModel)]="searchText" placeholder="Search students..."
-                                (input)="onSearchChange(searchText)">
+                            <input matInput [(ngModel)]="filters.searchText" placeholder="Search students..."
+                                (input)="onSearchChange(filters.searchText)">
                         </mat-form-field>
+                    </div>
+
+                    <div class="col-auto">
+                        <button mat-icon-button (click)="resetFilters()" class="refreshBtn"
+                            [disabled]="checkIfFiltersEmpty()">
+                            <mat-icon class="mt-2">refresh</mat-icon>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -228,14 +235,15 @@
                                 <td class="text-center" [attr.colspan]="displayedColumns.length" *ngIf="isLoading">
                                     Loading data, please wait...
                                 </td>
-                                <td class="text-center" [attr.colspan]="displayedColumns.length" *ngIf="!isLoading && table_data.length === 0">
+                                <td class="text-center" [attr.colspan]="displayedColumns.length"
+                                    *ngIf="!isLoading && table_data.length === 0">
                                     No data available
                                 </td>
                             </tr>
                         </table>
 
-                        <mat-paginator class="paginator" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons
-                            aria-label="Select items per page">
+                        <mat-paginator class="paginator" [length]="totalRecords" [pageSize]="pageSize"
+                            [pageSizeOptions]="[10, 20, 25]" (page)="onPageChange($event)" showFirstLastButtons>
                         </mat-paginator>
                     </div>
                 </div>

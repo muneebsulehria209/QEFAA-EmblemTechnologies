@@ -3,18 +3,18 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/api/api.service';
-import { HttpClient } from '@angular/common/http';
-import { MatDialog } from '@angular/material/dialog';
 import { catchError, debounceTime, distinctUntilChanged, Subject } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
 import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-resources',
-  imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule, MatPaginator],
+  imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule,
+    MatPaginator, MatIconModule],
   templateUrl: './resources.html',
   styleUrl: './resources.scss',
 })
@@ -22,37 +22,82 @@ export class StudentResources {
   private searchSubject = new Subject<string>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   snackBar = inject(MatSnackBar);
-  searchText: string = '';
   isLoading = false;
   totalRecords = 0;
   pageSize = 10;
   pageIndex = 0;
-  subject_id: any;
+  boards: any = [];
+  levels: any = [];
   subjects: any = [];
   resources: any = [];
+
+  filters: any = {
+    board_id: null,
+    subject_id: null,
+    level_id: null,
+    searchText: ''
+  };
+
 
   constructor(
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
-    private http: HttpClient,
-    private dialog: MatDialog
   ) {
+    this.getBoards();
+    // this.getLevels();
+    // this.getSubjects();
     this.getResources();
-    this.getSubjects();
     this.searchSubject.pipe(
       debounceTime(1000),
       distinctUntilChanged()
     ).subscribe((searchText) => {
-      console.log('Debounced Search Triggered:', searchText);
       this.getResources();
     });
   }
 
-  getSubjects() {
-    this.subjects = [];
-    let url = API_ENDPOINTS.subjects.getAll;
+  getBoards() {
+    this.boards = [];
+    let url = API_ENDPOINTS.public.getBoards;
     this.apiService
       .get(url)
+      .pipe(
+        catchError((err) => {
+          this.boards = [];
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.boards = res?.data?.boards;
+          this.cdr.detectChanges();
+        }
+      );
+  }
+
+  getLevels() {
+    this.levels = [];
+    let url = API_ENDPOINTS.public.getLevels;
+    this.apiService
+      .get(`${url}?board_id=${this.filters.board_id}`)
+      .pipe(
+        catchError((err) => {
+          this.levels = [];
+          return [];
+        })
+      )
+      .subscribe(
+        (res: any) => {
+          this.levels = res?.data?.levels;
+          this.cdr.detectChanges();
+        }
+      );
+  }
+
+  getSubjects() {
+    this.subjects = [];
+    let url = API_ENDPOINTS.public.getSubjects;
+    this.apiService
+      .get(`${url}?level_id=${this.filters.level_id}`)
       .pipe(
         catchError((err) => {
           this.subjects = [];
@@ -80,13 +125,47 @@ export class StudentResources {
     this.getResources();
   }
 
+  onBoardChange() {
+    this.filters.level_id = null;
+    this.filters.subject_id = null;
+    this.getLevels();
+    this.onFilterApply();
+  }
+
+  onLevelChange() {
+    // this.filters.level_id = null;
+    this.filters.subject_id = null;
+    this.getSubjects();
+    this.onFilterApply();
+  }
+
+  resetFilters() {
+    this.filters = {
+      board_id: null,
+      level_id: null,
+      subject_id: null,
+      searchText: ''
+    };
+    this.onFilterApply();
+  }
+
+  checkIfFiltersEmpty() {
+    return !this.filters.board_id && !this.filters.level_id && !this.filters.subject_id && !this.filters.searchText;
+  }
+
   getResources() {
     this.isLoading = true;
     this.resources = [];
     let url = API_ENDPOINTS.resource.studentResources;
     let querySegments: string[] = [];
-    if (this.subject_id) {
-      querySegments.push(`subject_id=${this.subject_id}`);
+    if (this.filters.board_id) {
+      querySegments.push(`board_id=${this.filters.board_id}`);
+    }
+    if (this.filters.level_id) {
+      querySegments.push(`level_id=${this.filters.level_id}`);
+    }
+    if (this.filters.subject_id) {
+      querySegments.push(`subject_id=${this.filters.subject_id}`);
     }
     // if (this.difficulty_level) {
     //   querySegments.push(`difficulty_level=${this.difficulty_level}`);
@@ -94,8 +173,8 @@ export class StudentResources {
     // if (typeof this.exam_viewed === 'boolean') {
     //   querySegments.push(`exam_viewed=${this.exam_viewed}`);
     // }
-    if (this.searchText) {
-      querySegments.push(`search=${encodeURIComponent(this.searchText)}`);
+    if (this.filters.searchText) {
+      querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
