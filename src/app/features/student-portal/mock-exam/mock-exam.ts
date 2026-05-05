@@ -262,7 +262,7 @@ export class MockExam implements AfterViewInit {
     this.getMockExamStats();
   }
 
-    resetFilters() {
+  resetFilters() {
     this.filters = {
       subject_id: null,
       difficulty_level: null,
@@ -273,7 +273,9 @@ export class MockExam implements AfterViewInit {
   }
 
   checkIfFiltersEmpty() {
-    return !this.filters.subject_id && !this.filters.difficulty_level && !this.filters.exam_viewed && !this.filters.searchText;
+    return !Object.values(this.filters).some(value =>
+      value !== null && value !== undefined && value !== ''
+    );
   }
 }
 
