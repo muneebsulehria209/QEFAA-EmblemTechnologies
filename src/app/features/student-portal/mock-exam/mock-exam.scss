@@ -3,6 +3,10 @@
     display: none;
 }
 
+:host ::ng-deep .mat-mdc-select-panel {
+    background-color: #fff;
+}
+
 table {
     width: 100%;
     border-top-right-radius: 10px;

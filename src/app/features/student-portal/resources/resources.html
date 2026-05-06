@@ -1,3 +1,5 @@
+<div [hidden]="fileURL">
+
 <div class="d-flex justify-content-between align-items-center">
     <div>
         <h2 class="page-header">Resources</h2>
@@ -140,3 +142,6 @@
         </mat-paginator>
     </div>
 </div>
+</div>
+
+<app-pdf-viewer [hidden]="!fileURL" [pdfUrl]="fileURL" (onClose)="handleClose()"></app-pdf-viewer>

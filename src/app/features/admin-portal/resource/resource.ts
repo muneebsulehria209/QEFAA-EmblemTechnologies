@@ -36,13 +36,14 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
   styleUrl: './resource.scss',
 })
 export class Resource implements AfterViewInit {
-  readonly resourceTypes = APP_DATA.resourceTypes;
-  isLoading = false;
-  snackBar = inject(MatSnackBar);
-  table_data: TableData[] = [];
   displayedColumns: string[] = ['title', 'board', 'subject', 'type', 'size', 'views', 'status', 'action'];
+  table_data: TableData[] = [];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  readonly resourceTypes = APP_DATA.resourceTypes;
+  private searchSubject = new Subject<string>();
+  snackBar = inject(MatSnackBar);
+  isLoading = false;
   totalRecords = 0;
   pageSize = 10;
   pageIndex = 0;
@@ -58,14 +59,7 @@ export class Resource implements AfterViewInit {
     resource_type: null,
     searchText: ''
   };
-
-  // board_id: any;
-  // level_id: any;
-  // subject_id: any;
-  // resource_type: any;
-  // searchText: string = '';
   fileURL: any = null;
-  private searchSubject = new Subject<string>();
 
   constructor(
     private apiService: ApiService,

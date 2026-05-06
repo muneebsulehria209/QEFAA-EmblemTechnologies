@@ -10,11 +10,12 @@ import { API_ENDPOINTS } from '../../../core/api/endpoints';
 import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatIconModule } from '@angular/material/icon';
+import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
 
 @Component({
   selector: 'app-resources',
   imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule,
-    MatPaginator, MatIconModule],
+    MatPaginator, MatIconModule, PdfViewer],
   templateUrl: './resources.html',
   styleUrl: './resources.scss',
 })
@@ -37,7 +38,7 @@ export class StudentResources {
     level_id: null,
     searchText: ''
   };
-
+  fileURL: any = null;
 
   constructor(
     private apiService: ApiService,
@@ -210,11 +211,17 @@ export class StudentResources {
       if (!element.is_viewed) {
         this.viewedPDF(element);
       } else {
-        window.open(element.resource_file, '_blank');
+        // window.open(element.resource_file, '_blank');
+        this.fileURL = element.resource_file;
       }
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
+  }
+  
+  handleClose() {
+    this.fileURL = null;
+    this.cdr.detectChanges();
   }
 
   viewedPDF(element: any) {

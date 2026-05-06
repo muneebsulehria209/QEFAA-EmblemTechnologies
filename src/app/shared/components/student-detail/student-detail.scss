@@ -1,0 +1,66 @@
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    text-align: center;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: #8B5CF6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.level {
+    background-color: #1D60E5;
+    color: #fff;
+}
+
+.board {
+    background-color: #fff;
+    color: #0A0A0A;
+    border: 1px solid #0000001A;
+}
+
+.subscription {
+    background-color: #DBEAFE;
+    color: #1447E6;
+}
+
+.heading {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: #4A5565;
+}
+
+.stats-subheading {
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: 0px;
+    color: #101828;
+}
+
+.subheading {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    color: #101828;
+}
+
+.icon {
+    color: #99A1AF;
+}

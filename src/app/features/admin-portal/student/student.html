@@ -221,8 +221,8 @@
                                 <th mat-header-cell *matHeaderCellDef> Actions </th>
                                 <td mat-cell *matCellDef="let element">
                                     <div class="d-flex align-items-center gap-2">
-                                        <img src="assets/images/brand/view.svg" alt="view button"
-                                            class="pointer me-3" />
+                                        <img src="assets/images/brand/view.svg" class="pointer"
+                                            [routerLink]="['/admin-portal/student/student-detail', element.id]" />
                                         <!-- <img src="assets/images/brand/block.svg" alt="block button"
                                             class="pointer me-3" (click)="deleteRecord(element)" /> -->
                                     </div>

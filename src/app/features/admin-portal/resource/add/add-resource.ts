@@ -13,6 +13,7 @@ import { CustomValidators } from '../../../../core/validators/SpaceValidation';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { APP_DATA } from '../../../../core/constants/constants';
+import { unzip, Unzipped } from 'fflate';
 
 @Component({
     selector: 'app-add-resource',
@@ -47,6 +48,9 @@ export class AddResource {
     readonly MAX_TOTAL_SIZE = 50 * 1024 * 1024; // 50MB Total
     existingFileName: any = null;
     isDragging = false;
+
+    readonly MAX_FILE_SIZE_MB = 50;
+    originalZipFile: File | null = null;
 
     constructor(
         private fb: FormBuilder,
@@ -158,7 +162,8 @@ export class AddResource {
             this.form.markAllAsTouched();
             return;
         }
-        this.isEditMode ? this.update() : this.save();
+        // this.isEditMode ? this.update() : this.save();
+        this.save();
     }
 
     save() {
@@ -209,43 +214,124 @@ export class AddResource {
             });
     }
 
-    update() {
-        this.isLoading = true;
-        const formData = new FormData();
-        Object.keys(this.form.controls).forEach(key => {
-            const value = this.form.get(key)?.value;
-            if (value !== null && value !== undefined) {
-                if (key !== 'resource_files') {
-                    formData.append(key, value);
-                }
-            }
-        });
-        this.apiService
-            .put(`${API_ENDPOINTS.resource.updateResource}/${this.data?.formData?.id}`, formData)
-            .pipe(
-                catchError((err) => {
-                    this.snackBar.open(err?.detail?.message || 'Something went wrong!', '', {
-                        duration: 3000,
-                        panelClass: ['error-snackbar'],
-                        horizontalPosition: 'right',
-                        verticalPosition: 'top'
-                    });
-                    this.isLoading = false;
-                    return [];
-                })
-            )
-            .subscribe(
-                (res: any) => {
-                    this.snackBar.open(res?.message, '', {
-                        duration: 3000,
-                        panelClass: ['success-snackbar'],
-                        horizontalPosition: 'right',
-                        verticalPosition: 'top'
-                    });
-                    this.isLoading = false;
-                    this.dialogRef.close(true);
+    // save() {
+    //     this.isLoading = true;
+    //     let url = API_ENDPOINTS.resource.addResource;
+    //     const formData = new FormData();
 
-                }
-            );
-    }
+    //     // Append standard form fields
+    //     Object.keys(this.form.controls).forEach(key => {
+    //         const value = this.form.get(key)?.value;
+    //         if (value !== null && value !== undefined) {
+    //             formData.append(key, value);
+    //         }
+    //     });
+
+    //     // CHANGE: Send the single ZIP file instead of individual PDFs
+    //     if (this.originalZipFile) {
+    //         // Use the key your backend expects (e.g., 'zip_file' or 'resource_files')
+    //         formData.append('resource_files', this.originalZipFile, this.originalZipFile.name);
+    //     } else {
+    //         this.snackBar.open('Please select a ZIP file first', '', { duration: 3000 });
+    //         this.isLoading = false;
+    //         return;
+    //     }
+
+    //     this.apiService.post(url, formData)
+    //         .pipe(
+    //             catchError((err) => {
+    //                 // ... your existing error handling ...
+    //                 this.isLoading = false;
+    //                 return [];
+    //             })
+    //         )
+    //         .subscribe((res: any) => {
+    //             // ... your existing success handling ...
+    //             this.isLoading = false;
+    //             this.dialogRef.close(true);
+    //         });
+    // }
+
+    // Triggered by the hidden file input
+
+
+    // async onFileSelected(event: any) {
+    //     const file = event.target.files[0];
+    //     if (file) {
+    //         await this.handleZipProcess(file);
+    //     }
+    // }
+
+    // // Triggered by the drop event
+    // async onDrop(event: DragEvent) {
+    //     event.preventDefault();
+    //     this.isDragging = false;
+
+    //     const file = event.dataTransfer?.files[0];
+    //     if (file) {
+    //         await this.handleZipProcess(file);
+    //     }
+    // }
+
+    // private async handleZipProcess(file: File) {
+    //     this.originalZipFile = file;
+    //     // Basic validation
+    //     if (!file.name.toLowerCase().endsWith('.zip')) {
+    //         alert('Please upload a ZIP file.');
+    //         return;
+    //     }
+
+    //     if (file.size > this.MAX_FILE_SIZE_MB * 1024 * 1024) {
+    //         alert('File size exceeds 50MB limit.');
+    //         return;
+    //     }
+
+    //     try {
+    //         const buffer = await file.arrayBuffer();
+    //         const uint8Array = new Uint8Array(buffer);
+
+    //         unzip(uint8Array, (err, unzipped: Unzipped) => {
+    //             if (err) {
+    //                 console.error('Decompression error:', err);
+    //                 return;
+    //             }
+
+    //             const extractedPDFs: File[] = [];
+
+    //             for (const path in unzipped) {
+    //                 // Skip directories and search for .pdf extension
+    //                 if (!path.endsWith('/') && path.toLowerCase().endsWith('.pdf')) {
+    //                     const fileData: any = unzipped[path];
+    //                     const fileName = path.split('/').pop() || path;
+
+    //                     // Convert Uint8Array back to a File object
+    //                     const pdfFile = new File([fileData], fileName, {
+    //                         type: 'application/pdf'
+    //                     });
+
+    //                     extractedPDFs.push(pdfFile);
+    //                 }
+    //             }
+
+    //             if (extractedPDFs.length > 0) {
+    //                 this.selectedFiles = [...this.selectedFiles, ...extractedPDFs];
+    //             } else {
+    //                 alert('No PDF files found inside the ZIP structure.');
+    //             }
+    //         });
+    //     } catch (error) {
+    //         console.error('File reading error:', error);
+    //     }
+    // }
+
+    // // Drag & Drop UI Helpers
+    // onDragOver(event: DragEvent) {
+    //     event.preventDefault();
+    //     this.isDragging = true;
+    // }
+
+    // onDragLeave(event: DragEvent) {
+    //     event.preventDefault();
+    //     this.isDragging = false;
+    // }
 }

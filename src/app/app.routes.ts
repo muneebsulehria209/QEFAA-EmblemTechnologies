@@ -29,6 +29,7 @@ import { AIprocessing } from './features/admin-portal/ai-processing/ai-processin
 //studentPortal
 import { MockExam } from './features/student-portal/mock-exam/mock-exam';
 import { StudentResources } from './features/student-portal/resources/resources';
+import { StudentDetail } from './shared/components/student-detail/student-detail';
 
 
 export const routes: Routes = [
@@ -37,8 +38,8 @@ export const routes: Routes = [
   { path: 'role', component: Role },
   { path: 'student-registeration', component: StudentRegisteration },
   { path: 'teacher-registeration', component: TeacherRegisteration },
-  { path: 'verification', component: Verification }, 
-  { path: 'verified', component: Verified }, 
+  { path: 'verification', component: Verification },
+  { path: 'verified', component: Verified },
   { path: 'forgot-password', component: ForgetPassword },
   { path: 'check-email', component: CheckEmail },
   { path: 'reset-password', component: ResetPassword },
@@ -75,8 +76,8 @@ export const routes: Routes = [
       { path: 'academic-structure', component: AcademicStructure, canActivate: [authGuard] },
       { path: 'resource', component: Resource, canActivate: [authGuard] },
       { path: 'student', component: Student, canActivate: [authGuard] },
+      { path: 'student/student-detail/:id', component: StudentDetail, canActivate: [authGuard] },
       { path: 'ai-processing', component: AIprocessing, canActivate: [authGuard] },
-
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

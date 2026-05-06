@@ -75,6 +75,7 @@ export const API_ENDPOINTS = {
     addStudent: '/admin/students',
     updateStudent: '/admin/students',
     deleteStudent: '/admin/students',
+    studentInfo: '/admin/students',
   },
 
 

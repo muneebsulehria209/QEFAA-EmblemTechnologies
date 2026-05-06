@@ -19,14 +19,14 @@ import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { APP_DATA } from '../../../core/constants/constants';
 import { InitialsPipe } from '../../../core/pipes/initials.pipe';
+import { RouterLink } from "@angular/router";
 
 @Component({
   selector: 'app-student',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
     MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, InitialsPipe,
-    MatPaginator,
-  ],
+    MatPaginator, RouterLink],
   providers: [provideNativeDateAdapter()],
   templateUrl: './student.html',
   styleUrl: './student.scss',

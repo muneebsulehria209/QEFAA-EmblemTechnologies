@@ -1,0 +1,262 @@
+<div class="d-flex justify-content-between align-items-center gap-2">
+  <div class="d-flex justify-content-between align-items-center">
+    <button class="d-flex align-items-center btn btn-outline-dark py-1 px-3 gap-2"
+      [routerLink]="['/admin-portal/student']">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+
+    <div class="ms-3">
+      <h2 class="page-header">Student Details</h2>
+      <h2 class="page-subheader">Complete profile information</h2>
+    </div>
+  </div>
+  <div class="d-flex justify-content-between align-items-center">
+    <span class="badge m-1" [ngClass]="studentData?.status === 'Active' ? 'active' : 'inactive'">
+      {{ studentData?.status === 'Active' ? 'Active' : 'Inactive' }}
+    </span>
+  </div>
+</div>
+
+<div class="row mt-2">
+  <div class="col-9">
+    <div class="card border-0">
+      <div class="card-body py-3">
+        <div class="d-flex gap-4 align-items-center">
+          <div class="avatar">{{ studentData?.full_name | initials }}</div>
+          <div>
+            <h2 class="page-header mb-0">{{ studentData?.full_name }}</h2>
+            <h2 class="page-subheader">Student ID: {{ studentData?.student_id }}</h2>
+            <div #bagdes class="d-flex gap-2 align-items-center">
+              <span class="badge level my-1">{{ studentData?.level?.level_name }}</span>
+              <span class="badge board my-1">{{ studentData?.board?.name }}</span>
+              <span class="badge subscription my-1">{{ studentData?.subscription }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 mt-4">
+      <div class="card-header">
+        <div #header>
+          <h2 class="page-header">Contact Information</h2>
+          <h2 class="page-subheader">Personal contact details</h2>
+        </div>
+      </div>
+      <div class="card-body py-3">
+        <div class="row">
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">email</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Email</h2>
+                <h2 class="subheading">{{studentData?.email}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">phone</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Phone</h2>
+                <h2 class="subheading">{{studentData?.phone || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">calendar_today</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Date of Birth</h2>
+                <h2 class="subheading">{{(studentData?.date_of_birth | date: 'MMM d, y') || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">location_on</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Location</h2>
+                <h2 class="subheading">{{(studentData?.city + ', ' + studentData?.province) || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">location_on</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Full Address</h2>
+                <h2 class="subheading">{{studentData?.address || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 mt-4">
+      <div class="card-header">
+        <div #header>
+          <h2 class="page-header">Academic Information</h2>
+          <h2 class="page-subheader">Educational details and preferences</h2>
+        </div>
+      </div>
+      <div class="card-body py-3">
+        <div class="row">
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">school</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">School</h2>
+                <h2 class="subheading">{{studentData?.school_name || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">book</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Academic Board</h2>
+                <h2 class="subheading">{{studentData?.board?.name || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">military_tech</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Grade Level</h2>
+                <h2 class="subheading">{{studentData?.level?.level_name || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">language</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Mother Language</h2>
+                <h2 class="subheading">{{studentData?.mother_language || 'N/A'}}</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">language</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Preferred Languages</h2>
+                <div #bagdes class="d-flex gap-1 align-items-center" *ngIf="studentData?.preferred_language">
+                  <span class="badge board my-1">
+                    {{ studentData?.preferred_language }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">book</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Subjects of Interest</h2>
+                <div #bagdes class="d-flex gap-1 align-items-center" *ngIf="studentData?.subjects_of_interest_names">
+                  @for (item of studentData?.subjects_of_interest_names; track item) {
+                  <span class="badge subscription my-1">{{ item }}</span>
+                  }
+                  <!-- <span class="badge subscription my-1">{{ 'Mathematics' }}</span> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 mt-4">
+      <div class="card-header">
+        <div #header>
+          <h2 class="page-header">Parent/Guardian Information</h2>
+          <h2 class="page-subheader">Emergency contact details</h2>
+        </div>
+      </div>
+      <div class="card-body py-3">
+        <div class="row">
+          <div class="col-12 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">contact_page</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Name</h2>
+                <h2 class="subheading">Muhammad Akram</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">email</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Email</h2>
+                <h2 class="subheading">parent.chen@email.com</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 mb-2">
+            <div #infoGroup class="d-flex gap-3">
+              <mat-icon fontSet="material-icons-outlined" class="icon">phone</mat-icon>
+              <div #info>
+                <h2 class="heading mb-0">Phone</h2>
+                <h2 class="subheading">+92 300 9876543</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-3">
+    <div class="card border-0">
+      <div class="card-header">
+        <div #header>
+          <h2 class="page-header">Performance Stats</h2>
+          <h2 class="page-subheader">Student metrics</h2>
+        </div>
+      </div>
+      <div class="card-body py-3">
+        <div #stats class="d-flex flex-column gap-1">
+          <h2 class="heading mb-0">Study Hours (This Month)</h2>
+          <h2 class="stats-subheading">{{studentData?.study_hours}}</h2>
+        </div>
+        <div #stats class="d-flex flex-column gap-1">
+          <h2 class="heading mb-0">Average Accuracy</h2>
+          <h2 class="stats-subheading">{{studentData?.accuracy}}</h2>
+        </div>
+        <div #stats class="d-flex flex-column gap-1">
+          <h2 class="heading mb-0">Joined</h2>
+          <h2 class="subheading">{{studentData?.join_date | date: 'MMM d, y'}}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 mt-4">
+      <div class="card-header">
+        <div #header>
+          <h2 class="page-header">Actions</h2>
+          <h2 class="page-subheader">Manage student account</h2>
+        </div>
+      </div>
+      <div class="card-body py-3">
+        <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 px-0 py-2 w-100 mb-2">
+          <mat-icon>email</mat-icon>
+          <span>Send Email</span>
+        </button>
+        <button class="btn btn-outline-light px-0 py-2 w-100 mb-2" style="color: #0A0A0A;">
+          View Activity Log
+        </button>
+        <button class="btn btn-outline-warning px-0 py-2 w-100 mb-2">
+          Suspend Account
+        </button>
+        <button class="btn btn-outline-danger px-0 py-2 w-100 mb-2">
+          Deactivate Account
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
