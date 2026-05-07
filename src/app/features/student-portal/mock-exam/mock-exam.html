@@ -32,7 +32,7 @@
             </div>
             <div class="card-body pt-2">
                 <span class="count">
-                    {{ statsObj?.study_time_minutes + (statsObj?.study_time_minutes ? ' hr' : '') ||
+                    {{ (statsObj?.study_time_minutes + (statsObj?.study_time_minutes ? ' hr' : '')) ||
                     0 }}</span>
                 <h5 class="card-title text-white">Study Time</h5>
             </div>
@@ -66,66 +66,8 @@
     </div>
 </div>
 
-<div class="row my-1 g-3">
-    <div class="col-12">
-        <div class="card border-0">
-            <div class="card-body">
-                <div class="row pt-4 align-items-center g-2">
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Subjects</mat-label>
-                            <mat-select [(ngModel)]="filters.subject_id" placeholder="Select subject"
-                                (selectionChange)="onFilterApply()">
-                                @for (subject of subjects; track subject) {
-                                <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Difficulties</mat-label>
-                            <mat-select [(ngModel)]="filters.difficulty_level" placeholder="Select difficulty"
-                                (selectionChange)="onFilterApply()">
-                                @for (difficulty of difficultyLevels; track difficulty) {
-                                <mat-option [value]="difficulty.value">{{difficulty.text}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Exam Status</mat-label>
-                            <mat-select [(ngModel)]="filters.exam_viewed" placeholder="Select status"
-                                (selectionChange)="onFilterApply()">
-                                @for (status of statuses; track status) {
-                                <mat-option [value]="status.value">{{status.text}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col-md-3">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>Search exams...</mat-label>
-                            <input matInput [(ngModel)]="filters.searchText" placeholder="Search students..."
-                                (input)="onSearchChange(filters.searchText)">
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col-auto">
-                        <button mat-icon-button (click)="resetFilters()" class="refreshBtn"
-                            [disabled]="checkIfFiltersEmpty()">
-                            <mat-icon class="mt-2">refresh</mat-icon>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<app-filters [componentName]="'mock-exam'" [config]="filterConfig" [(filters)]="filters" (filtersChange)="onFilterChange()">
+</app-filters>
 
 <div class="row my-1 g-3">
     <div class="col-12 col-md-12 col-lg-12 text-center" *ngIf="table_data.length === 0">

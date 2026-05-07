@@ -1,0 +1,51 @@
+<div class="row my-1 g-3">
+  <div class="col-12">
+    <div class="card border-0">
+      <div class="card-body">
+
+        <div class="row align-items-center g-2 pt-4">
+          @for (field of config; track field.key) {
+          <div class="col">
+            @if (field.type === 'select') {
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{ field.label }}</mat-label>
+              <mat-select [ngModel]="filters[field.key]" (ngModelChange)="onValueChange(field.key, $event)"
+                placeholder="{{ field.label }}">
+                @for (opt of field.options; track trackByOption($index, opt)) {
+                <mat-option [value]="opt[field.bindValue || 'id']">
+                  {{ opt[field.bindLabel || 'text'] }}
+                </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            }
+            @else if (field.type === 'text'){
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>{{field.label}}</mat-label>
+              <input matInput [(ngModel)]="filters[field.key]" (input)="onSearch($event)">
+            </mat-form-field>
+            }
+          </div>
+          }
+        </div>
+
+        @if (!isEmpty()) {
+        <div class="row mt-3 align-items-center">
+          <div class="col-12 d-flex align-items-center flex-wrap gap-2">
+            <span class="fw-bold me-1">Active Filters:</span>
+
+            @for (badge of activeBadges; track badge.key) {
+            <span class="filter-badge">
+              {{ badge.label }}: {{ badge.displayValue }}
+              <mat-icon (click)="clearOne(badge.key)">close</mat-icon>
+            </span>
+            }
+
+            <span (click)="resetAll()" class="refreshBtn pointer ms-2">Reset Filters</span>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

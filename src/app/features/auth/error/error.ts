@@ -23,10 +23,6 @@ export class Error {
   constructor(private location: Location, private router: Router) { }
 
   goBack() {
-    // Option 1: Go to previous page
     this.location.back();
-
-    // Option 2: Go to a specific route (Uncomment if preferred)
-    // this.router.navigate(['/dashboard']);
   }
 }

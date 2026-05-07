@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,34 +10,34 @@ import { CommonModule } from '@angular/common';
 
 import { ApiService } from '../../../core/api/api.service';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
-import { catchError, Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { catchError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
 import { MatSelectModule } from '@angular/material/select';
 import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
-import { APP_DATA } from '../../../core/constants/constants';
 import { GenerateExam } from './generate-exam/generate-exam';
+import { mockExamFilters } from '../../../core/models/filter-config.model';
+import { Filters } from '../../../shared/components/filters/filters';
 
 @Component({
   selector: 'app-mock-exam',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './mock-exam.html',
   styleUrl: './mock-exam.scss',
 })
-export class MockExam implements AfterViewInit {
-  readonly statuses = APP_DATA.viewStatuses;
-  readonly difficultyLevels = APP_DATA.difficultyLevels;
+export class MockExam {
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
   displayedColumns: string[] = ['difficulty_level', 'subject_name', 'created_at', 'time', 'duration', 'total_marks', 'mock_exam_url', 'marking_scheme_url'];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
+  filterConfig = mockExamFilters;
 
   statsObj: any = {};
   subjects: any = [];
@@ -45,9 +45,8 @@ export class MockExam implements AfterViewInit {
     subject_id: null,
     difficulty_level: null,
     exam_viewed: null,
-    searchText: ''
+    searchText: null
   }
-  private searchSubject = new Subject<string>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   totalRecords = 0;
   pageSize = 10;
@@ -61,12 +60,6 @@ export class MockExam implements AfterViewInit {
   ) {
     this.getMockExams();
     this.getSubjects();
-    this.searchSubject.pipe(
-      debounceTime(1000),
-      distinctUntilChanged()
-    ).subscribe((searchText) => {
-      this.getMockExams();
-    });
   }
 
   getSubjects() {
@@ -92,9 +85,6 @@ export class MockExam implements AfterViewInit {
     this.getMockExamStats();
   }
 
-  ngAfterViewInit() {
-  }
-
   getMockExamStats() {
     this.statsObj = {};
     let url = API_ENDPOINTS.mockExams.stats;
@@ -113,11 +103,6 @@ export class MockExam implements AfterViewInit {
           this.cdr.detectChanges();
         }
       );
-  }
-
-  onSearchChange(value: string) {
-    this.searchSubject.next(value);
-    this.pageIndex = 0;
   }
 
   openDialog(record?: any) {
@@ -262,23 +247,10 @@ export class MockExam implements AfterViewInit {
     this.getMockExamStats();
   }
 
-  resetFilters() {
-    this.filters = {
-      subject_id: null,
-      difficulty_level: null,
-      exam_viewed: null,
-      searchText: ''
-    };
+  onFilterChange() {
     this.onFilterApply();
   }
-
-  checkIfFiltersEmpty() {
-    return !Object.values(this.filters).some(value =>
-      value !== null && value !== undefined && value !== ''
-    );
-  }
 }
-
 
 export interface TableData {
   difficulty_level: string;

@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, AfterViewInit, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 
 import { ApiService } from '../../../core/api/api.service';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
-import { catchError, Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { catchError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
@@ -20,12 +20,14 @@ import { MatDialog } from '@angular/material/dialog';
 import { APP_DATA } from '../../../core/constants/constants';
 import { InitialsPipe } from '../../../core/pipes/initials.pipe';
 import { RouterLink } from "@angular/router";
+import { Filters } from '../../../shared/components/filters/filters';
+import { adminStudentsFilters } from '../../../core/models/filter-config.model';
 
 @Component({
   selector: 'app-student',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, InitialsPipe,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, InitialsPipe, Filters,
     MatPaginator, RouterLink],
   providers: [provideNativeDateAdapter()],
   templateUrl: './student.html',
@@ -34,6 +36,7 @@ import { RouterLink } from "@angular/router";
 export class Student implements AfterViewInit {
   readonly statuses = APP_DATA.statuses;
   readonly subscriptions = APP_DATA.subscriptions;
+  filterConfig = adminStudentsFilters;
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
@@ -42,8 +45,6 @@ export class Student implements AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
   statsObj: any = {};
-  boards: any = [];
-  levels: any = [];
   filters: any = {
     board_id: null,
     level_id: null,
@@ -54,61 +55,13 @@ export class Student implements AfterViewInit {
   totalRecords = 0;
   pageSize = 10;
   pageIndex = 0;
-  private searchSubject = new Subject<string>();
 
   constructor(
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
     private http: HttpClient,
     private dialog: MatDialog
-  ) {
-    this.getBoards();
-    this.getLevels();
-    this.searchSubject.pipe(
-      debounceTime(1000),
-      distinctUntilChanged()
-    ).subscribe((searchText) => {
-      this.getStudents();
-    });
-  }
-
-  getBoards() {
-    this.boards = [];
-    let url = API_ENDPOINTS.boards.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.boards = [];
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.boards = res?.data?.boards;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getLevels() {
-    this.levels = [];
-    let url = API_ENDPOINTS.levels.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.levels = [];
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.levels = res?.data?.levels;
-          this.cdr.detectChanges();
-        }
-      );
-  }
+  ) {}
 
   ngOnInit() {
     this.getStudents();
@@ -116,10 +69,6 @@ export class Student implements AfterViewInit {
 
   ngAfterViewInit() {
     this.tableDataSource.paginator = this.paginator;
-  }
-
-  onSearchChange(value: string) {
-    this.searchSubject.next(value);
   }
 
   getStudents() {
@@ -220,24 +169,9 @@ export class Student implements AfterViewInit {
     this.getStudents();
   }
 
-  resetFilters() {
-    this.filters = {
-      board_id: null,
-      level_id: null,
-      subject_id: null,
-      status: null,
-      searchText: ''
-    };
+  onFilterChange() {
     this.onFilterApply();
   }
-
-checkIfFiltersEmpty() {
-  // Returns false (meaning filters are NOT empty) if any value is not null/undefined/''
-  return !Object.values(this.filters).some(value => 
-    value !== null && value !== undefined && value !== ''
-  );
-}
-
 }
 
 

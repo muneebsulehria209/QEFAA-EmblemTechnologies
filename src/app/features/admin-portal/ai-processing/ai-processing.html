@@ -56,78 +56,9 @@
     </div>
 </div>
 
-<div class="row my-1 g-3">
-    <div class="col-12">
-        <div class="card border-0">
-            <div class="card-body">
-                <div class="row pt-4 align-items-center g-2">
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Boards</mat-label>
-                            <mat-select [(ngModel)]="filters.board_id" placeholder="Select board"
-                                (selectionChange)="onFilterApply()">
-                                @for (board of boards; track board) {
-                                <mat-option [value]="board.id">{{board.name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Levels</mat-label>
-                            <mat-select [(ngModel)]="filters.level_id" placeholder="Select level"
-                                (selectionChange)="onFilterApply()">
-                                @for (level of levels; track level) {
-                                <mat-option [value]="level.id">{{level.level_name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Subjects</mat-label>
-                            <mat-select [(ngModel)]="filters.subject_id" placeholder="Select subject"
-                                (selectionChange)="onFilterApply()">
-                                @for (subject of subjects; track subject) {
-                                <mat-option [value]="subject.id">{{subject.subject_name}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>All Difficulties</mat-label>
-                            <mat-select [(ngModel)]="filters.difficulty_level" placeholder="Select difficulty level"
-                                (selectionChange)="onFilterApply()">
-                                @for (item of difficultyLevels; track item) {
-                                <mat-option [value]="item.value">{{item.text}}</mat-option>
-                                }
-                            </mat-select>
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col-md-3">
-                        <mat-form-field appearance="outline" class="w-100">
-                            <mat-label>Search student or exam...</mat-label>
-                            <input matInput [(ngModel)]="filters.searchText" placeholder="Search student or exam..."
-                                (input)="onSearchChange(filters.searchText)">
-                        </mat-form-field>
-                    </div>
-
-                    <div class="col-auto">
-                        <button mat-icon-button (click)="resetFilters()" class="refreshBtn"
-                            [disabled]="checkIfFiltersEmpty()">
-                            <mat-icon class="mt-2">refresh</mat-icon>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<app-filters [componentName]="'admin-ai'" [config]="filterConfig" [(filters)]="filters"
+    (filtersChange)="onFilterChange()">
+</app-filters>
 
 <div class="row my-1 g-3">
     <div class="col-12 col-md-12 col-lg-12">

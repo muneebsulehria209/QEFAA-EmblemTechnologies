@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 
 import { ApiService } from '../../../core/api/api.service';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
-import { catchError, Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { catchError } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
@@ -19,20 +19,23 @@ import { HttpClient } from '@angular/common/http';
 import { MatDialog } from '@angular/material/dialog';
 import { APP_DATA } from '../../../core/constants/constants';
 import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
+import { Filters } from '../../../shared/components/filters/filters';
+import { adminAIProcessingFilters } from '../../../core/models/filter-config.model';
 
 @Component({
   selector: 'app-ai-processing',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters,
     MatPaginator,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './ai-processing.html',
   styleUrl: './ai-processing.scss',
 })
-export class AIprocessing implements AfterViewInit {
+export class AIprocessing {
   readonly difficultyLevels = APP_DATA.difficultyLevels;
+  filterConfig = adminAIProcessingFilters;
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
@@ -44,9 +47,6 @@ export class AIprocessing implements AfterViewInit {
   pageIndex = 0;
 
   statsObj: any = {};
-  boards: any = [];
-  levels: any = [];
-  subjects: any = [];
   filters: any = {
     board_id: null,
     level_id: null,
@@ -54,96 +54,17 @@ export class AIprocessing implements AfterViewInit {
     difficulty_level: null,
     searchText: ''
   };
-  private searchSubject = new Subject<string>();
 
   constructor(
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
     private http: HttpClient,
     private dialog: MatDialog,
-  ) {
-    this.getBoards();
-    this.getLevels();
-    this.getSubjects();
-    this.searchSubject.pipe(
-      debounceTime(1000),
-      distinctUntilChanged()
-    ).subscribe((searchText) => {
-      this.onFilterApply();
-    });
-  }
-
-  getBoards() {
-    this.boards = [];
-    let url = API_ENDPOINTS.boards.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.boards = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.boards = res?.data?.boards;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getLevels() {
-    this.levels = [];
-    let url = API_ENDPOINTS.levels.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.levels = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.levels = res?.data?.levels;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getSubjects() {
-    this.subjects = [];
-    let url = API_ENDPOINTS.subjects.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.subjects = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.subjects = res?.data?.subjects;
-          this.cdr.detectChanges();
-        }
-      );
-  }
+  ) { }
 
   ngOnInit() {
     this.getMockExamStats();
     this.getMockExams();
-  }
-
-  ngAfterViewInit() {
-  }
-
-  onSearchChange(value: string) {
-    this.searchSubject.next(value);
-    this.pageIndex = 0;
   }
 
   getMockExamStats() {
@@ -302,19 +223,8 @@ export class AIprocessing implements AfterViewInit {
     this.getMockExamStats();
   }
 
-    resetFilters() {
-    this.filters = {
-      board_id: null,
-      level_id: null,
-      subject_id: null,
-      difficulty_level: null,
-      searchText: ''
-    };
+  onFilterChange() {
     this.onFilterApply();
-  }
-
-  checkIfFiltersEmpty() {
-    return !this.filters.board_id && !this.filters.level_id && !this.filters.subject_id && !this.filters.difficulty_level && !this.filters.searchText;
   }
 }
 

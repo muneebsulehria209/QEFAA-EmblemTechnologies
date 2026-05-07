@@ -7,7 +7,7 @@
     </div>
 </div>
 
-<div class="row my-1 g-3">
+<!-- <div class="row my-1 g-3">
     <div class="col-12">
         <div class="card border-0">
             <div class="card-body">
@@ -62,7 +62,11 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
+
+
+<app-filters [componentName]="'student-resources'" [config]="filterConfig" [(filters)]="filters" (filtersChange)="onFilterChange()">
+</app-filters>
 
 <div class="row my-1 g-3">
     <div class="col-12">

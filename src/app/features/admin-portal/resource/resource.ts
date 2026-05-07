@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ViewChild, ElementRef, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, ViewChild, ChangeDetectorRef, inject } from '@angular/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 
 import { ApiService } from '../../../core/api/api.service';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
-import { catchError, Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { catchError, forkJoin } from 'rxjs';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { FormsModule } from '@angular/forms';
@@ -23,25 +23,27 @@ import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm
 import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
 import { SearchService } from '../../../core/services/search.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { Filters } from '../../../shared/components/filters/filters';
+import { adminResourcesFilters } from '../../../core/models/filter-config.model';
 
 @Component({
   selector: 'app-resource',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters,
     MatPaginator, MatSlideToggleModule, PdfViewer
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './resource.html',
   styleUrl: './resource.scss',
 })
-export class Resource implements AfterViewInit {
+export class Resource {
   displayedColumns: string[] = ['title', 'board', 'subject', 'type', 'size', 'views', 'status', 'action'];
   table_data: TableData[] = [];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  filterConfig = adminResourcesFilters;
   readonly resourceTypes = APP_DATA.resourceTypes;
-  private searchSubject = new Subject<string>();
   snackBar = inject(MatSnackBar);
   isLoading = false;
   totalRecords = 0;
@@ -59,6 +61,11 @@ export class Resource implements AfterViewInit {
     resource_type: null,
     searchText: ''
   };
+  filterArrays: any = {
+    boards: [],
+    levels: [],
+    subjects: []
+  };
   fileURL: any = null;
 
   constructor(
@@ -67,98 +74,40 @@ export class Resource implements AfterViewInit {
     private http: HttpClient,
     private dialog: MatDialog,
     private searchService: SearchService
-  ) {
-    this.getBoards();
-    this.getLevels();
-    this.getSubjects();
-    this.searchSubject.pipe(
-      debounceTime(1000),
-      distinctUntilChanged()
-    ).subscribe((searchText) => {
-      this.onFilterApply();
-    });
-    // this.searchService.currentSearch$.pipe(
-    //   debounceTime(400),        
-    //   distinctUntilChanged()
-    // ).subscribe(term => {
-    //   // this.getStudents(term);
-    //   this.searchText = term;
-    //   this.onFilterApply();
-    // });
-  }
-
-  getBoards() {
-    this.boards = [];
-    let url = API_ENDPOINTS.boards.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.boards = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.boards = res?.data?.boards;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getLevels() {
-    this.levels = [];
-    let url = API_ENDPOINTS.levels.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.levels = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.levels = res?.data?.levels;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getSubjects() {
-    this.subjects = [];
-    let url = API_ENDPOINTS.subjects.getAll;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.subjects = [];
-          this.cdr.detectChanges();
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.subjects = res?.data?.subjects;
-          this.cdr.detectChanges();
-        }
-      );
-  }
+  ) { }
 
   ngOnInit() {
+    this.loadAllData();
     this.getResourceStats();
     this.getResources();
   }
 
-  ngAfterViewInit() {
+  loadAllData() {
+    const boardsReq = this.apiService.get(API_ENDPOINTS.boards.getAll);
+    const levelsReq = this.apiService.get(API_ENDPOINTS.levels.getAll);
+    const subjectsReq = this.apiService.get(API_ENDPOINTS.subjects.getAll);
+    forkJoin({
+      boards: boardsReq,
+      levels: levelsReq,
+      subjects: subjectsReq
+    }).subscribe({
+      next: (res: any) => {
+        this.boards = res.boards?.data?.boards || [];
+        this.levels = res.levels?.data?.levels || [];
+        this.subjects = res.subjects?.data?.subjects || [];
+        this.filterArrays = {
+          boards: this.boards,
+          levels: this.levels,
+          subjects: this.subjects
+        };
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error loading filter data', err);
+      }
+    });
   }
 
-  onSearchChange(value: string) {
-    this.searchSubject.next(value);
-    this.pageIndex = 0;
-  }
 
   getResourceStats() {
     this.statsObj = {};
@@ -234,7 +183,6 @@ export class Resource implements AfterViewInit {
 
   viewPdf(url: string) {
     if (url) {
-      // window.open(url, '_blank');
       this.fileURL = url;
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
@@ -347,21 +295,6 @@ export class Resource implements AfterViewInit {
     this.getResourceStats();
   }
 
-  resetFilters() {
-    this.filters = {
-      board_id: null,
-      level_id: null,
-      subject_id: null,
-      resource_type: null,
-      searchText: ''
-    };
-    this.onFilterApply();
-  }
-
-  checkIfFiltersEmpty() {
-    return !this.filters.board_id && !this.filters.level_id && !this.filters.subject_id && !this.filters.resource_type && !this.filters.searchText;
-  }
-
   onStatusToggle(element: any, event: any) {
     const newStatus = event.checked ? 'published' : 'draft';
     element.status = newStatus;
@@ -382,6 +315,10 @@ export class Resource implements AfterViewInit {
         this.isLoading = false;
         this.getResources();
       });
+  }
+
+  onFilterChange() {
+    this.onFilterApply();
   }
 }
 

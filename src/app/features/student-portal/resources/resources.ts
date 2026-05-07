@@ -3,7 +3,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/api/api.service';
-import { catchError, debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { catchError } from 'rxjs';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { API_ENDPOINTS } from '../../../core/api/endpoints';
@@ -11,18 +11,20 @@ import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatIconModule } from '@angular/material/icon';
 import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
+import { Filters } from '../../../shared/components/filters/filters';
+import { studentResourcesFilters } from '../../../core/models/filter-config.model';
 
 @Component({
   selector: 'app-resources',
   imports: [MatInputModule, MatFormFieldModule, FormsModule, MatSelectModule, CommonModule,
-    MatPaginator, MatIconModule, PdfViewer],
+    MatPaginator, MatIconModule, PdfViewer, Filters],
   templateUrl: './resources.html',
   styleUrl: './resources.scss',
 })
 export class StudentResources {
-  private searchSubject = new Subject<string>();
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   snackBar = inject(MatSnackBar);
+  filterConfig = studentResourcesFilters;
   isLoading = false;
   totalRecords = 0;
   pageSize = 10;
@@ -44,78 +46,7 @@ export class StudentResources {
     private apiService: ApiService,
     private cdr: ChangeDetectorRef,
   ) {
-    this.getBoards();
-    // this.getLevels();
-    // this.getSubjects();
     this.getResources();
-    this.searchSubject.pipe(
-      debounceTime(1000),
-      distinctUntilChanged()
-    ).subscribe((searchText) => {
-      this.getResources();
-    });
-  }
-
-  getBoards() {
-    this.boards = [];
-    let url = API_ENDPOINTS.public.getBoards;
-    this.apiService
-      .get(url)
-      .pipe(
-        catchError((err) => {
-          this.boards = [];
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.boards = res?.data?.boards;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getLevels() {
-    this.levels = [];
-    let url = API_ENDPOINTS.public.getLevels;
-    this.apiService
-      .get(`${url}?board_id=${this.filters.board_id}`)
-      .pipe(
-        catchError((err) => {
-          this.levels = [];
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.levels = res?.data?.levels;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  getSubjects() {
-    this.subjects = [];
-    let url = API_ENDPOINTS.public.getSubjects;
-    this.apiService
-      .get(`${url}?level_id=${this.filters.level_id}`)
-      .pipe(
-        catchError((err) => {
-          this.subjects = [];
-          return [];
-        })
-      )
-      .subscribe(
-        (res: any) => {
-          this.subjects = res?.data?.subjects;
-          this.cdr.detectChanges();
-        }
-      );
-  }
-
-  onSearchChange(value: string) {
-    this.searchSubject.next(value);
-    this.pageIndex = 0;
   }
 
   onFilterApply() {
@@ -124,20 +55,6 @@ export class StudentResources {
       this.paginator.pageIndex = 0;
     }
     this.getResources();
-  }
-
-  onBoardChange() {
-    this.filters.level_id = null;
-    this.filters.subject_id = null;
-    this.getLevels();
-    this.onFilterApply();
-  }
-
-  onLevelChange() {
-    // this.filters.level_id = null;
-    this.filters.subject_id = null;
-    this.getSubjects();
-    this.onFilterApply();
   }
 
   resetFilters() {
@@ -168,12 +85,6 @@ export class StudentResources {
     if (this.filters.subject_id) {
       querySegments.push(`subject_id=${this.filters.subject_id}`);
     }
-    // if (this.difficulty_level) {
-    //   querySegments.push(`difficulty_level=${this.difficulty_level}`);
-    // }
-    // if (typeof this.exam_viewed === 'boolean') {
-    //   querySegments.push(`exam_viewed=${this.exam_viewed}`);
-    // }
     if (this.filters.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
@@ -218,7 +129,7 @@ export class StudentResources {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
   }
-  
+
   handleClose() {
     this.fileURL = null;
     this.cdr.detectChanges();
@@ -266,5 +177,9 @@ export class StudentResources {
     }
     this.pageSize = event.pageSize;
     this.getResources();
+  }
+
+  onFilterChange() {
+    this.onFilterApply();
   }
 }
