@@ -46,6 +46,11 @@ export const API_ENDPOINTS = {
     getSubjectCodes: '/subject-code-mappings',
   },
 
+  topics: {
+    getAll: '/mock-exams/topics',
+    addTopicWiseExam: '/mock-exams/topic-wise',
+  },
+
   types: {
     getAll: '/academic/types',
     addType: '/academic/types',
@@ -80,11 +85,11 @@ export const API_ENDPOINTS = {
 
 
   mockExams: {
-    getAll: '/student/mock-exams',
-    add: '/student/mock-exams',
-    update: '/student/mock-exams',
-    delete: '/student/mock-exams',
-    stats: '/student/mock-exams/stats',
+    getAll: '/mock-exams',
+    add: '/mock-exams',
+    update: '/mock-exams',
+    delete: '/mock-exams',
+    stats: '/mock-exams/stats',
   },
 
 };

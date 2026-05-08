@@ -9,6 +9,7 @@ import { InitialsPipe } from '../../../../../src/app/core/pipes/initials.pipe';
 import { SidebarService } from '../../../core/auth/sidebar.service';
 import { FormsModule } from '@angular/forms';
 import { SearchService } from '../../../core/services/search.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
@@ -21,8 +22,9 @@ import { SearchService } from '../../../core/services/search.service';
     MatButtonModule,
     InitialsPipe,
     RouterModule,
-    FormsModule
-  ],
+    FormsModule,
+    CommonModule
+],
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })

@@ -159,7 +159,8 @@ export class StudentResources {
       )
       .subscribe(
         (res: any) => {
-          window.open(element.resource_file, '_blank');
+          // window.open(element.resource_file, '_blank');
+          this.fileURL = element.resource_file;
           this.onFilterApply();
           this.cdr.detectChanges();
         }

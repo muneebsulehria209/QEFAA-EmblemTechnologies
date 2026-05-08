@@ -1,0 +1,146 @@
+<div [hidden]="fileURL">
+
+<div class="d-flex justify-content-between align-items-center">
+    <div>
+        <h2 class="page-header">AI Practice</h2>
+        <h2 class="page-subheader">Generate personalized practice sessions powered by AI</h2>
+    </div>
+    <button class="btn btn-primary px-3" type="button" (click)="openDialog()">
+        <img src="assets/images/brand/add.svg" alt="add button" class="me-3" />
+        Generate Practice
+    </button>
+</div>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0 color-card exam">
+            <div class="card-header pt-4">
+                <div class="icon-cover">
+                    <img src="assets/images/sidebar/ai.svg" alt="exam" />
+                </div>
+            </div>
+            <div class="card-body pt-2">
+                <span class="count">{{ statsObj?.total_generated_exams || 0}}</span>
+                <h5 class="card-title text-white">Practice Generated</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0 color-card exam">
+            <div class="card-header pt-4">
+                <div class="icon-cover">
+                    <img src="assets/images/brand/study-time.svg" alt="study-time" />
+                </div>
+            </div>
+            <div class="card-body pt-2">
+                <span class="count">
+                    {{ (statsObj?.study_time_minutes + (statsObj?.study_time_minutes ? ' hr' : '')) ||
+                    0 }}</span>
+                <h5 class="card-title text-white">Viewed Practice</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0 color-card exam">
+            <div class="card-header pt-4">
+                <div class="icon-cover">
+                    <img src="assets/images/brand/thunder.svg" alt="viewed" />
+                </div>
+            </div>
+            <div class="card-body pt-2">
+                <span class="count">{{ statsObj?.total_exam_viewed || 0}}</span>
+                <h5 class="card-title text-white">Total Questions</h5>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+        <div class="card border-0 color-card exam">
+            <div class="card-header pt-4">
+                <div class="icon-cover">
+                    <img src="assets/images/brand/progress-white.svg" alt="viewed-solution" />
+                </div>
+            </div>
+            <div class="card-body pt-2">
+                <span class="count">{{ statsObj?.total_solution_viewed || 0}}</span>
+                <h5 class="card-title text-white">Most Generated Topic</h5>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-filters [componentName]="'ai-practice'" [config]="filterConfig" [(filters)]="filters" (filtersChange)="onFilterChange()">
+</app-filters>
+
+<div class="row my-1 g-3">
+    <div class="col-12 col-md-12 col-lg-12 text-center" *ngIf="table_data.length === 0">
+        <span *ngIf="isLoading">
+            Loading data, please wait...
+        </span>
+        <span *ngIf="!isLoading">
+            No data available
+        </span>
+    </div>
+
+    @for (element of table_data; track element) {
+    <div class="col-4 col-md-4 col-lg-4">
+        <div class="card border-0 colorless-card">
+            <div class="card-header pt-4">
+                <div>
+                    <span class="badge m-1" *ngIf="element?.difficulty_level" [ngClass]="{
+                                            'easy': element.difficulty_level === 'easy',
+                                            'medium': element.difficulty_level === 'medium',
+                                            'hard': element.difficulty_level === 'hard'
+                                        }"> {{ element?.difficulty_level | titlecase}}
+                    </span>
+                    <span class="badge viewed m-1" *ngIf="element?.exam_viewed">
+                        {{ element?.exam_viewed ? 'Viewed' : ''}}
+                    </span>
+                </div>
+                <div class="icon-cover exam-cover">
+                    <img src="assets/images/dashboard/resources-blue.svg" alt="exam" />
+                </div>
+            </div>
+            <div class="card-body pt-2">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="card-body-title">{{element?.topic}}</span>
+                    <span class="dot">
+                        
+                    </span>
+                    <span class="card-body-title">{{element?.paper_type}}</span>
+                </div>
+                <h5 class="heading">{{element?.subject_name}}</h5>
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Date:</span>
+                    <span class="value">{{ element?.created_at | date: 'MMM d, y' }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Time:</span>
+                    <span class="value">{{ element?.created_at | date: 'h:mm a' }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Duration:</span>
+                    <span class="value">{{element?.duration + ' min'}}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="heading">Total Marks:</span>
+                    <span class="value">{{element?.total_marks}}</span>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-between gap-2">
+                <button class="btn btn-primary py-1 px-2" type="button" (click)="viewPdf(element, 'Exam')">
+                    <img src="assets/images/brand/viewed.svg" alt="add button" class="me-1" />
+                    View Exam
+                </button>
+                <button class="btn btn-outline-primary py-1 px-2" type="button" (click)="viewPdf(element, 'Solution')">
+                    <img src="assets/images/brand/exam-blue.svg" alt="add button" class="me-1" />
+                    View Solution
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+</div>
+
+</div>
+
+<app-pdf-viewer [hidden]="!fileURL" [pdfUrl]="fileURL" (onClose)="handleClose()"></app-pdf-viewer>

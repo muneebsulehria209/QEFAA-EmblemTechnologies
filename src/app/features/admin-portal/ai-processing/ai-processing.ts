@@ -21,12 +21,13 @@ import { APP_DATA } from '../../../core/constants/constants';
 import { ConfirmDialog } from '../../../shared/components/confirm-dialog/confirm-dialog';
 import { Filters } from '../../../shared/components/filters/filters';
 import { adminAIProcessingFilters } from '../../../core/models/filter-config.model';
+import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
 
 @Component({
   selector: 'app-ai-processing',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters,
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters, PdfViewer,
     MatPaginator,
   ],
   providers: [provideNativeDateAdapter()],
@@ -39,7 +40,7 @@ export class AIprocessing {
   isLoading = false;
   snackBar = inject(MatSnackBar);
   table_data: TableData[] = [];
-  displayedColumns: string[] = ['student', 'board', 'subject', 'difficulty_level', 'date', 'duration', 'questions', 'action'];
+  displayedColumns: string[] = ['student', 'board', 'subject', 'difficulty_level', 'date', 'type', 'category', 'action'];
   tableDataSource = new MatTableDataSource<TableData>(this.table_data);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   totalRecords = 0;
@@ -54,6 +55,7 @@ export class AIprocessing {
     difficulty_level: null,
     searchText: ''
   };
+  fileURL: any = null;
 
   constructor(
     private apiService: ApiService,
@@ -91,7 +93,7 @@ export class AIprocessing {
     this.isLoading = true;
     this.table_data = [];
     this.tableDataSource.data = [];
-    let url = API_ENDPOINTS.resource.getAll;
+    let url = API_ENDPOINTS.mockExams.getAll;
     let querySegments: string[] = [];
     if (this.filters.board_id) {
       querySegments.push(`board_id=${this.filters.board_id}`);
@@ -108,6 +110,7 @@ export class AIprocessing {
     if (this.filters.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
+    querySegments.push(`exam_type=paper_mock`);
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {
@@ -127,8 +130,8 @@ export class AIprocessing {
       )
       .subscribe(
         (res: any) => {
-          this.table_data = res?.data?.resources;
-          this.tableDataSource.data = res?.data?.resources;
+          this.table_data = res?.data?.mock_exams;
+          this.tableDataSource.data = res?.data?.mock_exams;
           this.totalRecords = res?.data?.total_count || 0;
           if (this.paginator) {
             this.paginator.length = res?.data?.total_count;
@@ -141,10 +144,16 @@ export class AIprocessing {
 
   viewPdf(url: string) {
     if (url) {
-      window.open(url, '_blank');
+      // window.open(url, '_blank');
+      this.fileURL = url;
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
+  }
+
+  handleClose() {
+    this.fileURL = null;
+    this.cdr.detectChanges();
   }
 
   downloadPdfForce(url: string, fileName: string) {
@@ -234,6 +243,6 @@ export interface TableData {
   subject: string;
   difficulty_level: string;
   size: string;
-  duration: number;
-  questions: string;
+  type: number;
+  category: string;
 }

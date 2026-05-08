@@ -2,10 +2,15 @@
   <div class="header-content">
 
     <div class="left-section">
-      <img src="assets/images/brand/collapse.svg" alt="QEFAA Logo" height="30" class="pointer" (click)="sidebarService.toggle()"/>
+      <img src="assets/images/brand/collapse.svg" alt="QEFAA Logo" height="30" class="pointer"
+        (click)="sidebarService.toggle()" />
     </div>
 
     <div class="middle-section">
+      <h6 class="text-muted m-0" *ngIf="user.role === 'student'">
+        AI Generations: <span class="fw-bold text-dark">1/10</span> - Reset after <span class="fw-bold text-dark">10
+        </span>days
+      </h6>
       <!-- <mat-form-field appearance="outline" class="search-field" floatLabel="always">
          <img src="assets/images/brand/search.svg" alt="search icon" class="search-icon" matPrefix>
         <mat-label>Search</mat-label>
@@ -13,26 +18,35 @@
       </mat-form-field> -->
     </div>
 
-    <div class="right-section">
+    <div class="right-section d-flex align-items-center">
       <button mat-icon-button class="notification-btn">
-         <img src="assets/images/brand/bell.svg" alt="notification icon">
+        <img src="assets/images/brand/bell.svg" alt="notification icon">
       </button>
 
-      <div class="user-profile" [matMenuTriggerFor]="profileMenu">
-        <div class="avatar">{{ user.full_name | initials }}</div>
+      <div class="vr mx-1 align-self-stretch" style="opacity: 0.2;"></div>
+
+      <div class="user-profile" >
 
         <div class="user-text d-none d-md-flex">
           <span class="name">{{user.full_name}}</span>
           <span class="role">{{roleText[user.role]}}</span>
         </div>
 
-        <mat-icon class="dropdown-icon">arrow_drop_down</mat-icon>
+        <div class="vr mx-1 align-self-stretch" style="opacity: 0.2;" *ngIf="user.role === 'student'"></div>
+
+        <div class="user-text d-none d-md-flex" *ngIf="user.role === 'student'">
+          <span class="name">{{user.board_name}}</span>
+          <span class="role">{{user.level_name}}</span>
+        </div>
+
+        <div class="avatar">{{ user.full_name | initials }}</div>
+        <!-- <mat-icon class="dropdown-icon" [matMenuTriggerFor]="profileMenu">arrow_drop_down</mat-icon> -->
       </div>
 
-      <mat-menu #profileMenu="matMenu">
+      <!-- <mat-menu #profileMenu="matMenu">
         <button mat-menu-item routerLink="/profile">Profile</button>
         <button mat-menu-item (click)="logout()">Logout</button>
-      </mat-menu>
+      </mat-menu> -->
     </div>
 
   </div>

@@ -56,7 +56,7 @@ export class Filters implements OnChanges {
         this.getLevels();
         this.getSubjects();
       }
-      if (this.componentName === 'mock-exam') {
+      if (this.componentName === 'mock-exam' || this.componentName === 'ai-practice') {
         this.getSubjects();
       }
       if (this.componentName === 'student-resources') {
@@ -143,7 +143,7 @@ export class Filters implements OnChanges {
     let field: any = this.config.find(c => c.key === 'subject_id');
     let subjects: any = [];
     var url: any = null;
-    if (this.componentName === 'mock-exam' || this.componentName === 'admin-ai') {
+    if (this.componentName === 'mock-exam' || this.componentName === 'admin-ai' || this.componentName === 'ai-practice') {
       url = API_ENDPOINTS.subjects.getAll;
     } else if (this.componentName === 'student-resources') {
       url = `${API_ENDPOINTS.public.getSubjects}?level_id=${this.filters.level_id}`;

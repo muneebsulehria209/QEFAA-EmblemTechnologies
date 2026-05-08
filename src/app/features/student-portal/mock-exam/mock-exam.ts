@@ -20,12 +20,13 @@ import { MatDialog } from '@angular/material/dialog';
 import { GenerateExam } from './generate-exam/generate-exam';
 import { mockExamFilters } from '../../../core/models/filter-config.model';
 import { Filters } from '../../../shared/components/filters/filters';
+import { PdfViewer } from '../../../shared/components/pdf-viewer/pdf-viewer';
 
 @Component({
   selector: 'app-mock-exam',
   standalone: true,
   imports: [MatDatepickerModule, MatInputModule, MatFormFieldModule, MatIconModule, MatSelectModule,
-    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters
+    MatTableModule, CommonModule, MatProgressSpinnerModule, FormsModule, Filters, PdfViewer,
   ],
   providers: [provideNativeDateAdapter()],
   templateUrl: './mock-exam.html',
@@ -51,6 +52,7 @@ export class MockExam {
   totalRecords = 0;
   pageSize = 10;
   pageIndex = 0;
+  fileURL: any = null;
 
   constructor(
     private apiService: ApiService,
@@ -140,6 +142,7 @@ export class MockExam {
     if (this.filters.searchText) {
       querySegments.push(`search=${encodeURIComponent(this.filters.searchText)}`);
     }
+    querySegments.push(`exam_type=paper_mock`);
     querySegments.push(`page=${this.pageIndex + 1}`);
     querySegments.push(`page_size=${this.pageSize}`);
     if (querySegments.length > 0) {
@@ -197,19 +200,26 @@ export class MockExam {
 
   viewPdf(obj: any, text: string) {
     if (text === 'Solution') {
-      window.open(obj?.marking_scheme_url, '_blank');
+      // window.open(obj?.marking_scheme_url, '_blank');
+      this.fileURL = obj?.marking_scheme_url;
       if (!obj.solution_viewed) {
         this.viewedPDF(obj.id, text);
       }
     }
     else if (text === 'Exam') {
-      window.open(obj?.mock_exam_url, '_blank');
+      // window.open(obj?.mock_exam_url, '_blank');
+      this.fileURL = obj?.mock_exam_url;
       if (!obj.exam_viewed) {
         this.viewedPDF(obj.id, text);
       }
     } else {
       this.snackBar.open('PDF link not available', 'Close', { duration: 3000 });
     }
+  }
+
+    handleClose() {
+    this.fileURL = null;
+    this.cdr.detectChanges();
   }
 
   viewedPDF(id: number, text: string) {

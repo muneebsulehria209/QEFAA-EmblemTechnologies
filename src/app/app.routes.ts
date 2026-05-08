@@ -30,6 +30,7 @@ import { AIprocessing } from './features/admin-portal/ai-processing/ai-processin
 import { MockExam } from './features/student-portal/mock-exam/mock-exam';
 import { StudentResources } from './features/student-portal/resources/resources';
 import { StudentDetail } from './shared/components/student-detail/student-detail';
+import { AIPractice } from './features/student-portal/ai-practice/ai-practice';
 
 
 export const routes: Routes = [
@@ -62,6 +63,7 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       // { path: 'dashboard', component: AdminDashboard, canActivate: [authGuard] },
+      { path: 'ai-practice', component: AIPractice, canActivate: [authGuard] },
       { path: 'mock-exam', component: MockExam, canActivate: [authGuard] },
       { path: 'resource', component: StudentResources, canActivate: [authGuard] },
 
